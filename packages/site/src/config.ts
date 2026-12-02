@@ -58,11 +58,12 @@ export const LINKS = {
    *  pages are not product docs (see lib/docs-publication). */
   contributing:
     "https://github.com/mcp-hangar/mcp-hangar/blob/main/CONTRIBUTING.md",
-  /** Where someone running Hangar tells us what for (website#335). The
-   *  footer links it directly; `/running` in vercel.json redirects to the
-   *  same place, because core's `init` prints that short URL and a released
-   *  wheel cannot be re-pointed. Change both together (config.test.ts). */
-  raiseHand: "https://github.com/mcp-hangar/mcp-hangar/discussions",
+  /** The pinned "Are you running Hangar? Tell us what for" discussion
+   *  (website#335). The footer links it directly; `/running` in vercel.json
+   *  redirects to the same place, because core's `init` prints that short URL
+   *  and a released wheel cannot be re-pointed. Change both together
+   *  (config.test.ts). */
+  raiseHand: "https://github.com/mcp-hangar/mcp-hangar/discussions/2350",
 } as const;
 
 /** The short URL core prints at the end of `mcp-hangar init`. */

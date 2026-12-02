@@ -34,7 +34,7 @@ describe("config", () => {
   // Core's `init` prints https://mcp-hangar.io/running, and a released wheel
   // cannot be re-pointed, so the redirect is where the target lives. The
   // footer links the target directly; the two must not drift apart. The
-  // redirect is temporary: it moves when the pinned discussion exists.
+  // redirect is temporary, so it can move without browsers caching it.
   it("redirects the short URL init prints to the footer's raise-a-hand link", () => {
     const vercel = JSON.parse(
       readFileSync(new URL("../../../../vercel.json", import.meta.url), "utf8")
@@ -45,7 +45,7 @@ describe("config", () => {
     expect(rule?.destination).toBe(LINKS.raiseHand);
     expect(rule?.permanent).toBe(false);
     expect(LINKS.raiseHand).toMatch(
-      /^https:\/\/github\.com\/mcp-hangar\/mcp-hangar\/discussions(\/\d+)?$/
+      /^https:\/\/github\.com\/mcp-hangar\/mcp-hangar\/discussions\/\d+$/
     );
   });
 

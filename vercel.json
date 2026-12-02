@@ -70,7 +70,7 @@
   "redirects": [
     {
       "source": "/running",
-      "destination": "https://github.com/mcp-hangar/mcp-hangar/discussions",
+      "destination": "https://github.com/mcp-hangar/mcp-hangar/discussions/2350",
       "permanent": false
     },
     {
