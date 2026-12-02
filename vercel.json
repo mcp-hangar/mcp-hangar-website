@@ -69,6 +69,11 @@
   ],
   "redirects": [
     {
+      "source": "/running",
+      "destination": "https://github.com/mcp-hangar/mcp-hangar/discussions",
+      "permanent": false
+    },
+    {
       "source": "/:path*",
       "has": [
         {
