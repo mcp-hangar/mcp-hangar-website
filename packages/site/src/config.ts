@@ -11,7 +11,7 @@
  * a Learn page reads "Since X" or "Landing in X" (see lib/version-badge), and
  * a candidate for X is not X.
  */
-export const VERSION = "2.40.1";
+export const VERSION = "2.40.2";
 
 /** Version prefixed with a leading "v", e.g. "v1.4.0". */
 export const VERSION_TAG = `v${VERSION}`;
@@ -58,7 +58,16 @@ export const LINKS = {
    *  pages are not product docs (see lib/docs-publication). */
   contributing:
     "https://github.com/mcp-hangar/mcp-hangar/blob/main/CONTRIBUTING.md",
+  /** The pinned "Are you running Hangar? Tell us what for" discussion
+   *  (website#335). The footer links it directly; `/running` in vercel.json
+   *  redirects to the same place, because core's `init` prints that short URL
+   *  and a released wheel cannot be re-pointed. Change both together
+   *  (config.test.ts). */
+  raiseHand: "https://github.com/mcp-hangar/mcp-hangar/discussions/2350",
 } as const;
+
+/** The short URL core prints at the end of `mcp-hangar init`. */
+export const RAISE_HAND_PATH = "/running";
 
 /** The install command shown in the landing page. */
 export const INSTALL_COMMAND = "pip install mcp-hangar";

@@ -8,6 +8,7 @@ import {
   CATEGORY,
   DESCRIPTION,
   HERO_SUB,
+  RAISE_HAND_PATH,
 } from "../config";
 
 describe("config", () => {
@@ -27,6 +28,24 @@ describe("config", () => {
   it("links the changelog to core's releases, not the docs repo's changelog", () => {
     expect(LINKS.changelog).toBe(
       "https://github.com/mcp-hangar/mcp-hangar/releases"
+    );
+  });
+
+  // Core's `init` prints https://mcp-hangar.io/running, and a released wheel
+  // cannot be re-pointed, so the redirect is where the target lives. The
+  // footer links the target directly; the two must not drift apart. The
+  // redirect is temporary, so it can move without browsers caching it.
+  it("redirects the short URL init prints to the footer's raise-a-hand link", () => {
+    const vercel = JSON.parse(
+      readFileSync(new URL("../../../../vercel.json", import.meta.url), "utf8")
+    ) as {
+      redirects: { source: string; destination: string; permanent: boolean }[];
+    };
+    const rule = vercel.redirects.find((r) => r.source === RAISE_HAND_PATH);
+    expect(rule?.destination).toBe(LINKS.raiseHand);
+    expect(rule?.permanent).toBe(false);
+    expect(LINKS.raiseHand).toMatch(
+      /^https:\/\/github\.com\/mcp-hangar\/mcp-hangar\/discussions\/\d+$/
     );
   });
 
