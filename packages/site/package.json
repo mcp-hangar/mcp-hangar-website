@@ -26,7 +26,7 @@
     "@fontsource/ibm-plex-mono": "^5.3.0",
     "@fontsource/ibm-plex-sans": "^5.3.0",
     "@fontsource/schibsted-grotesk": "^5.3.0",
-    "@mcp-hangar/docs": "github:mcp-hangar/docs#777e8208d5a82259d27a3e4a1811ef1770b00c2e",
+    "@mcp-hangar/docs": "github:mcp-hangar/docs#7134bca5892d98d79c63abb80b2581b3d8a37d35",
     "@shikijs/rehype": "^4.6.0",
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.5",
