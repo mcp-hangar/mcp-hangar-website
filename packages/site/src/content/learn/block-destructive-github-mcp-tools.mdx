@@ -1,0 +1,267 @@
+---
+title: "Stop an AI agent from calling destructive tools on the GitHub MCP server"
+description: "Let an agent read GitHub through its MCP server, hold the writes you choose for your approval, refuse the rest, and read the record of each refusal."
+type: Tutorial
+level: Intro
+time: "10 min"
+theme: enforcement
+since: "2.37.0"
+updated: 2026-12-23
+tags: [tutorial, github, destructive-tools, approval, enforcement, laptop]
+---
+
+import Callout from '../../components/Callout.astro';
+
+## The problem
+
+The GitHub MCP server gives an agent tools to read issues and pull requests. The
+same server, with the same token, also gives it `delete_file`, `push_files` and
+`merge_pull_request`. A prompt that says "do not delete anything" is a request to
+the model, not a limit on it.
+
+The server marks destructive tools with a hint, but do not build a rule on it. In
+version 2.4.2 only `delete_file` carries `destructiveHint: true`;
+`merge_pull_request` and `push_files` carry no such hint. So this page names the
+tools an agent may use, and everything else is refused:
+
+| Tools | What happens |
+| --- | --- |
+| `issue_read`, `list_issues`, `pull_request_read`, `list_pull_requests`, `get_file_contents` | The call runs |
+| `issue_write`, `create_pull_request` | The call waits until you approve it |
+| Every other tool, `delete_file` included | The call is refused |
+
+## What you need
+
+- macOS or Linux, with Python 3.11 or later
+- Docker, running, because the GitHub server ships as a container image
+- A [fine-grained GitHub token](https://github.com/settings/personal-access-tokens/new)
+  limited to the repositories the agent needs
+
+## 1. Install Hangar
+
+```bash
+mkdir ~/hangar-github && cd ~/hangar-github
+python3 -m venv .venv
+source .venv/bin/activate
+pip install "mcp-hangar>=2.43"
+docker pull ghcr.io/github/github-mcp-server:v2.4.2
+```
+
+## 2. Write the rules
+
+```bash
+cat > hangar.yaml <<EOF
+mcp_servers:
+  github:
+    mode: subprocess
+    command: [docker, run, -i, --rm, -e, GITHUB_PERSONAL_ACCESS_TOKEN, "ghcr.io/github/github-mcp-server:v2.4.2"]
+    env:
+      GITHUB_PERSONAL_ACCESS_TOKEN: \${GITHUB_PERSONAL_ACCESS_TOKEN}
+    tools:
+      approval_list: [issue_write, create_pull_request]
+    tool_projection:
+      flat:
+        - issue_read
+        - list_issues
+        - pull_request_read
+        - list_pull_requests
+        - get_file_contents
+        - issue_write
+        - create_pull_request
+tool_access:
+  mode: front_door
+auth:
+  stdio:
+    principal: {id: agent, tenant_id: local, roles: [viewer]}
+event_store:
+  driver: sqlite
+  path: $PWD/events.db
+logging:
+  json_format: true
+  file: $PWD/hangar.log
+EOF
+```
+
+- `flat` is the whole list of tools the agent gets. A tool the server adds later
+  is not on it, so it is refused too.
+- `approval_list` holds two of them on every call.
+- The token stays out of the file. Hangar reads it from its environment.
+
+You approve calls with a second, smaller file. It has the role that may decide,
+which the agent's gateway does not get:
+
+```bash
+cat > approver.yaml <<EOF
+mcp_servers: {}
+auth:
+  stdio:
+    principal: {id: me, tenant_id: local, roles: [provider-admin]}
+event_store:
+  driver: sqlite
+  path: $PWD/events.db
+EOF
+```
+
+## 3. Try it without an agent
+
+This script sends the calls an agent would. It starts Hangar with the same
+command your MCP client will use:
+
+```bash
+cat > call.py <<'EOF'
+import asyncio
+import json
+import os
+import sys
+
+from mcp import Client, MCPError, StdioServerParameters, stdio_client
+
+hangar = StdioServerParameters(
+    command="mcp-hangar",
+    args=["--config", "hangar.yaml", "serve"],
+    env=dict(os.environ),
+)
+
+
+async def main(tool, arguments):
+    async with Client(stdio_client(hangar, errlog=open(os.devnull, "w"))) as client:
+        try:
+            result = await client.call_tool(tool, arguments)
+            print(result.content[0].text)
+        except MCPError as error:
+            print("refused:", error)
+
+
+asyncio.run(main(sys.argv[1], json.loads(sys.argv[2])))
+EOF
+```
+
+Put your token in the environment. This reads it without showing it or keeping it
+in your shell history:
+
+```bash
+printf 'GitHub token: ' && read -rs GITHUB_PERSONAL_ACCESS_TOKEN && export GITHUB_PERSONAL_ACCESS_TOKEN
+```
+
+**A read runs.** This one asks for a public issue:
+
+```bash
+python call.py issue_read '{"method": "get", "owner": "github", "repo": "github-mcp-server", "issue_number": 1}'
+```
+
+**A destructive call is refused.** Nothing can be deleted here: Hangar answers
+before the GitHub server is asked.
+
+```bash
+python call.py delete_file '{"owner": "your-name", "repo": "your-repo", "path": "README.md", "message": "Delete it", "branch": "main"}'
+```
+
+```text
+refused: Tool 'delete_file' not found
+```
+
+**A chosen write waits for you.** Put your own repository in place of `your-name`
+and `your-repo`. The command does not return yet:
+
+```bash
+python call.py issue_write '{"method": "create", "owner": "your-name", "repo": "your-repo", "title": "Test from an agent"}'
+```
+
+Within 50 seconds, open a second terminal and look at what is waiting:
+
+```bash
+cd ~/hangar-github && source .venv/bin/activate
+mcp-hangar --json approvals list --config approver.yaml
+```
+
+Copy the `approval_id` and decide. The first characters of the id are enough:
+
+```bash
+mcp-hangar approvals deny APPROVAL_ID --config approver.yaml --reason "not now"
+```
+
+The first terminal then shows the refusal, and no issue was created:
+
+```text
+Refused by MCP Hangar (approval): approval_denied. See why: mcp-hangar why 99987758-...
+not now
+```
+
+Run the `issue_write` call again and use `approve` instead of `deny`, and the
+issue is created. With no decision in time, the call is refused. How the hold
+works, what the approver sees and how to decide over the REST API is in
+[Require human approval for MCP tool calls](/learn/require-human-approval-for-mcp-tool-calls).
+
+## 4. Read the record
+
+There are two records, because there are two kinds of refusal.
+
+A call to a tool that is not on the list is a line in the log. It names the tool
+and the caller, not the arguments:
+
+```bash
+grep '"tool": "delete_file"' hangar.log
+```
+
+```json
+{"tool": "delete_file", "outcome": "not_found", "reason": "not_projected", "principal_id": "agent", "tenant_id": "local", ...}
+```
+
+A denied approval is in the event store, with who decided and why:
+
+```bash
+mcp-hangar --config hangar.yaml why
+```
+
+`why` does not list the `delete_file` call. On this setup a tool that is not on
+the list is treated as one that does not exist, and that leaves only the log line.
+
+## 5. Connect your client
+
+Add one entry to `.mcp.json` for Claude Code, or `.cursor/mcp.json` for Cursor,
+and remove the GitHub server's own entry. While that one is there, the client
+can still reach GitHub without these rules.
+
+```bash
+cat > .mcp.json <<EOF
+{
+  "mcpServers": {
+    "mcp-hangar": {
+      "type": "stdio",
+      "command": "$PWD/.venv/bin/mcp-hangar",
+      "args": ["--config", "$PWD/hangar.yaml", "serve"]
+    }
+  }
+}
+EOF
+```
+
+Start the client from the terminal where the token is set, so that Hangar gets it.
+For several servers and both clients at once, use the same config with more
+entries under `mcp_servers`.
+
+## What this does not protect against
+
+- **Other ways to GitHub.** Only MCP calls go through Hangar. An agent with a
+  shell can run `git push` or `gh`, use the token in its environment, edit
+  `hangar.yaml`, or approve its own calls with `approver.yaml`. If your agent has
+  a shell, limit that in the client, and run the approvals from an account or a
+  machine the agent cannot use.
+- **What a permitted tool does.** The rule is about the tool's name. Once
+  `issue_write` is approved it can close an issue as well as open one, so read the
+  arguments before you approve.
+- **What the agent reads.** An issue or a file can contain instructions aimed at
+  the model. Reads run, and their text reaches the model as it is.
+- **A token that can do too much.** Hangar does not narrow the token. Give it only
+  the repositories and permissions the agent needs: that limit holds everywhere.
+
+If you only want reads, the GitHub server can do that alone, with its own
+`--read-only` flag. Hangar is worth adding when some writes should wait for a
+person, when you want a record, or when the same rules should cover several
+servers.
+
+<Callout variant="note">
+  The list decides which tools exist. To also refuse a tool whose description
+  changes after you approved it, pin it: see
+  [Detect and block MCP tool rug pulls](/learn/detect-and-block-mcp-tool-rug-pulls).
+</Callout>
