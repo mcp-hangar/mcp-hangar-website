@@ -1,0 +1,213 @@
+---
+title: "Run several MCP servers behind one local gateway for Claude Code and Cursor"
+description: "Configure your MCP servers once on your laptop, point Claude Code and Cursor at the same config, and choose which tools either of them can call."
+type: Tutorial
+level: Intro
+time: "10 min"
+theme: enforcement
+since: "2.37.0"
+updated: 2026-12-23
+tags: [tutorial, laptop, claude-code, cursor, gateway]
+---
+
+import Callout from '../../components/Callout.astro';
+
+## The problem
+
+You use Claude Code and Cursor on the same laptop, with the same MCP servers.
+Each client has its own file that lists them, so every server is set up twice,
+and a tool you do not want an agent to use has to be turned off in two places.
+
+With MCP Hangar the servers are listed once, in one config. Each client gets a
+single entry, `mcp-hangar`, and that config decides which tools both of them see.
+
+## What you need
+
+- macOS or Linux, with Python 3.11 or later and `git`
+- [`uv`](https://docs.astral.sh/uv/getting-started/installation/), because the
+  two example servers start with its `uvx` command
+- Claude Code, Cursor, or both
+
+Everything below happens in a new directory. The settings you already have for
+Claude Code and Cursor are not touched.
+
+## 1. Install Hangar
+
+```bash
+mkdir ~/hangar-gateway && cd ~/hangar-gateway
+git init -q && git commit -q --allow-empty -m "First commit"
+python3 -m venv .venv
+source .venv/bin/activate
+pip install "mcp-hangar>=2.43"
+```
+
+The empty commit gives the `git` server something to show. Stay in this
+directory, with the environment active, for the rest of the page.
+
+## 2. List the servers once
+
+Two servers here, `git` and `time`. Yours go in the same way.
+
+```bash
+cat > hangar.yaml <<EOF
+mcp_servers:
+  git:
+    mode: subprocess
+    command: ["$(command -v uvx)", mcp-server-git@2026.12.18]
+    tool_projection:
+      flat: [git_status, git_log, git_diff]
+  time:
+    mode: subprocess
+    command: ["$(command -v uvx)", mcp-server-time@2026.12.18]
+    tool_projection:
+      flat: [get_current_time, convert_time]
+tool_access:
+  mode: front_door
+auth:
+  stdio:
+    principal: {id: local-user, tenant_id: local, roles: [viewer]}
+event_store:
+  driver: sqlite
+  path: $PWD/events.db
+logging:
+  json_format: true
+  file: $PWD/hangar.log
+EOF
+mcp-hangar config check hangar.yaml
+```
+
+- `flat` is the list of tools the clients get from that server. The `git` server
+  also has `git_commit`, `git_reset` and others. They are not on the list, so no
+  client can call them through Hangar.
+- `principal` names the caller. Over stdio that is whoever started the process,
+  which is you, so nothing is checked. Without this block Hangar serves no tools.
+- The paths are absolute because each client starts Hangar from a directory of
+  its own choosing.
+
+## 3. Connect both clients
+
+Claude Code reads `.mcp.json` in the project directory, and Cursor reads
+`.cursor/mcp.json`. Both get the same entry:
+
+```bash
+mkdir -p .cursor
+cat > .mcp.json <<EOF
+{
+  "mcpServers": {
+    "mcp-hangar": {
+      "type": "stdio",
+      "command": "$PWD/.venv/bin/mcp-hangar",
+      "args": ["--config", "$PWD/hangar.yaml", "serve"]
+    }
+  }
+}
+EOF
+cp .mcp.json .cursor/mcp.json
+```
+
+Open the directory in each client and allow the new server when it asks:
+
+- **Claude Code:** run `claude` here, approve `mcp-hangar`, then type `/mcp`.
+- **Cursor:** open the folder and turn on `mcp-hangar` in the MCP section of its
+  settings.
+
+Both show the same five tools from your two servers, beside a few read-only
+`hangar_*` tools such as `hangar_status`. Ask either one:
+
+```text
+Use the git_log tool to show the last commit in this repository.
+```
+
+## 4. See one call allowed and one refused
+
+In a client, a tool that is not on the list is simply absent, so the model has
+nothing to call. To see the refusal itself, send the call without a model. This
+script starts Hangar with the same command the clients use:
+
+```bash
+cat > call.py <<'EOF'
+import asyncio
+import os
+
+from mcp import Client, MCPError, StdioServerParameters, stdio_client
+
+hangar = StdioServerParameters(
+    command="mcp-hangar", args=["--config", "hangar.yaml", "serve"]
+)
+
+
+async def main():
+    async with Client(stdio_client(hangar, errlog=open(os.devnull, "w"))) as client:
+        for tool in ("git_log", "git_reset"):
+            try:
+                result = await client.call_tool(tool, {"repo_path": os.getcwd()})
+                print(tool, "allowed:", "First commit" in result.content[0].text)
+            except MCPError as error:
+                print(tool, "refused:", error)
+
+
+asyncio.run(main())
+EOF
+python call.py
+```
+
+```text
+git_log allowed: True
+git_reset refused: Tool 'git_reset' not found
+```
+
+The `git` server does have `git_reset`. Hangar answered for it, with the same
+error as for a tool that does not exist, and the server never got the call. The
+refusal is in the log both clients share:
+
+```bash
+grep '"tool": "git_reset"' hangar.log
+```
+
+The line has `"outcome": "not_found"` and `"reason": "not_projected"`, which
+means the tool is not in `flat`. To allow it, add it to `flat` and restart the client.
+
+## Use your own servers
+
+Add each server to `hangar.yaml` with `flat: []`, then ask it what it has:
+
+```bash
+mcp-hangar pin --config hangar.yaml --quiet
+```
+
+This starts every server and prints its tool names, each with a digest. Copy the
+names you want into `flat`. If two servers have a tool with the same name, Hangar
+serves neither, even when only one `flat` names it. Deny the name on the server
+you do not want it from, with `tools: {deny_list: [the_name]}`.
+
+To use the gateway in every project, put the same `mcp-hangar` entry in
+`~/.cursor/mcp.json`, and add it to Claude Code with:
+
+```bash
+claude mcp add --scope user mcp-hangar -- "$PWD/.venv/bin/mcp-hangar" --config "$PWD/hangar.yaml" serve
+```
+
+Then remove your servers' own entries from both clients. A server a client still
+lists itself is started by that client, and its calls do not go through Hangar.
+
+## When Hangar is the wrong choice
+
+- **You use one client and one or two servers.** The client can already turn
+  tools off and ask before a call. A gateway adds a process and a config file.
+- **You want to limit everything the agent does.** Only MCP calls go through
+  Hangar. An agent with a shell can still run `git reset` there, so that needs
+  the client's own permission rules.
+- **You need one running copy of each server.** Here the config and the log are
+  shared, but each client starts its own Hangar and its own servers. Two copies
+  of a server that keeps state in a file will both write to it. A single process
+  over HTTP is possible, but then every client needs a credential: see the
+  [authentication guide](/docs/guides/AUTHENTICATION).
+- **You want servers isolated from your machine, or a catalog to pick them from.**
+  A subprocess server runs with your own user's access. The
+  [comparison](/compare) lists gateways built around containers and catalogs.
+
+<Callout variant="note">
+  This page controls which tools exist for your clients. To also refuse a tool
+  whose description changes after you approved it, pin it: see
+  [From install to a governed deny](/learn/from-install-to-a-governed-deny-locally).
+</Callout>
