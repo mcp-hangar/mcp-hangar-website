@@ -28,6 +28,7 @@ export const READING_ORDER = [
   "stop-a-rescheduled-pod-from-answering-as-your-mcp-server", // the same, as the need
   "detect-and-block-mcp-tool-rug-pulls", // the need, in the words people search
   "control-mcp-server-egress-on-kubernetes",
+  "block-destructive-github-mcp-tools", // the same need with a real server: reads, held writes, refusals
   "require-human-approval-for-mcp-tool-calls",
   "bind-mcp-tokens-to-one-server",
   "governance-observability",
@@ -152,6 +153,10 @@ export const DEEPER_READING: Record<string, DocsLink[]> = {
   "control-mcp-server-egress-on-kubernetes": [
     { href: "/docs/guides/KUBERNETES", label: "Kubernetes guide" },
     { href: "/docs/guides/EGRESS_POLICY", label: "Egress policy guide" },
+  ],
+  "block-destructive-github-mcp-tools": [
+    { href: "/docs/guides/FRONT_DOOR", label: "Front door guide" },
+    { href: "/docs/reference/cli", label: "CLI reference: approvals and why" },
   ],
   "require-human-approval-for-mcp-tool-calls": [
     {
