@@ -167,7 +167,7 @@ test.describe("the comparison page with JavaScript off", () => {
   test("still carries every value and note", async ({ page }) => {
     await page.goto("/compare");
     const cells = page.locator("table.compare td");
-    await expect(cells).toHaveCount(105);
+    await expect(cells).toHaveCount(120);
     await page
       .locator("table.compare details")
       .first()
