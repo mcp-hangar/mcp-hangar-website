@@ -20,7 +20,7 @@ const n = GATES.length;
 <section id="how-a-call-is-decided" class="border-t border-rule scroll-mt-16">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-24">
     <header class="max-w-2xl mb-10">
-      <p class="font-mono text-xs text-ink-3 mb-3">01 · the path</p>
+      <p class="font-mono text-xs text-ink-3 mb-3">03 · the path</p>
       <h2 class="text-h2 text-ink mb-4">How a call is decided</h2>
       <p class="text-lead text-ink-2">
         A tool call passes {n} gates, in an order core fixes, before it reaches your server. The first one
@@ -37,7 +37,12 @@ const n = GATES.length;
           <p class="font-mono text-xs text-ink-3 mb-3">produces this record</p>
           <Record rows={PATH_RECORD} label="What the config decides, call by call">
             Reads pass, the write waits for a person, and anything else is refused. Verdicts from core {CORE.tag}{" "}
-            running this config in front of a stand-in server; the times are examples.
+            running this config in front of a stand-in server; the times are examples. In the file init writes,
+            each server also names the tools it serves under{" "}<a
+              href="/docs/guides/FRONT_DOOR#choosing-the-surface-tool_projectionflat"
+              class="text-ink-2 underline underline-offset-4 decoration-rule-strong hover:decoration-ink"
+              ><code class="font-mono">tool_projection.flat</code></a
+            >.
           </Record>
         </div>
     </div>

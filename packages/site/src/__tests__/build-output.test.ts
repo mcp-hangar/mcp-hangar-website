@@ -1,6 +1,8 @@
 import { describe, it, expect } from "vitest";
 import fs from "fs";
 import path from "path";
+import { INSTALL_COMMAND } from "../config";
+import { VERIFIED_ON } from "../data/compare";
 
 const DIST = path.join(process.cwd(), "dist");
 
@@ -32,23 +34,57 @@ describe("Build Output", () => {
     expect(html).toMatch(/Open-source MCP gateway · v\d+\.\d+\.\d+ · MIT/);
   });
 
-  it("should render the install command on index page", () => {
+  // The path from the hero to a working example: the command, then the
+  // quickstart, with the terminal tutorial and pip beside them.
+  it("should render the install command and the next step in the hero", () => {
     const html = readDistFile("index.html");
-    expect(html).toContain("pip install mcp-hangar");
+    const hero = html.slice(
+      html.indexOf("data-hero-path"),
+      html.indexOf("</section>")
+    );
+    const text = hero
+      .replace(/<[^>]+>/g, "")
+      .replaceAll("&amp;", "&")
+      .replaceAll("&quot;", '"')
+      .replaceAll("&#34;", '"');
+    expect(text).toContain(INSTALL_COMMAND);
+    const links = [...hero.matchAll(/<a\s[^>]*href="([^"]+)"/g)].map(
+      (m) => m[1]
+    );
+    expect(links).toEqual([
+      "/docs/getting-started/quickstart",
+      "/learn/from-install-to-a-governed-deny-locally",
+      "/docs/getting-started/quickstart#other-ways-to-install",
+    ]);
+    expect(text).toContain("Needs Python 3.11+");
+  });
+
+  it("should link the comparison and the need pages from the home page", () => {
+    const html = readDistFile("index.html");
+    const main = html.slice(html.indexOf("<main"), html.indexOf("</main>"));
+    for (const href of [
+      "/compare",
+      "/learn/one-local-mcp-gateway-for-claude-code-and-cursor",
+      "/learn/block-destructive-github-mcp-tools",
+    ])
+      expect(main).toContain(`href="${href}"`);
+    // The date beside /compare is the one its own data carries.
+    expect(main).toContain(`checked ${VERIFIED_ON}`);
   });
 
   it("should render the home sections, in order", () => {
     const html = readDistFile("index.html");
     const at = [
-      "Every MCP tool call ends in a verdict.",
-      "Put policy between an agent and its tools",
+      "An MCP tool can change after you approve it.",
+      "One command puts your servers behind Hangar",
+      "What you can control, and what is on by default",
       "How a call is decided",
-      "What you can prove afterwards",
+      "What you can check afterwards",
       "Start with the path that fits",
     ].map((t) => html.indexOf(t));
     for (const i of at) expect(i).toBeGreaterThan(-1);
     expect([...at].sort((x, y) => x - y)).toEqual(at);
-    expect(html.match(/<h2[\s>]/g)).toHaveLength(4);
+    expect(html.match(/<h2[\s>]/g)).toHaveLength(5);
   });
 
   it("should render footer with copyright or open source text", () => {
@@ -57,13 +93,17 @@ describe("Build Output", () => {
     expect(html).toContain("MIT License");
   });
 
-  // The hero names the verdict and the category; it does not argue for either.
-  it("should lead with the verdict and say what the product is", () => {
+  // The hero names the problem and who the product is for.
+  it("should lead with the problem and say what the product is", () => {
     const html = readDistFile("index.html");
-    expect(html).toContain("Every MCP tool call ends in a verdict.");
-    expect(html).toContain(
-      "Hangar is the MCP gateway that pins every tool, holds risky calls for approval, and enforces egress policy."
+    expect(html).toMatch(
+      /<h1[^>]*>\s*An MCP tool can change after you approve it\.\s*<\/h1>/
     );
+    expect(html).toContain(
+      "MCP Hangar runs on your laptop, between Claude Code or Cursor and your MCP servers. Setup pins the tools you have today. If a pinned tool changes, Hangar refuses the call."
+    );
+    // Wider than what ships: a hand-added tool is unpinned until pinned.
+    expect(html).not.toMatch(/pins every tool|enforces egress policy/i);
     // Kubernetes is one place it runs, not the premise (redesign D2).
     expect(html).toContain("Runs on a laptop, a VM, or Kubernetes.");
     expect(html).not.toContain("on Kubernetes.</p>");
@@ -74,7 +114,7 @@ describe("Build Output", () => {
   it("should describe the product the same way in meta, OG, JSON-LD and llms.txt", () => {
     const html = readDistFile("index.html");
     const lead =
-      "MCP Hangar is the MCP gateway that pins every tool, holds risky calls for approval, and enforces egress policy.";
+      "MCP Hangar is the MCP gateway that refuses pinned tools when they change, holds the calls you choose for approval, and controls server egress on Kubernetes.";
     expect(html).toMatch(
       new RegExp(`<meta name="description" content="${lead}`)
     );
