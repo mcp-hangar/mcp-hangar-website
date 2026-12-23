@@ -5,67 +5,82 @@
       "name": "Bifrost",
       "repo": "maximhq/bifrost",
       "license": "Apache-2.0",
-      "verifiedSha": "21e226373d94382a2d6740770828470d25fb0d91",
-      "verifiedAt": "2026-11-12"
+      "verifiedSha": "8353720f8ebc800705991e49ccb007a03e553228",
+      "verifiedAt": "2026-12-23"
     },
     {
       "id": "contextforge",
       "name": "ContextForge",
       "repo": "IBM/mcp-context-forge",
       "license": "Apache-2.0",
-      "verifiedSha": "1f8b9bf0a265649d72b76205f50c9aa1a3d65a34",
-      "verifiedAt": "2026-11-12"
+      "verifiedSha": "336b7f350acc61550cbad85779355df455d55fa8",
+      "verifiedAt": "2026-12-23"
     },
     {
       "id": "obot",
       "name": "Obot",
       "repo": "obot-platform/obot",
       "license": "MIT",
-      "verifiedSha": "d8e5db5c87dc6f1471349a224d9f3e41bf2b3bb1",
-      "verifiedAt": "2026-11-12"
+      "verifiedSha": "0563dac658fd8015c5daa7bea44da8dd674024c5",
+      "verifiedAt": "2026-12-23"
     },
     {
       "id": "docker",
       "name": "Docker MCP Gateway",
       "repo": "docker/mcp-gateway",
       "license": "MIT",
-      "verifiedSha": "7e0f34277c91855ad861eeff536b4fdc77420593",
-      "verifiedAt": "2026-11-12"
+      "verifiedSha": "4b5180c5ba8e1b456c53b36b7f90f17964131a16",
+      "verifiedAt": "2026-12-23"
     },
     {
       "id": "microsoft",
       "name": "Microsoft MCP Gateway",
       "repo": "microsoft/mcp-gateway",
       "license": "MIT",
-      "verifiedSha": "cf9f5e9eff89276bc3fc42f0ae4d6109d70e5509",
-      "verifiedAt": "2026-11-12"
+      "verifiedSha": "45fd4046b2d0fa9931098015f0abf47c55d3be16",
+      "verifiedAt": "2026-12-23"
     },
     {
       "id": "kuadrant",
       "name": "Kuadrant MCP Gateway",
       "repo": "Kuadrant/mcp-gateway",
       "license": "Apache-2.0",
-      "verifiedSha": "98a4ccb0450fb93cc35782d40c5e8294d5c34125",
-      "verifiedAt": "2026-11-12"
+      "verifiedSha": "0c1a6774948a36daf8eb2b7800a72f658fc665eb",
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "toolhive",
+      "name": "ToolHive",
+      "repo": "stacklok/toolhive",
+      "license": "Apache-2.0",
+      "verifiedSha": "e6a4236e64867ef72cf37c87cb3c4153541a2f04",
+      "verifiedAt": "2026-12-23",
+      "alsoVerified": [
+        {
+          "repo": "stacklok/toolhive-studio",
+          "sha": "41b79a78bf8c0cccb6d66ed9bb0075c73a391539",
+          "version": "desktop app"
+        }
+      ]
     },
     {
       "id": "hangar",
       "name": "MCP Hangar",
       "repo": "mcp-hangar/mcp-hangar",
       "license": "MIT",
-      "verifiedSha": "0c70812bb5b47163f10caf32af65cf9d80f8ab40",
-      "version": "2.36.6",
-      "verifiedAt": "2026-11-12",
+      "verifiedSha": "05874a11c7ee094e6f29db8324d5d547500f68cc",
+      "version": "2.43.0",
+      "verifiedAt": "2026-12-23",
       "alsoVerified": [
         {
           "repo": "mcp-hangar/mcp-hangar-operator",
-          "sha": "71afc22b1dacef76b03d5ed47bb45be5ac8216dc",
-          "version": "operator 0.17.39"
+          "sha": "f564357445841de54102cccd41d9ff3becbcb387",
+          "version": "operator 0.17.42"
         },
         {
           "repo": "mcp-hangar/helm-charts",
-          "sha": "8a0ffe7792c886c12f53db869cc734b22bf060af",
-          "version": "charts 0.15.60 / 0.12.55"
+          "sha": "a064617ba212635faa9c06e33d602b4944c7bfe7",
+          "version": "charts 0.15.74 / 0.12.58"
         }
       ]
     }
@@ -78,11 +93,11 @@
       "note": "Apache-2.0; guardrails, SSO/SCIM, RBAC, signed audit logs, clustering, token exchange, Edge are enterprise",
       "evidence": [
         {
-          "url": "https://github.com/maximhq/bifrost/blob/21e226373d94382a2d6740770828470d25fb0d91/LICENSE#L1-L3",
+          "url": "https://github.com/maximhq/bifrost/blob/8353720f8ebc800705991e49ccb007a03e553228/LICENSE#L1-L3",
           "kind": "code"
         },
         {
-          "url": "https://github.com/maximhq/bifrost/blob/21e226373d94382a2d6740770828470d25fb0d91/docs/enterprise/overview.mdx#L7-L7",
+          "url": "https://github.com/maximhq/bifrost/blob/8353720f8ebc800705991e49ccb007a03e553228/docs/enterprise/overview.mdx#L7-L7",
           "kind": "docs"
         },
         {
@@ -98,15 +113,15 @@
       "note": "Virtual-key headers; OAuth 2.1 AS on /mcp (DCR, PKCE S256, RFC 8707, RFC 9728, CIMD); user/SSO mode is enterprise",
       "evidence": [
         {
-          "url": "https://github.com/maximhq/bifrost/blob/21e226373d94382a2d6740770828470d25fb0d91/transports/bifrost-http/handlers/mcpserver.go#L884-L1023",
+          "url": "https://github.com/maximhq/bifrost/blob/8353720f8ebc800705991e49ccb007a03e553228/transports/bifrost-http/handlers/mcpserver.go#L1053-L1192",
           "kind": "code"
         },
         {
-          "url": "https://github.com/maximhq/bifrost/blob/21e226373d94382a2d6740770828470d25fb0d91/transports/bifrost-http/handlers/mcpoauth2issuance.go#L32-L80",
+          "url": "https://github.com/maximhq/bifrost/blob/8353720f8ebc800705991e49ccb007a03e553228/transports/bifrost-http/handlers/mcpoauth2issuance.go#L35-L67",
           "kind": "code"
         },
         {
-          "url": "https://github.com/maximhq/bifrost/blob/21e226373d94382a2d6740770828470d25fb0d91/transports/bifrost-http/handlers/mcpoauth2discovery.go#L40-L52",
+          "url": "https://github.com/maximhq/bifrost/blob/8353720f8ebc800705991e49ccb007a03e553228/transports/bifrost-http/handlers/mcpoauth2discovery.go#L43-L55",
           "kind": "code"
         }
       ]
@@ -118,15 +133,15 @@
       "note": "Per-virtual-key tool allow-lists enforced at tools/list and tools/call; Virtual MCPs serve tool subsets at /mcp/<slug>",
       "evidence": [
         {
-          "url": "https://github.com/maximhq/bifrost/blob/21e226373d94382a2d6740770828470d25fb0d91/plugins/governance/main.go#L1767-L1786",
+          "url": "https://github.com/maximhq/bifrost/blob/8353720f8ebc800705991e49ccb007a03e553228/plugins/governance/main.go#L1306-L1325",
           "kind": "code"
         },
         {
-          "url": "https://github.com/maximhq/bifrost/blob/21e226373d94382a2d6740770828470d25fb0d91/transports/bifrost-http/handlers/mcpserver.go#L778-L806",
+          "url": "https://github.com/maximhq/bifrost/blob/8353720f8ebc800705991e49ccb007a03e553228/transports/bifrost-http/handlers/mcpserver.go#L949-L977",
           "kind": "code"
         },
         {
-          "url": "https://github.com/maximhq/bifrost/blob/21e226373d94382a2d6740770828470d25fb0d91/docs/mcp/virtual-mcps.mdx#L9-L13",
+          "url": "https://github.com/maximhq/bifrost/blob/8353720f8ebc800705991e49ccb007a03e553228/docs/mcp/virtual-mcps.mdx#L9-L13",
           "kind": "docs"
         }
       ]
@@ -135,18 +150,18 @@
       "product": "bifrost",
       "row": "upstream-creds",
       "value": "yes",
-      "note": "Shared headers/OAuth and per-user OAuth/headers in OSS; RFC 8693 token exchange requires an enterprise SCIM IdP",
+      "note": "Shared or per-user OAuth/headers, client credentials, SigV4 in OSS; RFC 8693 exchange needs an enterprise SCIM IdP",
       "evidence": [
         {
-          "url": "https://github.com/maximhq/bifrost/blob/21e226373d94382a2d6740770828470d25fb0d91/core/mcp/credstore/credstore.go#L48-L55",
+          "url": "https://github.com/maximhq/bifrost/blob/8353720f8ebc800705991e49ccb007a03e553228/core/mcp/credstore/credstore.go#L48-L60",
           "kind": "code"
         },
         {
-          "url": "https://github.com/maximhq/bifrost/blob/21e226373d94382a2d6740770828470d25fb0d91/framework/oauth2/tokenexchange.go#L63-L69",
+          "url": "https://github.com/maximhq/bifrost/blob/8353720f8ebc800705991e49ccb007a03e553228/framework/oauth2/tokenexchange.go#L64-L70",
           "kind": "code"
         },
         {
-          "url": "https://github.com/maximhq/bifrost/blob/21e226373d94382a2d6740770828470d25fb0d91/docs/mcp/auth/token-exchange.mdx#L19-L19",
+          "url": "https://github.com/maximhq/bifrost/blob/8353720f8ebc800705991e49ccb007a03e553228/docs/mcp/auth/token-exchange.mdx#L19-L19",
           "kind": "docs"
         }
       ]
@@ -158,7 +173,7 @@
       "note": "OSS Go .so plugin hooks see tool args and results, no validator ships; regex/secrets/LLM/ML guardrails are enterprise",
       "evidence": [
         {
-          "url": "https://github.com/maximhq/bifrost/blob/21e226373d94382a2d6740770828470d25fb0d91/docs/enterprise/guardrails.mdx#L191-L201",
+          "url": "https://github.com/maximhq/bifrost/blob/8353720f8ebc800705991e49ccb007a03e553228/docs/enterprise/guardrails.mdx#L207-L217",
           "kind": "docs"
         },
         {
@@ -166,7 +181,7 @@
           "kind": "docs"
         },
         {
-          "url": "https://github.com/maximhq/bifrost/blob/21e226373d94382a2d6740770828470d25fb0d91/core/mcp/pluginpipeline.go#L39-L52",
+          "url": "https://github.com/maximhq/bifrost/blob/8353720f8ebc800705991e49ccb007a03e553228/core/mcp/pluginpipeline.go#L39-L52",
           "kind": "code"
         }
       ]
@@ -178,15 +193,15 @@
       "note": "Structured MCP tool-call log in OSS; HMAC-signed audit log (enterprise) covers admin events; refusals name permit",
       "evidence": [
         {
-          "url": "https://github.com/maximhq/bifrost/blob/21e226373d94382a2d6740770828470d25fb0d91/framework/logstore/tables.go#L1971-L2022",
+          "url": "https://github.com/maximhq/bifrost/blob/8353720f8ebc800705991e49ccb007a03e553228/framework/logstore/tables.go#L2059-L2111",
           "kind": "code"
         },
         {
-          "url": "https://github.com/maximhq/bifrost/blob/21e226373d94382a2d6740770828470d25fb0d91/plugins/logging/main.go#L3792-L3810",
+          "url": "https://github.com/maximhq/bifrost/blob/8353720f8ebc800705991e49ccb007a03e553228/plugins/logging/main.go#L4004-L4024",
           "kind": "code"
         },
         {
-          "url": "https://github.com/maximhq/bifrost/blob/21e226373d94382a2d6740770828470d25fb0d91/docs/enterprise/audit-logs.mdx#L9-L11",
+          "url": "https://github.com/maximhq/bifrost/blob/8353720f8ebc800705991e49ccb007a03e553228/docs/enterprise/audit-logs.mdx#L9-L11",
           "kind": "docs"
         }
       ]
@@ -198,15 +213,15 @@
       "note": "Binary via npx, Docker image, Helm chart (HPA, Postgres, multi-replica); no operator or CRDs; clustering is enterprise",
       "evidence": [
         {
-          "url": "https://github.com/maximhq/bifrost/blob/21e226373d94382a2d6740770828470d25fb0d91/helm-charts/bifrost/Chart.yaml#L1-L5",
+          "url": "https://github.com/maximhq/bifrost/blob/8353720f8ebc800705991e49ccb007a03e553228/helm-charts/bifrost/Chart.yaml#L1-L6",
           "kind": "code"
         },
         {
-          "url": "https://github.com/maximhq/bifrost/blob/21e226373d94382a2d6740770828470d25fb0d91/transports/Dockerfile#L54-L120",
+          "url": "https://github.com/maximhq/bifrost/blob/8353720f8ebc800705991e49ccb007a03e553228/transports/Dockerfile#L54-L121",
           "kind": "code"
         },
         {
-          "url": "https://github.com/maximhq/bifrost/blob/21e226373d94382a2d6740770828470d25fb0d91/docs/enterprise/clustering.mdx#L1-L9",
+          "url": "https://github.com/maximhq/bifrost/blob/8353720f8ebc800705991e49ccb007a03e553228/docs/enterprise/clustering.mdx#L1-L9",
           "kind": "docs"
         }
       ]
@@ -218,7 +233,7 @@
       "note": "SHA-256 over discovered tools dedups change callbacks; no approved digest checked at tools/call",
       "evidence": [
         {
-          "url": "https://github.com/maximhq/bifrost/blob/21e226373d94382a2d6740770828470d25fb0d91/core/mcp/utils.go#L29-L45",
+          "url": "https://github.com/maximhq/bifrost/blob/8353720f8ebc800705991e49ccb007a03e553228/core/mcp/utils.go#L33-L49",
           "kind": "code"
         }
       ]
@@ -230,11 +245,11 @@
       "note": "Re-lists tools on tools/list_changed and republishes /mcp; no compare-and-refuse/withhold/warn on changed definitions",
       "evidence": [
         {
-          "url": "https://github.com/maximhq/bifrost/blob/21e226373d94382a2d6740770828470d25fb0d91/core/mcp/toolslistchanged.go#L99-L110",
+          "url": "https://github.com/maximhq/bifrost/blob/8353720f8ebc800705991e49ccb007a03e553228/core/mcp/toolslistchanged.go#L99-L110",
           "kind": "code"
         },
         {
-          "url": "https://github.com/maximhq/bifrost/blob/21e226373d94382a2d6740770828470d25fb0d91/transports/bifrost-http/server/server.go#L3872-L3874",
+          "url": "https://github.com/maximhq/bifrost/blob/8353720f8ebc800705991e49ccb007a03e553228/transports/bifrost-http/server/server.go#L4207-L4209",
           "kind": "code"
         }
       ]
@@ -253,11 +268,11 @@
       "note": "No gateway hold or timeout; agent mode returns non-auto tool calls to the app; elicitation is forwarded, not approval",
       "evidence": [
         {
-          "url": "https://github.com/maximhq/bifrost/blob/21e226373d94382a2d6740770828470d25fb0d91/core/mcp/agent.go#L183-L190",
+          "url": "https://github.com/maximhq/bifrost/blob/8353720f8ebc800705991e49ccb007a03e553228/core/mcp/agent.go#L183-L196",
           "kind": "code"
         },
         {
-          "url": "https://github.com/maximhq/bifrost/blob/21e226373d94382a2d6740770828470d25fb0d91/docs/mcp/agent-mode.mdx#L25-L25",
+          "url": "https://github.com/maximhq/bifrost/blob/8353720f8ebc800705991e49ccb007a03e553228/docs/mcp/agent-mode.mdx#L25-L25",
           "kind": "docs"
         }
       ]
@@ -276,15 +291,15 @@
       "note": "Multi-provider routing with fallbacks; per-virtual-key budgets, token and request rate limits",
       "evidence": [
         {
-          "url": "https://github.com/maximhq/bifrost/blob/21e226373d94382a2d6740770828470d25fb0d91/plugins/governance/main.go#L987-L991",
+          "url": "https://github.com/maximhq/bifrost/blob/8353720f8ebc800705991e49ccb007a03e553228/plugins/governance/main.go#L853-L857",
           "kind": "code"
         },
         {
-          "url": "https://github.com/maximhq/bifrost/blob/21e226373d94382a2d6740770828470d25fb0d91/plugins/governance/store.go#L2278-L2282",
+          "url": "https://github.com/maximhq/bifrost/blob/8353720f8ebc800705991e49ccb007a03e553228/plugins/governance/store.go#L2191-L2196",
           "kind": "code"
         },
         {
-          "url": "https://github.com/maximhq/bifrost/blob/21e226373d94382a2d6740770828470d25fb0d91/core/bifrost.go#L5861-L5876",
+          "url": "https://github.com/maximhq/bifrost/blob/8353720f8ebc800705991e49ccb007a03e553228/core/bifrost.go#L6083-L6098",
           "kind": "code"
         }
       ]
@@ -296,11 +311,11 @@
       "note": "Bifrost Edge endpoint agent inventories MCP servers in desktop AI app configs; needs Enterprise with Edge entitlement",
       "evidence": [
         {
-          "url": "https://github.com/maximhq/bifrost/blob/21e226373d94382a2d6740770828470d25fb0d91/docs/edge/mcp-governance.mdx#L18-L18",
+          "url": "https://github.com/maximhq/bifrost/blob/8353720f8ebc800705991e49ccb007a03e553228/docs/edge/mcp-governance.mdx#L18-L18",
           "kind": "docs"
         },
         {
-          "url": "https://github.com/maximhq/bifrost/blob/21e226373d94382a2d6740770828470d25fb0d91/docs/edge/setup.mdx#L25-L25",
+          "url": "https://github.com/maximhq/bifrost/blob/8353720f8ebc800705991e49ccb007a03e553228/docs/edge/setup.mdx#L25-L25",
           "kind": "docs"
         }
       ]
@@ -312,15 +327,15 @@
       "note": "Catalog: MCP library with browse/install UI; runtime: stdio servers as host subprocesses, no sandbox",
       "evidence": [
         {
-          "url": "https://github.com/maximhq/bifrost/blob/21e226373d94382a2d6740770828470d25fb0d91/transports/bifrost-http/handlers/mcp.go#L109-L112",
+          "url": "https://github.com/maximhq/bifrost/blob/8353720f8ebc800705991e49ccb007a03e553228/transports/bifrost-http/handlers/mcp.go#L192-L195",
           "kind": "code"
         },
         {
-          "url": "https://github.com/maximhq/bifrost/blob/21e226373d94382a2d6740770828470d25fb0d91/framework/configstore/tables/mcplibrary.go#L9-L24",
+          "url": "https://github.com/maximhq/bifrost/blob/8353720f8ebc800705991e49ccb007a03e553228/framework/configstore/tables/mcplibrary.go#L9-L24",
           "kind": "code"
         },
         {
-          "url": "https://github.com/maximhq/bifrost/blob/21e226373d94382a2d6740770828470d25fb0d91/core/mcp/clientmanager.go#L4075",
+          "url": "https://github.com/maximhq/bifrost/blob/8353720f8ebc800705991e49ccb007a03e553228/core/mcp/clientmanager.go#L4451",
           "kind": "code"
         }
       ]
@@ -332,11 +347,11 @@
       "note": "Apache-2.0; no paid or enterprise-gated security features found in repo or docs",
       "evidence": [
         {
-          "url": "https://github.com/IBM/mcp-context-forge/blob/1f8b9bf0a265649d72b76205f50c9aa1a3d65a34/LICENSE#L1-L3",
+          "url": "https://github.com/IBM/mcp-context-forge/blob/336b7f350acc61550cbad85779355df455d55fa8/LICENSE#L1-L3",
           "kind": "code"
         },
         {
-          "url": "https://github.com/IBM/mcp-context-forge/blob/1f8b9bf0a265649d72b76205f50c9aa1a3d65a34/pyproject.toml#L59-L60",
+          "url": "https://github.com/IBM/mcp-context-forge/blob/336b7f350acc61550cbad85779355df455d55fa8/pyproject.toml#L58-L59",
           "kind": "code"
         }
       ]
@@ -348,15 +363,15 @@
       "note": "Gateway JWT, API tokens, SSO (OIDC, Keycloak, Entra, ADFS); OAuth resource server, RFC 9728 PRM, audience check",
       "evidence": [
         {
-          "url": "https://github.com/IBM/mcp-context-forge/blob/1f8b9bf0a265649d72b76205f50c9aa1a3d65a34/mcpgateway/transports/streamablehttp_transport.py#L6862-L6925",
+          "url": "https://github.com/IBM/mcp-context-forge/blob/336b7f350acc61550cbad85779355df455d55fa8/mcpgateway/transports/streamablehttp_transport.py#L7042-L7110",
           "kind": "code"
         },
         {
-          "url": "https://github.com/IBM/mcp-context-forge/blob/1f8b9bf0a265649d72b76205f50c9aa1a3d65a34/mcpgateway/routers/well_known.py#L123-L137",
+          "url": "https://github.com/IBM/mcp-context-forge/blob/336b7f350acc61550cbad85779355df455d55fa8/mcpgateway/routers/well_known.py#L111-L125",
           "kind": "code"
         },
         {
-          "url": "https://github.com/IBM/mcp-context-forge/blob/1f8b9bf0a265649d72b76205f50c9aa1a3d65a34/mcpgateway/auth.py#L1491-L1499",
+          "url": "https://github.com/IBM/mcp-context-forge/blob/336b7f350acc61550cbad85779355df455d55fa8/mcpgateway/auth.py#L1579-L1587",
           "kind": "code"
         }
       ]
@@ -368,15 +383,15 @@
       "note": "Virtual servers expose a tool subset, enforced at tools/call; tokens scoped to server_id; team visibility",
       "evidence": [
         {
-          "url": "https://github.com/IBM/mcp-context-forge/blob/1f8b9bf0a265649d72b76205f50c9aa1a3d65a34/mcpgateway/services/tool_service.py#L5355-L5374",
+          "url": "https://github.com/IBM/mcp-context-forge/blob/336b7f350acc61550cbad85779355df455d55fa8/mcpgateway/services/tool_service.py#L5911-L5930",
           "kind": "code"
         },
         {
-          "url": "https://github.com/IBM/mcp-context-forge/blob/1f8b9bf0a265649d72b76205f50c9aa1a3d65a34/mcpgateway/middleware/token_scoping.py#L1414-L1421",
+          "url": "https://github.com/IBM/mcp-context-forge/blob/336b7f350acc61550cbad85779355df455d55fa8/mcpgateway/middleware/token_scoping.py#L1345-L1352",
           "kind": "code"
         },
         {
-          "url": "https://github.com/IBM/mcp-context-forge/blob/1f8b9bf0a265649d72b76205f50c9aa1a3d65a34/mcpgateway/db.py#L4469",
+          "url": "https://github.com/IBM/mcp-context-forge/blob/336b7f350acc61550cbad85779355df455d55fa8/mcpgateway/db.py#L4495",
           "kind": "code"
         }
       ]
@@ -388,11 +403,11 @@
       "note": "Shared (basic/bearer/headers/client_credentials); per-user OAuth auth-code and Vault creds; RFC 8693 exchange",
       "evidence": [
         {
-          "url": "https://github.com/IBM/mcp-context-forge/blob/1f8b9bf0a265649d72b76205f50c9aa1a3d65a34/mcpgateway/services/tool_service.py#L6229-L6290",
+          "url": "https://github.com/IBM/mcp-context-forge/blob/336b7f350acc61550cbad85779355df455d55fa8/mcpgateway/services/tool_service.py#L6864-L6925",
           "kind": "code"
         },
         {
-          "url": "https://github.com/IBM/mcp-context-forge/blob/1f8b9bf0a265649d72b76205f50c9aa1a3d65a34/mcpgateway/services/token_exchange_actor.py#L1-L16",
+          "url": "https://github.com/IBM/mcp-context-forge/blob/336b7f350acc61550cbad85779355df455d55fa8/mcpgateway/services/token_exchange_actor.py#L1-L16",
           "kind": "code"
         }
       ]
@@ -404,15 +419,15 @@
       "note": "Args and results via tool_pre/post_invoke plugins (regex, lexicon, LLM Guard, Granite); opt-in; schema arg check",
       "evidence": [
         {
-          "url": "https://github.com/IBM/mcp-context-forge/blob/1f8b9bf0a265649d72b76205f50c9aa1a3d65a34/mcpgateway/services/tool_service.py#L5876-L5888",
+          "url": "https://github.com/IBM/mcp-context-forge/blob/336b7f350acc61550cbad85779355df455d55fa8/mcpgateway/services/tool_service.py#L6506-L6518",
           "kind": "code"
         },
         {
-          "url": "https://github.com/IBM/mcp-context-forge/blob/1f8b9bf0a265649d72b76205f50c9aa1a3d65a34/mcpgateway/services/tool_service.py#L7214-L7222",
+          "url": "https://github.com/IBM/mcp-context-forge/blob/336b7f350acc61550cbad85779355df455d55fa8/mcpgateway/services/tool_service.py#L7726-L7734",
           "kind": "code"
         },
         {
-          "url": "https://github.com/IBM/mcp-context-forge/blob/1f8b9bf0a265649d72b76205f50c9aa1a3d65a34/docs/docs/manage/configuration-plugins.md#L23",
+          "url": "https://github.com/IBM/mcp-context-forge/blob/336b7f350acc61550cbad85779355df455d55fa8/docs/docs/manage/configuration-plugins.md#L23",
           "kind": "docs"
         }
       ]
@@ -424,15 +439,15 @@
       "note": "Structured logs and tool.invoke spans with caller; plugin decision spans; no hash chain or signatures found",
       "evidence": [
         {
-          "url": "https://github.com/IBM/mcp-context-forge/blob/1f8b9bf0a265649d72b76205f50c9aa1a3d65a34/mcpgateway/services/tool_service.py#L5789-L5799",
+          "url": "https://github.com/IBM/mcp-context-forge/blob/336b7f350acc61550cbad85779355df455d55fa8/mcpgateway/services/tool_service.py#L6410-L6420",
           "kind": "code"
         },
         {
-          "url": "https://github.com/IBM/mcp-context-forge/blob/1f8b9bf0a265649d72b76205f50c9aa1a3d65a34/mcpgateway/plugins/control_telemetry.py#L677-L688",
+          "url": "https://github.com/IBM/mcp-context-forge/blob/336b7f350acc61550cbad85779355df455d55fa8/mcpgateway/plugins/control_telemetry.py#L677-L688",
           "kind": "code"
         },
         {
-          "url": "https://github.com/IBM/mcp-context-forge/blob/1f8b9bf0a265649d72b76205f50c9aa1a3d65a34/mcpgateway/config.py#L2418",
+          "url": "https://github.com/IBM/mcp-context-forge/blob/336b7f350acc61550cbad85779355df455d55fa8/mcpgateway/config.py#L2540",
           "kind": "code"
         }
       ]
@@ -444,15 +459,15 @@
       "note": "PyPI CLI, container image, docker-compose, Helm chart (2 replicas, HPA, Postgres, Redis); no own operator/CRDs",
       "evidence": [
         {
-          "url": "https://github.com/IBM/mcp-context-forge/blob/1f8b9bf0a265649d72b76205f50c9aa1a3d65a34/Containerfile#L304",
+          "url": "https://github.com/IBM/mcp-context-forge/blob/336b7f350acc61550cbad85779355df455d55fa8/Containerfile#L304",
           "kind": "code"
         },
         {
-          "url": "https://github.com/IBM/mcp-context-forge/blob/1f8b9bf0a265649d72b76205f50c9aa1a3d65a34/charts/mcp-stack/values.yaml#L71",
+          "url": "https://github.com/IBM/mcp-context-forge/blob/336b7f350acc61550cbad85779355df455d55fa8/charts/mcp-stack/values.yaml#L71",
           "kind": "code"
         },
         {
-          "url": "https://github.com/IBM/mcp-context-forge/blob/1f8b9bf0a265649d72b76205f50c9aa1a3d65a34/pyproject.toml#L325",
+          "url": "https://github.com/IBM/mcp-context-forge/blob/336b7f350acc61550cbad85779355df455d55fa8/pyproject.toml#L345",
           "kind": "code"
         }
       ]
@@ -464,11 +479,11 @@
       "note": "No digest or pin over tool definitions; refresh compares fields and overwrites them (see drift)",
       "evidence": [
         {
-          "url": "https://github.com/IBM/mcp-context-forge/blob/1f8b9bf0a265649d72b76205f50c9aa1a3d65a34/mcpgateway/services/gateway_service.py#L7298-L7314",
+          "url": "https://github.com/IBM/mcp-context-forge/blob/336b7f350acc61550cbad85779355df455d55fa8/mcpgateway/services/gateway_service.py#L7652-L7668",
           "kind": "code"
         },
         {
-          "url": "https://github.com/IBM/mcp-context-forge/blob/1f8b9bf0a265649d72b76205f50c9aa1a3d65a34/mcpgateway/services/gateway_service.py#L7349-L7362",
+          "url": "https://github.com/IBM/mcp-context-forge/blob/336b7f350acc61550cbad85779355df455d55fa8/mcpgateway/services/gateway_service.py#L7703-L7716",
           "kind": "code"
         }
       ]
@@ -480,15 +495,15 @@
       "note": "list_changed and refresh overwrite changed definitions; CEL description policy re-run on fetch can disable a tool",
       "evidence": [
         {
-          "url": "https://github.com/IBM/mcp-context-forge/blob/1f8b9bf0a265649d72b76205f50c9aa1a3d65a34/mcpgateway/services/notification_service.py#L1254-L1261",
+          "url": "https://github.com/IBM/mcp-context-forge/blob/336b7f350acc61550cbad85779355df455d55fa8/mcpgateway/services/notification_service.py#L1254-L1261",
           "kind": "code"
         },
         {
-          "url": "https://github.com/IBM/mcp-context-forge/blob/1f8b9bf0a265649d72b76205f50c9aa1a3d65a34/mcpgateway/services/gateway_service.py#L7339-L7362",
+          "url": "https://github.com/IBM/mcp-context-forge/blob/336b7f350acc61550cbad85779355df455d55fa8/mcpgateway/services/gateway_service.py#L7693-L7716",
           "kind": "code"
         },
         {
-          "url": "https://github.com/IBM/mcp-context-forge/blob/1f8b9bf0a265649d72b76205f50c9aa1a3d65a34/mcpgateway/services/tool_validation_policy.py#L210-L235",
+          "url": "https://github.com/IBM/mcp-context-forge/blob/336b7f350acc61550cbad85779355df455d55fa8/mcpgateway/services/tool_validation_policy.py#L210-L235",
           "kind": "code"
         }
       ]
@@ -504,8 +519,13 @@
       "product": "contextforge",
       "row": "approval",
       "value": "not-found",
-      "note": "No hold-for-approval on tools/call found; MCP elicitation pass-through and SSO signup approval are not this",
-      "evidence": []
+      "note": "No hold of tools/call found; code prepares for an elicit plugin hook its plugin framework does not have yet",
+      "evidence": [
+        {
+          "url": "https://github.com/IBM/mcp-context-forge/blob/336b7f350acc61550cbad85779355df455d55fa8/mcpgateway/services/tool_service.py#L8052-L8066",
+          "kind": "code"
+        }
+      ]
     },
     {
       "product": "contextforge",
@@ -521,15 +541,15 @@
       "note": "OpenAI-compatible proxy to OpenAI/Azure/Anthropic/Bedrock/watsonx/Ollama; per-token request limits; no budgets",
       "evidence": [
         {
-          "url": "https://github.com/IBM/mcp-context-forge/blob/1f8b9bf0a265649d72b76205f50c9aa1a3d65a34/mcpgateway/routers/llm_proxy_router.py#L43-L60",
+          "url": "https://github.com/IBM/mcp-context-forge/blob/336b7f350acc61550cbad85779355df455d55fa8/mcpgateway/routers/llm_proxy_router.py#L43-L60",
           "kind": "code"
         },
         {
-          "url": "https://github.com/IBM/mcp-context-forge/blob/1f8b9bf0a265649d72b76205f50c9aa1a3d65a34/mcpgateway/llm_schemas.py#L33-L43",
+          "url": "https://github.com/IBM/mcp-context-forge/blob/336b7f350acc61550cbad85779355df455d55fa8/mcpgateway/llm_schemas.py#L33-L43",
           "kind": "code"
         },
         {
-          "url": "https://github.com/IBM/mcp-context-forge/blob/1f8b9bf0a265649d72b76205f50c9aa1a3d65a34/mcpgateway/middleware/token_scoping.py#L651-L690",
+          "url": "https://github.com/IBM/mcp-context-forge/blob/336b7f350acc61550cbad85779355df455d55fa8/mcpgateway/middleware/token_scoping.py#L706-L745",
           "kind": "code"
         }
       ]
@@ -548,15 +568,15 @@
       "note": "Catalog: entries registered from the admin UI and API; no container or sandbox runtime found",
       "evidence": [
         {
-          "url": "https://github.com/IBM/mcp-context-forge/blob/1f8b9bf0a265649d72b76205f50c9aa1a3d65a34/mcpgateway/routers/catalog.py#L84-L88",
+          "url": "https://github.com/IBM/mcp-context-forge/blob/336b7f350acc61550cbad85779355df455d55fa8/mcpgateway/routers/catalog.py#L84-L88",
           "kind": "code"
         },
         {
-          "url": "https://github.com/IBM/mcp-context-forge/blob/1f8b9bf0a265649d72b76205f50c9aa1a3d65a34/mcpgateway/config.py#L1326-L1327",
+          "url": "https://github.com/IBM/mcp-context-forge/blob/336b7f350acc61550cbad85779355df455d55fa8/mcpgateway/config.py#L1430-L1431",
           "kind": "code"
         },
         {
-          "url": "https://github.com/IBM/mcp-context-forge/blob/1f8b9bf0a265649d72b76205f50c9aa1a3d65a34/mcp-catalog.yml#L24-L26",
+          "url": "https://github.com/IBM/mcp-context-forge/blob/336b7f350acc61550cbad85779355df455d55fa8/mcp-catalog.yml#L24-L26",
           "kind": "code"
         }
       ]
@@ -565,18 +585,18 @@
       "product": "obot",
       "row": "license",
       "value": "enterprise",
-      "note": "MIT; Entra/Okta/OneLogin/JumpCloud/Keycloak/Auth0 SSO need a license key (free registration); >100 users/devices paid",
+      "note": "MIT; Entra, Okta, PingFederate and other enterprise SSO need a license key (free registration); >100 users/devices paid",
       "evidence": [
         {
-          "url": "https://github.com/obot-platform/obot/blob/d8e5db5c87dc6f1471349a224d9f3e41bf2b3bb1/LICENSE#L1-L3",
+          "url": "https://github.com/obot-platform/obot/blob/0563dac658fd8015c5daa7bea44da8dd674024c5/LICENSE#L1-L3",
           "kind": "code"
         },
         {
-          "url": "https://github.com/obot-platform/obot/blob/d8e5db5c87dc6f1471349a224d9f3e41bf2b3bb1/docs/docs/enterprise/overview.md#L15-L35",
+          "url": "https://github.com/obot-platform/obot/blob/0563dac658fd8015c5daa7bea44da8dd674024c5/docs/docs/enterprise/overview.md#L15-L34",
           "kind": "docs"
         },
         {
-          "url": "https://github.com/obot-platform/obot/blob/d8e5db5c87dc6f1471349a224d9f3e41bf2b3bb1/pkg/license/entitlements.go#L25-L44",
+          "url": "https://github.com/obot-platform/obot/blob/0563dac658fd8015c5daa7bea44da8dd674024c5/pkg/license/entitlements.go#L25-L55",
           "kind": "code"
         }
       ]
@@ -588,15 +608,15 @@
       "note": "OAuth 2.1 AS: DCR, PKCE, resource param, RFC 9728 metadata, CIMD, private_key_jwt; API keys; OIDC/OAuth SSO providers",
       "evidence": [
         {
-          "url": "https://github.com/obot-platform/obot/blob/d8e5db5c87dc6f1471349a224d9f3e41bf2b3bb1/pkg/services/config.go#L1145-L1159",
+          "url": "https://github.com/obot-platform/obot/blob/0563dac658fd8015c5daa7bea44da8dd674024c5/pkg/services/config.go#L1211-L1225",
           "kind": "code"
         },
         {
-          "url": "https://github.com/obot-platform/obot/blob/d8e5db5c87dc6f1471349a224d9f3e41bf2b3bb1/pkg/api/handlers/wellknown/handler.go#L19-L26",
+          "url": "https://github.com/obot-platform/obot/blob/0563dac658fd8015c5daa7bea44da8dd674024c5/pkg/api/handlers/wellknown/handler.go#L19-L26",
           "kind": "code"
         },
         {
-          "url": "https://github.com/obot-platform/obot/blob/d8e5db5c87dc6f1471349a224d9f3e41bf2b3bb1/pkg/gateway/server/apikey_auth.go#L38-L64",
+          "url": "https://github.com/obot-platform/obot/blob/0563dac658fd8015c5daa7bea44da8dd674024c5/pkg/gateway/server/apikey_auth.go#L60-L73",
           "kind": "code"
         }
       ]
@@ -608,15 +628,15 @@
       "note": "vMCPs with per-component tool selection; per-user/group profiles grant tool subsets; API keys scoped to MCP server IDs",
       "evidence": [
         {
-          "url": "https://github.com/obot-platform/obot/blob/d8e5db5c87dc6f1471349a224d9f3e41bf2b3bb1/pkg/mcp/vmcp.go#L189-L194",
+          "url": "https://github.com/obot-platform/obot/blob/0563dac658fd8015c5daa7bea44da8dd674024c5/pkg/mcp/vmcp.go#L260-L265",
           "kind": "code"
         },
         {
-          "url": "https://github.com/obot-platform/obot/blob/d8e5db5c87dc6f1471349a224d9f3e41bf2b3bb1/pkg/mcp/vmcp.go#L267-L279",
+          "url": "https://github.com/obot-platform/obot/blob/0563dac658fd8015c5daa7bea44da8dd674024c5/pkg/mcp/vmcp.go#L517-L529",
           "kind": "code"
         },
         {
-          "url": "https://github.com/obot-platform/obot/blob/d8e5db5c87dc6f1471349a224d9f3e41bf2b3bb1/pkg/gateway/server/apikey_auth.go#L99-L106",
+          "url": "https://github.com/obot-platform/obot/blob/0563dac658fd8015c5daa7bea44da8dd674024c5/pkg/gateway/server/apikey_auth.go#L126-L133",
           "kind": "code"
         }
       ]
@@ -625,18 +645,18 @@
       "product": "obot",
       "row": "upstream-creds",
       "value": "yes",
-      "note": "Per-user upstream OAuth tokens; shared fixed config or user-supplied values per vMCP policy; no RFC 8693 found",
+      "note": "Per-user upstream OAuth tokens; shared fixed config or user-supplied values per vMCP policy; no RFC 8693 exchange found",
       "evidence": [
         {
-          "url": "https://github.com/obot-platform/obot/blob/d8e5db5c87dc6f1471349a224d9f3e41bf2b3bb1/pkg/api/handlers/mcpgateway/handler.go#L345-L356",
+          "url": "https://github.com/obot-platform/obot/blob/0563dac658fd8015c5daa7bea44da8dd674024c5/pkg/api/handlers/mcpgateway/handler.go#L572-L617",
           "kind": "code"
         },
         {
-          "url": "https://github.com/obot-platform/obot/blob/d8e5db5c87dc6f1471349a224d9f3e41bf2b3bb1/pkg/gateway/types/tokens.go#L56-L71",
+          "url": "https://github.com/obot-platform/obot/blob/0563dac658fd8015c5daa7bea44da8dd674024c5/pkg/gateway/types/tokens.go#L56-L76",
           "kind": "code"
         },
         {
-          "url": "https://github.com/obot-platform/obot/blob/d8e5db5c87dc6f1471349a224d9f3e41bf2b3bb1/apiclient/types/vmcp.go#L10-L14",
+          "url": "https://github.com/obot-platform/obot/blob/0563dac658fd8015c5daa7bea44da8dd674024c5/apiclient/types/vmcp.go#L17-L19",
           "kind": "code"
         }
       ]
@@ -648,15 +668,15 @@
       "note": "Filters on tools/call args and results: regex/secrets rules, LLM judge, third-party ML services, webhooks",
       "evidence": [
         {
-          "url": "https://github.com/obot-platform/obot/blob/d8e5db5c87dc6f1471349a224d9f3e41bf2b3bb1/pkg/api/handlers/mcpgateway/handler.go#L475-L505",
+          "url": "https://github.com/obot-platform/obot/blob/0563dac658fd8015c5daa7bea44da8dd674024c5/pkg/api/handlers/mcpgateway/handler.go#L742-L772",
           "kind": "code"
         },
         {
-          "url": "https://github.com/obot-platform/obot/blob/d8e5db5c87dc6f1471349a224d9f3e41bf2b3bb1/pkg/api/handlers/mcpgateway/handler.go#L536",
+          "url": "https://github.com/obot-platform/obot/blob/0563dac658fd8015c5daa7bea44da8dd674024c5/pkg/api/handlers/mcpgateway/handler.go#L820",
           "kind": "code"
         },
         {
-          "url": "https://github.com/obot-platform/obot/blob/d8e5db5c87dc6f1471349a224d9f3e41bf2b3bb1/docs/docs/functionality/filters.md#L76-L83",
+          "url": "https://github.com/obot-platform/obot/blob/0563dac658fd8015c5daa7bea44da8dd674024c5/docs/docs/functionality/filters.md#L76-L83",
           "kind": "docs"
         }
       ]
@@ -668,15 +688,15 @@
       "note": "Structured MCP audit log with per-filter status and reason for blocked calls; no hash chain or signatures found",
       "evidence": [
         {
-          "url": "https://github.com/obot-platform/obot/blob/d8e5db5c87dc6f1471349a224d9f3e41bf2b3bb1/pkg/gateway/types/mcpauditlog.go#L23-L73",
+          "url": "https://github.com/obot-platform/obot/blob/0563dac658fd8015c5daa7bea44da8dd674024c5/pkg/gateway/types/mcpauditlog.go#L23-L129",
           "kind": "code"
         },
         {
-          "url": "https://github.com/obot-platform/obot/blob/d8e5db5c87dc6f1471349a224d9f3e41bf2b3bb1/pkg/gateway/types/mcpauditlog.go#L139-L147",
+          "url": "https://github.com/obot-platform/obot/blob/0563dac658fd8015c5daa7bea44da8dd674024c5/pkg/gateway/types/mcpauditlog.go#L200-L208",
           "kind": "code"
         },
         {
-          "url": "https://github.com/obot-platform/obot/blob/d8e5db5c87dc6f1471349a224d9f3e41bf2b3bb1/pkg/api/handlers/mcpgateway/proxy_audit.go#L203-L212",
+          "url": "https://github.com/obot-platform/obot/blob/0563dac658fd8015c5daa7bea44da8dd674024c5/pkg/api/handlers/mcpgateway/proxy_audit.go#L258-L267",
           "kind": "code"
         }
       ]
@@ -688,15 +708,15 @@
       "note": "Docker image, Helm chart, multi-replica on external PostgreSQL; darwin/linux/windows binaries; no K8s operator",
       "evidence": [
         {
-          "url": "https://github.com/obot-platform/obot/blob/d8e5db5c87dc6f1471349a224d9f3e41bf2b3bb1/Dockerfile#L61-L95",
+          "url": "https://github.com/obot-platform/obot/blob/0563dac658fd8015c5daa7bea44da8dd674024c5/Dockerfile#L69-L104",
           "kind": "code"
         },
         {
-          "url": "https://github.com/obot-platform/obot/blob/d8e5db5c87dc6f1471349a224d9f3e41bf2b3bb1/chart/values.yaml#L1-L3",
+          "url": "https://github.com/obot-platform/obot/blob/0563dac658fd8015c5daa7bea44da8dd674024c5/chart/values.yaml#L1-L3",
           "kind": "code"
         },
         {
-          "url": "https://github.com/obot-platform/obot/blob/d8e5db5c87dc6f1471349a224d9f3e41bf2b3bb1/docs/docs/operations/high-availability.md#L7-L9",
+          "url": "https://github.com/obot-platform/obot/blob/0563dac658fd8015c5daa7bea44da8dd674024c5/docs/docs/operations/high-availability.md#L7-L9",
           "kind": "docs"
         }
       ]
@@ -708,7 +728,7 @@
       "note": "No digest over tool definitions found; stored tool description is marked display-only, live description is served",
       "evidence": [
         {
-          "url": "https://github.com/obot-platform/obot/blob/d8e5db5c87dc6f1471349a224d9f3e41bf2b3bb1/apiclient/types/mcpserver.go#L183-L200",
+          "url": "https://github.com/obot-platform/obot/blob/0563dac658fd8015c5daa7bea44da8dd674024c5/apiclient/types/mcpserver.go#L186-L203",
           "kind": "code"
         }
       ]
@@ -720,7 +740,7 @@
       "note": "list_changed refreshes the tool catalog; catalog-entry snapshot digest flags server config updates, not tools",
       "evidence": [
         {
-          "url": "https://github.com/obot-platform/obot/blob/d8e5db5c87dc6f1471349a224d9f3e41bf2b3bb1/pkg/vmcp/drift.go#L10-L21",
+          "url": "https://github.com/obot-platform/obot/blob/0563dac658fd8015c5daa7bea44da8dd674024c5/pkg/vmcp/drift.go#L10-L21",
           "kind": "code"
         }
       ]
@@ -739,7 +759,7 @@
       "note": "No gateway hold of tools/call found; built-in Inspector chat client asks the user before each call (client-side)",
       "evidence": [
         {
-          "url": "https://github.com/obot-platform/obot/blob/d8e5db5c87dc6f1471349a224d9f3e41bf2b3bb1/docs/docs/mcp-gateway/inspector.md#L81-L84",
+          "url": "https://github.com/obot-platform/obot/blob/0563dac658fd8015c5daa7bea44da8dd674024c5/docs/docs/mcp-gateway/inspector.md#L81-L84",
           "kind": "docs"
         }
       ]
@@ -747,19 +767,19 @@
     {
       "product": "obot",
       "row": "egress",
-      "value": "yes",
-      "note": "Helm NetworkPolicy blocks private ranges; per-server domain allowlist resource enforced via Aviatrix; default allow",
+      "value": "partial",
+      "note": "Kubernetes: NetworkPolicy blocks private ranges, per-server domain allowlist only via Aviatrix; none for Docker found",
       "evidence": [
         {
-          "url": "https://github.com/obot-platform/obot/blob/d8e5db5c87dc6f1471349a224d9f3e41bf2b3bb1/chart/templates/networkpolicy.yaml#L1-L58",
+          "url": "https://github.com/obot-platform/obot/blob/0563dac658fd8015c5daa7bea44da8dd674024c5/chart/templates/networkpolicy.yaml#L1-L58",
           "kind": "code"
         },
         {
-          "url": "https://github.com/obot-platform/obot/blob/d8e5db5c87dc6f1471349a224d9f3e41bf2b3bb1/pkg/controller/handlers/mcpserver/mcpserver.go#L66-L123",
+          "url": "https://github.com/obot-platform/obot/blob/0563dac658fd8015c5daa7bea44da8dd674024c5/pkg/controller/handlers/mcpserver/mcpserver.go#L65-L122",
           "kind": "code"
         },
         {
-          "url": "https://github.com/obot-platform/obot/blob/d8e5db5c87dc6f1471349a224d9f3e41bf2b3bb1/docs/docs/configuration/mcp-server-egress-control.md#L52-L58",
+          "url": "https://github.com/obot-platform/obot/blob/0563dac658fd8015c5daa7bea44da8dd674024c5/docs/docs/configuration/mcp-server-egress-control.md#L52-L58",
           "kind": "docs"
         }
       ]
@@ -771,11 +791,11 @@
       "note": "LLM proxy on Bifrost with provider routing, fallbacks, per-profile budgets on spend, tokens or requests per user",
       "evidence": [
         {
-          "url": "https://github.com/obot-platform/obot/blob/d8e5db5c87dc6f1471349a224d9f3e41bf2b3bb1/pkg/gateway/server/router.go#L70-L75",
+          "url": "https://github.com/obot-platform/obot/blob/0563dac658fd8015c5daa7bea44da8dd674024c5/pkg/gateway/server/router.go#L69-L74",
           "kind": "code"
         },
         {
-          "url": "https://github.com/obot-platform/obot/blob/d8e5db5c87dc6f1471349a224d9f3e41bf2b3bb1/pkg/gateway/server/llmproxy_engine.go#L658-L671",
+          "url": "https://github.com/obot-platform/obot/blob/0563dac658fd8015c5daa7bea44da8dd674024c5/pkg/gateway/server/llmproxy_engine.go#L652-L672",
           "kind": "code"
         }
       ]
@@ -787,15 +807,15 @@
       "note": "Obot Sentry agent (separate MIT repo) uploads scans of MCP servers, skills, clients; inventory views in server",
       "evidence": [
         {
-          "url": "https://github.com/obot-platform/obot/blob/d8e5db5c87dc6f1471349a224d9f3e41bf2b3bb1/pkg/api/router/router.go#L620-L623",
+          "url": "https://github.com/obot-platform/obot/blob/0563dac658fd8015c5daa7bea44da8dd674024c5/pkg/api/router/router.go#L674-L677",
           "kind": "code"
         },
         {
-          "url": "https://github.com/obot-platform/obot/blob/d8e5db5c87dc6f1471349a224d9f3e41bf2b3bb1/apiclient/types/devicescan.go#L9-L28",
+          "url": "https://github.com/obot-platform/obot/blob/0563dac658fd8015c5daa7bea44da8dd674024c5/apiclient/types/devicescan.go#L9-L28",
           "kind": "code"
         },
         {
-          "url": "https://github.com/obot-platform/obot/blob/d8e5db5c87dc6f1471349a224d9f3e41bf2b3bb1/docs/docs/device-management/inventory.md#L5-L30",
+          "url": "https://github.com/obot-platform/obot/blob/0563dac658fd8015c5daa7bea44da8dd674024c5/docs/docs/device-management/inventory.md#L5-L30",
           "kind": "docs"
         }
       ]
@@ -807,15 +827,15 @@
       "note": "Runtime: Docker containers or K8s pods; catalog with browse UI and API",
       "evidence": [
         {
-          "url": "https://github.com/obot-platform/obot/blob/d8e5db5c87dc6f1471349a224d9f3e41bf2b3bb1/pkg/mcp/manager.go#L149-L199",
+          "url": "https://github.com/obot-platform/obot/blob/0563dac658fd8015c5daa7bea44da8dd674024c5/pkg/mcp/manager.go#L160-L210",
           "kind": "code"
         },
         {
-          "url": "https://github.com/obot-platform/obot/blob/d8e5db5c87dc6f1471349a224d9f3e41bf2b3bb1/pkg/api/router/router.go#L163-L169",
+          "url": "https://github.com/obot-platform/obot/blob/0563dac658fd8015c5daa7bea44da8dd674024c5/pkg/api/router/router.go#L203-L209",
           "kind": "code"
         },
         {
-          "url": "https://github.com/obot-platform/obot/blob/d8e5db5c87dc6f1471349a224d9f3e41bf2b3bb1/ui/user/src/routes/mcp-servers/%2Bpage.svelte#L180-L190",
+          "url": "https://github.com/obot-platform/obot/blob/0563dac658fd8015c5daa7bea44da8dd674024c5/ui/user/src/routes/mcp-servers/%2Bpage.svelte#L181-L191",
           "kind": "code"
         }
       ]
@@ -827,11 +847,11 @@
       "note": "MIT; policy evaluation, policy audit and group tool scoping need Docker AI Governance (via sales)",
       "evidence": [
         {
-          "url": "https://github.com/docker/mcp-gateway/blob/7e0f34277c91855ad861eeff536b4fdc77420593/LICENSE#L1",
+          "url": "https://github.com/docker/mcp-gateway/blob/4b5180c5ba8e1b456c53b36b7f90f17964131a16/LICENSE#L1",
           "kind": "code"
         },
         {
-          "url": "https://github.com/docker/mcp-gateway/blob/7e0f34277c91855ad861eeff536b4fdc77420593/pkg/policy/policy.go#L103-L116",
+          "url": "https://github.com/docker/mcp-gateway/blob/4b5180c5ba8e1b456c53b36b7f90f17964131a16/pkg/policy/policy.go#L103-L116",
           "kind": "code"
         },
         {
@@ -847,15 +867,15 @@
       "note": "One static Bearer token (MCP_GATEWAY_AUTH_TOKEN or generated) on SSE/streaming; stdio has none; no OAuth/JWT/SSO",
       "evidence": [
         {
-          "url": "https://github.com/docker/mcp-gateway/blob/7e0f34277c91855ad861eeff536b4fdc77420593/pkg/gateway/auth.go#L34-L87",
+          "url": "https://github.com/docker/mcp-gateway/blob/4b5180c5ba8e1b456c53b36b7f90f17964131a16/pkg/gateway/auth.go#L34-L87",
           "kind": "code"
         },
         {
-          "url": "https://github.com/docker/mcp-gateway/blob/7e0f34277c91855ad861eeff536b4fdc77420593/pkg/gateway/transport.go#L51-L68",
+          "url": "https://github.com/docker/mcp-gateway/blob/4b5180c5ba8e1b456c53b36b7f90f17964131a16/pkg/gateway/transport.go#L51-L68",
           "kind": "code"
         },
         {
-          "url": "https://github.com/docker/mcp-gateway/blob/7e0f34277c91855ad861eeff536b4fdc77420593/pkg/gateway/run.go#L494-L517",
+          "url": "https://github.com/docker/mcp-gateway/blob/4b5180c5ba8e1b456c53b36b7f90f17964131a16/pkg/gateway/run.go#L494-L517",
           "kind": "code"
         }
       ]
@@ -867,15 +887,15 @@
       "note": "Gateway-wide tool lists via --tools, tools.yaml, profiles; no per-caller scoping; Desktop policy can deny tools",
       "evidence": [
         {
-          "url": "https://github.com/docker/mcp-gateway/blob/7e0f34277c91855ad861eeff536b4fdc77420593/pkg/gateway/capabilitites.go#L351-L379",
+          "url": "https://github.com/docker/mcp-gateway/blob/4b5180c5ba8e1b456c53b36b7f90f17964131a16/pkg/gateway/capabilitites.go#L351-L379",
           "kind": "code"
         },
         {
-          "url": "https://github.com/docker/mcp-gateway/blob/7e0f34277c91855ad861eeff536b4fdc77420593/pkg/gateway/configuration_workingset.go#L212-L225",
+          "url": "https://github.com/docker/mcp-gateway/blob/4b5180c5ba8e1b456c53b36b7f90f17964131a16/pkg/gateway/configuration_workingset.go#L212-L225",
           "kind": "code"
         },
         {
-          "url": "https://github.com/docker/mcp-gateway/blob/7e0f34277c91855ad861eeff536b4fdc77420593/pkg/gateway/configuration.go#L123-L153",
+          "url": "https://github.com/docker/mcp-gateway/blob/4b5180c5ba8e1b456c53b36b7f90f17964131a16/pkg/gateway/configuration.go#L123-L153",
           "kind": "code"
         }
       ]
@@ -887,15 +907,15 @@
       "note": "Shared per-server secrets and OAuth tokens (DCR) via Desktop or credential helper; no per-user tokens, no RFC 8693",
       "evidence": [
         {
-          "url": "https://github.com/docker/mcp-gateway/blob/7e0f34277c91855ad861eeff536b4fdc77420593/pkg/mcp/remote.go#L94-L118",
+          "url": "https://github.com/docker/mcp-gateway/blob/4b5180c5ba8e1b456c53b36b7f90f17964131a16/pkg/mcp/remote.go#L94-L118",
           "kind": "code"
         },
         {
-          "url": "https://github.com/docker/mcp-gateway/blob/7e0f34277c91855ad861eeff536b4fdc77420593/pkg/oauth/credhelper.go#L78-L90",
+          "url": "https://github.com/docker/mcp-gateway/blob/4b5180c5ba8e1b456c53b36b7f90f17964131a16/pkg/oauth/credhelper.go#L78-L90",
           "kind": "code"
         },
         {
-          "url": "https://github.com/docker/mcp-gateway/blob/7e0f34277c91855ad861eeff536b4fdc77420593/pkg/gateway/clientpool.go#L378-L391",
+          "url": "https://github.com/docker/mcp-gateway/blob/4b5180c5ba8e1b456c53b36b7f90f17964131a16/pkg/gateway/clientpool.go#L378-L391",
           "kind": "code"
         }
       ]
@@ -907,15 +927,15 @@
       "note": "Args and text results: regex secret scanner (block-secrets, default on); before/after exec, docker, http interceptors",
       "evidence": [
         {
-          "url": "https://github.com/docker/mcp-gateway/blob/7e0f34277c91855ad861eeff536b4fdc77420593/pkg/interceptors/block_secrets.go#L14-L75",
+          "url": "https://github.com/docker/mcp-gateway/blob/4b5180c5ba8e1b456c53b36b7f90f17964131a16/pkg/interceptors/block_secrets.go#L14-L75",
           "kind": "code"
         },
         {
-          "url": "https://github.com/docker/mcp-gateway/blob/7e0f34277c91855ad861eeff536b4fdc77420593/pkg/interceptors/interceptors.go#L21-L145",
+          "url": "https://github.com/docker/mcp-gateway/blob/4b5180c5ba8e1b456c53b36b7f90f17964131a16/pkg/interceptors/interceptors.go#L21-L145",
           "kind": "code"
         },
         {
-          "url": "https://github.com/docker/mcp-gateway/blob/7e0f34277c91855ad861eeff536b4fdc77420593/pkg/gateway/run.go#L313",
+          "url": "https://github.com/docker/mcp-gateway/blob/4b5180c5ba8e1b456c53b36b7f90f17964131a16/pkg/gateway/run.go#L313",
           "kind": "code"
         }
       ]
@@ -927,15 +947,15 @@
       "note": "log-calls writes text lines (tool, arg shape, time); structured policy events go to Desktop; no signing or hash chain",
       "evidence": [
         {
-          "url": "https://github.com/docker/mcp-gateway/blob/7e0f34277c91855ad861eeff536b4fdc77420593/pkg/interceptors/log_calls.go#L12-L48",
+          "url": "https://github.com/docker/mcp-gateway/blob/4b5180c5ba8e1b456c53b36b7f90f17964131a16/pkg/interceptors/log_calls.go#L12-L48",
           "kind": "code"
         },
         {
-          "url": "https://github.com/docker/mcp-gateway/blob/7e0f34277c91855ad861eeff536b4fdc77420593/pkg/gateway/policy_audit.go#L18-L30",
+          "url": "https://github.com/docker/mcp-gateway/blob/4b5180c5ba8e1b456c53b36b7f90f17964131a16/pkg/gateway/policy_audit.go#L18-L30",
           "kind": "code"
         },
         {
-          "url": "https://github.com/docker/mcp-gateway/blob/7e0f34277c91855ad861eeff536b4fdc77420593/pkg/policy/audit.go#L35-L80",
+          "url": "https://github.com/docker/mcp-gateway/blob/4b5180c5ba8e1b456c53b36b7f90f17964131a16/pkg/policy/audit.go#L35-L80",
           "kind": "code"
         }
       ]
@@ -947,11 +967,11 @@
       "note": "Docker CLI plugin binary, gateway Docker image and dind image, compose examples; no Helm, operator or shared-state HA",
       "evidence": [
         {
-          "url": "https://github.com/docker/mcp-gateway/blob/7e0f34277c91855ad861eeff536b4fdc77420593/Dockerfile#L128-L134",
+          "url": "https://github.com/docker/mcp-gateway/blob/4b5180c5ba8e1b456c53b36b7f90f17964131a16/Dockerfile#L128-L134",
           "kind": "code"
         },
         {
-          "url": "https://github.com/docker/mcp-gateway/blob/7e0f34277c91855ad861eeff536b4fdc77420593/examples/minimal-compose/compose.yaml#L1-L7",
+          "url": "https://github.com/docker/mcp-gateway/blob/4b5180c5ba8e1b456c53b36b7f90f17964131a16/examples/minimal-compose/compose.yaml#L1-L7",
           "kind": "code"
         }
       ]
@@ -963,7 +983,7 @@
       "note": "Image digests and signatures verified for mcp/ images; no digest over tool definitions found",
       "evidence": [
         {
-          "url": "https://github.com/docker/mcp-gateway/blob/7e0f34277c91855ad861eeff536b4fdc77420593/pkg/gateway/pull.go#L69-L94",
+          "url": "https://github.com/docker/mcp-gateway/blob/4b5180c5ba8e1b456c53b36b7f90f17964131a16/pkg/gateway/pull.go#L69-L94",
           "kind": "code"
         }
       ]
@@ -975,11 +995,11 @@
       "note": "tools/list_changed triggers a capability refresh; no comparison to known definitions found",
       "evidence": [
         {
-          "url": "https://github.com/docker/mcp-gateway/blob/7e0f34277c91855ad861eeff536b4fdc77420593/pkg/mcp/mcp_client.go#L34-L38",
+          "url": "https://github.com/docker/mcp-gateway/blob/4b5180c5ba8e1b456c53b36b7f90f17964131a16/pkg/mcp/mcp_client.go#L34-L38",
           "kind": "code"
         },
         {
-          "url": "https://github.com/docker/mcp-gateway/blob/7e0f34277c91855ad861eeff536b4fdc77420593/pkg/gateway/run.go#L559-L603",
+          "url": "https://github.com/docker/mcp-gateway/blob/4b5180c5ba8e1b456c53b36b7f90f17964131a16/pkg/gateway/run.go#L559-L603",
           "kind": "code"
         }
       ]
@@ -998,7 +1018,7 @@
       "note": "No held tools/call pending human approval; MCP elicitation requests are forwarded to the client",
       "evidence": [
         {
-          "url": "https://github.com/docker/mcp-gateway/blob/7e0f34277c91855ad861eeff536b4fdc77420593/pkg/mcp/mcp_client.go#L59-L64",
+          "url": "https://github.com/docker/mcp-gateway/blob/4b5180c5ba8e1b456c53b36b7f90f17964131a16/pkg/mcp/mcp_client.go#L59-L64",
           "kind": "code"
         }
       ]
@@ -1010,15 +1030,15 @@
       "note": "Docker-level: disableNetwork runs --network none; --block-network with allowHosts adds proxy containers; no Kubernetes",
       "evidence": [
         {
-          "url": "https://github.com/docker/mcp-gateway/blob/7e0f34277c91855ad861eeff536b4fdc77420593/pkg/gateway/clientpool.go#L356-L364",
+          "url": "https://github.com/docker/mcp-gateway/blob/4b5180c5ba8e1b456c53b36b7f90f17964131a16/pkg/gateway/clientpool.go#L356-L364",
           "kind": "code"
         },
         {
-          "url": "https://github.com/docker/mcp-gateway/blob/7e0f34277c91855ad861eeff536b4fdc77420593/pkg/gateway/clientpool.go#L535-L540",
+          "url": "https://github.com/docker/mcp-gateway/blob/4b5180c5ba8e1b456c53b36b7f90f17964131a16/pkg/gateway/clientpool.go#L535-L540",
           "kind": "code"
         },
         {
-          "url": "https://github.com/docker/mcp-gateway/blob/7e0f34277c91855ad861eeff536b4fdc77420593/docs/security.md#L96-L99",
+          "url": "https://github.com/docker/mcp-gateway/blob/4b5180c5ba8e1b456c53b36b7f90f17964131a16/docs/security.md#L96-L99",
           "kind": "docs"
         }
       ]
@@ -1037,11 +1057,11 @@
       "note": "CLI reads local MCP client configs (Claude, Cursor, Codex, others) on one machine; no fleet inventory or endpoint agent",
       "evidence": [
         {
-          "url": "https://github.com/docker/mcp-gateway/blob/7e0f34277c91855ad861eeff536b4fdc77420593/pkg/client/config.yml#L1-L19",
+          "url": "https://github.com/docker/mcp-gateway/blob/4b5180c5ba8e1b456c53b36b7f90f17964131a16/pkg/client/config.yml#L1-L19",
           "kind": "code"
         },
         {
-          "url": "https://github.com/docker/mcp-gateway/blob/7e0f34277c91855ad861eeff536b4fdc77420593/pkg/client/global.go#L95-L111",
+          "url": "https://github.com/docker/mcp-gateway/blob/4b5180c5ba8e1b456c53b36b7f90f17964131a16/pkg/client/global.go#L95-L111",
           "kind": "code"
         }
       ]
@@ -1053,11 +1073,11 @@
       "note": "Runtime: each server in its own Docker container; catalog CLI in OSS, browse UI in Docker Desktop",
       "evidence": [
         {
-          "url": "https://github.com/docker/mcp-gateway/blob/7e0f34277c91855ad861eeff536b4fdc77420593/pkg/gateway/clientpool.go#L352-L364",
+          "url": "https://github.com/docker/mcp-gateway/blob/4b5180c5ba8e1b456c53b36b7f90f17964131a16/pkg/gateway/clientpool.go#L352-L364",
           "kind": "code"
         },
         {
-          "url": "https://github.com/docker/mcp-gateway/blob/7e0f34277c91855ad861eeff536b4fdc77420593/cmd/docker-mcp/commands/catalog.go#L18",
+          "url": "https://github.com/docker/mcp-gateway/blob/4b5180c5ba8e1b456c53b36b7f90f17964131a16/cmd/docker-mcp/commands/catalog.go#L18",
           "kind": "code"
         },
         {
@@ -1073,7 +1093,7 @@
       "note": "MIT; no paid or enterprise edition found in the repo or its docs",
       "evidence": [
         {
-          "url": "https://github.com/microsoft/mcp-gateway/blob/cf9f5e9eff89276bc3fc42f0ae4d6109d70e5509/LICENSE#L1-L3",
+          "url": "https://github.com/microsoft/mcp-gateway/blob/45fd4046b2d0fa9931098015f0abf47c55d3be16/LICENSE#L1-L3",
           "kind": "code"
         }
       ]
@@ -1085,15 +1105,15 @@
       "note": "Entra ID JWT bearer (resource server); RFC 9728 protected resource metadata; no API keys, no own AS or DCR",
       "evidence": [
         {
-          "url": "https://github.com/microsoft/mcp-gateway/blob/cf9f5e9eff89276bc3fc42f0ae4d6109d70e5509/dotnet/Microsoft.McpGateway.Service/src/Program.cs#L97-L118",
+          "url": "https://github.com/microsoft/mcp-gateway/blob/45fd4046b2d0fa9931098015f0abf47c55d3be16/dotnet/Microsoft.McpGateway.Service/src/Program.cs#L97-L118",
           "kind": "code"
         },
         {
-          "url": "https://github.com/microsoft/mcp-gateway/blob/cf9f5e9eff89276bc3fc42f0ae4d6109d70e5509/dotnet/Microsoft.McpGateway.Service/src/McpSubPathAwareAuthenticationHandler.cs#L139-L154",
+          "url": "https://github.com/microsoft/mcp-gateway/blob/45fd4046b2d0fa9931098015f0abf47c55d3be16/dotnet/Microsoft.McpGateway.Service/src/McpSubPathAwareAuthenticationHandler.cs#L139-L154",
           "kind": "code"
         },
         {
-          "url": "https://github.com/microsoft/mcp-gateway/blob/cf9f5e9eff89276bc3fc42f0ae4d6109d70e5509/dotnet/Microsoft.McpGateway.Service/src/Program.cs#L38-L51",
+          "url": "https://github.com/microsoft/mcp-gateway/blob/45fd4046b2d0fa9931098015f0abf47c55d3be16/dotnet/Microsoft.McpGateway.Service/src/Program.cs#L38-L51",
           "kind": "code"
         }
       ]
@@ -1105,15 +1125,15 @@
       "note": "/mcp router: per-tool requiredRoles (Entra roles)/creator/mcp.admin filter list and call; adapters gated per server",
       "evidence": [
         {
-          "url": "https://github.com/microsoft/mcp-gateway/blob/cf9f5e9eff89276bc3fc42f0ae4d6109d70e5509/dotnet/Microsoft.McpGateway.Management/src/Authorization/SimplePermissionProvider.cs#L52-L76",
+          "url": "https://github.com/microsoft/mcp-gateway/blob/45fd4046b2d0fa9931098015f0abf47c55d3be16/dotnet/Microsoft.McpGateway.Management/src/Authorization/SimplePermissionProvider.cs#L52-L76",
           "kind": "code"
         },
         {
-          "url": "https://github.com/microsoft/mcp-gateway/blob/cf9f5e9eff89276bc3fc42f0ae4d6109d70e5509/dotnet/Microsoft.McpGateway.Tools/src/Services/StorageToolDefinitionProvider.cs#L149-L163",
+          "url": "https://github.com/microsoft/mcp-gateway/blob/45fd4046b2d0fa9931098015f0abf47c55d3be16/dotnet/Microsoft.McpGateway.Tools/src/Services/StorageToolDefinitionProvider.cs#L149-L163",
           "kind": "code"
         },
         {
-          "url": "https://github.com/microsoft/mcp-gateway/blob/cf9f5e9eff89276bc3fc42f0ae4d6109d70e5509/dotnet/Microsoft.McpGateway.Tools/src/Services/HttpToolExecutor.cs#L72-L83",
+          "url": "https://github.com/microsoft/mcp-gateway/blob/45fd4046b2d0fa9931098015f0abf47c55d3be16/dotnet/Microsoft.McpGateway.Tools/src/Services/HttpToolExecutor.cs#L72-L83",
           "kind": "code"
         }
       ]
@@ -1125,15 +1145,15 @@
       "note": "Shared: env vars, one Azure workload identity, Key Vault headers in sample proxy; caller token dropped, id/roles sent",
       "evidence": [
         {
-          "url": "https://github.com/microsoft/mcp-gateway/blob/cf9f5e9eff89276bc3fc42f0ae4d6109d70e5509/dotnet/Microsoft.McpGateway.Service/src/HttpProxy.cs#L52-L84",
+          "url": "https://github.com/microsoft/mcp-gateway/blob/45fd4046b2d0fa9931098015f0abf47c55d3be16/dotnet/Microsoft.McpGateway.Service/src/HttpProxy.cs#L52-L84",
           "kind": "code"
         },
         {
-          "url": "https://github.com/microsoft/mcp-gateway/blob/cf9f5e9eff89276bc3fc42f0ae4d6109d70e5509/dotnet/Microsoft.McpGateway.Management/src/Deployment/KubernetesAdapterDeploymentManager.cs#L52-L86",
+          "url": "https://github.com/microsoft/mcp-gateway/blob/45fd4046b2d0fa9931098015f0abf47c55d3be16/dotnet/Microsoft.McpGateway.Management/src/Deployment/KubernetesAdapterDeploymentManager.cs#L52-L86",
           "kind": "code"
         },
         {
-          "url": "https://github.com/microsoft/mcp-gateway/blob/cf9f5e9eff89276bc3fc42f0ae4d6109d70e5509/docs/entra-app-roles.md#L52",
+          "url": "https://github.com/microsoft/mcp-gateway/blob/45fd4046b2d0fa9931098015f0abf47c55d3be16/docs/entra-app-roles.md#L52",
           "kind": "docs"
         }
       ]
@@ -1145,15 +1165,15 @@
       "note": "Args, deterministic: /mcp router checks Mcp-Param-* headers match body per inputSchema; no guardrails or result checks",
       "evidence": [
         {
-          "url": "https://github.com/microsoft/mcp-gateway/blob/cf9f5e9eff89276bc3fc42f0ae4d6109d70e5509/dotnet/Microsoft.McpGateway.Tools/src/Services/McpToolHeaderValidator.cs#L15-L19",
+          "url": "https://github.com/microsoft/mcp-gateway/blob/45fd4046b2d0fa9931098015f0abf47c55d3be16/dotnet/Microsoft.McpGateway.Tools/src/Services/McpToolHeaderValidator.cs#L15-L19",
           "kind": "code"
         },
         {
-          "url": "https://github.com/microsoft/mcp-gateway/blob/cf9f5e9eff89276bc3fc42f0ae4d6109d70e5509/dotnet/Microsoft.McpGateway.Tools/src/Services/HttpToolExecutor.cs#L93-L95",
+          "url": "https://github.com/microsoft/mcp-gateway/blob/45fd4046b2d0fa9931098015f0abf47c55d3be16/dotnet/Microsoft.McpGateway.Tools/src/Services/HttpToolExecutor.cs#L93-L95",
           "kind": "code"
         },
         {
-          "url": "https://github.com/microsoft/mcp-gateway/blob/cf9f5e9eff89276bc3fc42f0ae4d6109d70e5509/dotnet/Microsoft.McpGateway.Management/src/McpProtocolMiddleware.cs#L141-L158",
+          "url": "https://github.com/microsoft/mcp-gateway/blob/45fd4046b2d0fa9931098015f0abf47c55d3be16/dotnet/Microsoft.McpGateway.Management/src/McpProtocolMiddleware.cs#L141-L158",
           "kind": "code"
         }
       ]
@@ -1165,11 +1185,11 @@
       "note": "ILogger lines for router tool calls and denials (App Insights on gateway service); not signed; no refusal-explain tool",
       "evidence": [
         {
-          "url": "https://github.com/microsoft/mcp-gateway/blob/cf9f5e9eff89276bc3fc42f0ae4d6109d70e5509/dotnet/Microsoft.McpGateway.Tools/src/Services/HttpToolExecutor.cs#L61-L83",
+          "url": "https://github.com/microsoft/mcp-gateway/blob/45fd4046b2d0fa9931098015f0abf47c55d3be16/dotnet/Microsoft.McpGateway.Tools/src/Services/HttpToolExecutor.cs#L61-L83",
           "kind": "code"
         },
         {
-          "url": "https://github.com/microsoft/mcp-gateway/blob/cf9f5e9eff89276bc3fc42f0ae4d6109d70e5509/dotnet/Microsoft.McpGateway.Service/src/Program.cs#L26-L27",
+          "url": "https://github.com/microsoft/mcp-gateway/blob/45fd4046b2d0fa9931098015f0abf47c55d3be16/dotnet/Microsoft.McpGateway.Service/src/Program.cs#L26-L27",
           "kind": "code"
         }
       ]
@@ -1181,15 +1201,15 @@
       "note": "Docker images (ghcr), K8s manifests, Azure Bicep/ARM (AKS, Cosmos); Redis/Cosmos shared store; no Helm or operator",
       "evidence": [
         {
-          "url": "https://github.com/microsoft/mcp-gateway/blob/cf9f5e9eff89276bc3fc42f0ae4d6109d70e5509/.github/workflows/image.yml#L42-L46",
+          "url": "https://github.com/microsoft/mcp-gateway/blob/45fd4046b2d0fa9931098015f0abf47c55d3be16/.github/workflows/image.yml#L42-L46",
           "kind": "code"
         },
         {
-          "url": "https://github.com/microsoft/mcp-gateway/blob/cf9f5e9eff89276bc3fc42f0ae4d6109d70e5509/deployment/k8s/cloud-deployment-template.yml#L140-L195",
+          "url": "https://github.com/microsoft/mcp-gateway/blob/45fd4046b2d0fa9931098015f0abf47c55d3be16/deployment/k8s/cloud-deployment-template.yml#L140-L195",
           "kind": "code"
         },
         {
-          "url": "https://github.com/microsoft/mcp-gateway/blob/cf9f5e9eff89276bc3fc42f0ae4d6109d70e5509/deployment/infra/azure-deployment.bicep#L164",
+          "url": "https://github.com/microsoft/mcp-gateway/blob/45fd4046b2d0fa9931098015f0abf47c55d3be16/deployment/infra/azure-deployment.bicep#L164",
           "kind": "code"
         }
       ]
@@ -1201,7 +1221,7 @@
       "note": "No digest over tool definitions; router serves operator-registered definitions from the store as submitted",
       "evidence": [
         {
-          "url": "https://github.com/microsoft/mcp-gateway/blob/cf9f5e9eff89276bc3fc42f0ae4d6109d70e5509/dotnet/Microsoft.McpGateway.Tools/src/Services/StorageToolDefinitionProvider.cs#L127-L147",
+          "url": "https://github.com/microsoft/mcp-gateway/blob/45fd4046b2d0fa9931098015f0abf47c55d3be16/dotnet/Microsoft.McpGateway.Tools/src/Services/StorageToolDefinitionProvider.cs#L127-L147",
           "kind": "code"
         }
       ]
@@ -1213,7 +1233,7 @@
       "note": "No definition comparison; adapter tools/list and list_changed pass through; router reads store with 5-minute cache",
       "evidence": [
         {
-          "url": "https://github.com/microsoft/mcp-gateway/blob/cf9f5e9eff89276bc3fc42f0ae4d6109d70e5509/dotnet/Microsoft.McpGateway.Tools/src/Services/StorageToolDefinitionProvider.cs#L54-L79",
+          "url": "https://github.com/microsoft/mcp-gateway/blob/45fd4046b2d0fa9931098015f0abf47c55d3be16/dotnet/Microsoft.McpGateway.Tools/src/Services/StorageToolDefinitionProvider.cs#L54-L79",
           "kind": "code"
         }
       ]
@@ -1239,11 +1259,11 @@
       "note": "Static ingress NetworkPolicies in manifests (gateway pods reach adapter/tool pods); no egress rules, none per server",
       "evidence": [
         {
-          "url": "https://github.com/microsoft/mcp-gateway/blob/cf9f5e9eff89276bc3fc42f0ae4d6109d70e5509/deployment/k8s/cloud-deployment-template.yml#L197-L249",
+          "url": "https://github.com/microsoft/mcp-gateway/blob/45fd4046b2d0fa9931098015f0abf47c55d3be16/deployment/k8s/cloud-deployment-template.yml#L197-L249",
           "kind": "code"
         },
         {
-          "url": "https://github.com/microsoft/mcp-gateway/blob/cf9f5e9eff89276bc3fc42f0ae4d6109d70e5509/dotnet/Microsoft.McpGateway.Management/src/Deployment/KubernetesAdapterDeploymentManager.cs#L60-L119",
+          "url": "https://github.com/microsoft/mcp-gateway/blob/45fd4046b2d0fa9931098015f0abf47c55d3be16/dotnet/Microsoft.McpGateway.Management/src/Deployment/KubernetesAdapterDeploymentManager.cs#L60-L119",
           "kind": "code"
         }
       ]
@@ -1269,11 +1289,11 @@
       "note": "Runtime: images deployed as K8s StatefulSets; portal registers images by name, no catalog",
       "evidence": [
         {
-          "url": "https://github.com/microsoft/mcp-gateway/blob/cf9f5e9eff89276bc3fc42f0ae4d6109d70e5509/dotnet/Microsoft.McpGateway.Service/src/Controllers/ManagementController.cs#L21-L29",
+          "url": "https://github.com/microsoft/mcp-gateway/blob/45fd4046b2d0fa9931098015f0abf47c55d3be16/dotnet/Microsoft.McpGateway.Service/src/Controllers/ManagementController.cs#L21-L29",
           "kind": "code"
         },
         {
-          "url": "https://github.com/microsoft/mcp-gateway/blob/cf9f5e9eff89276bc3fc42f0ae4d6109d70e5509/dotnet/Microsoft.McpGateway.Management/src/Deployment/KubernetesAdapterDeploymentManager.cs#L45-L86",
+          "url": "https://github.com/microsoft/mcp-gateway/blob/45fd4046b2d0fa9931098015f0abf47c55d3be16/dotnet/Microsoft.McpGateway.Management/src/Deployment/KubernetesAdapterDeploymentManager.cs#L45-L86",
           "kind": "code"
         }
       ]
@@ -1282,11 +1302,15 @@
       "product": "kuadrant",
       "row": "license",
       "value": "yes",
-      "note": "Apache-2.0; no gated security features found in the repo or its docs",
+      "note": "Apache-2.0; no gated security features found; README: maintenance mode, enhancements are low priority",
       "evidence": [
         {
-          "url": "https://github.com/Kuadrant/mcp-gateway/blob/98a4ccb0450fb93cc35782d40c5e8294d5c34125/LICENSE#L1-L2",
+          "url": "https://github.com/Kuadrant/mcp-gateway/blob/0c1a6774948a36daf8eb2b7800a72f658fc665eb/LICENSE#L1-L2",
           "kind": "code"
+        },
+        {
+          "url": "https://github.com/Kuadrant/mcp-gateway/blob/0c1a6774948a36daf8eb2b7800a72f658fc665eb/README.md#L7",
+          "kind": "docs"
         }
       ]
     },
@@ -1297,15 +1321,15 @@
       "note": "Serves RFC 9728 protected resource metadata; JWT/OIDC validation is a Kuadrant AuthPolicy from the guides, not shipped",
       "evidence": [
         {
-          "url": "https://github.com/Kuadrant/mcp-gateway/blob/98a4ccb0450fb93cc35782d40c5e8294d5c34125/internal/broker/oauth_protected_resource_handler.go#L83-L109",
+          "url": "https://github.com/Kuadrant/mcp-gateway/blob/0c1a6774948a36daf8eb2b7800a72f658fc665eb/internal/broker/oauth_protected_resource_handler.go#L83-L109",
           "kind": "code"
         },
         {
-          "url": "https://github.com/Kuadrant/mcp-gateway/blob/98a4ccb0450fb93cc35782d40c5e8294d5c34125/internal/jwt/decode.go#L49-L52",
+          "url": "https://github.com/Kuadrant/mcp-gateway/blob/0c1a6774948a36daf8eb2b7800a72f658fc665eb/internal/jwt/decode.go#L49-L52",
           "kind": "code"
         },
         {
-          "url": "https://github.com/Kuadrant/mcp-gateway/blob/98a4ccb0450fb93cc35782d40c5e8294d5c34125/docs/guides/authentication.md#L152-L188",
+          "url": "https://github.com/Kuadrant/mcp-gateway/blob/0c1a6774948a36daf8eb2b7800a72f658fc665eb/docs/guides/authentication.md#L152-L188",
           "kind": "docs"
         }
       ]
@@ -1317,15 +1341,15 @@
       "note": "tools/list filtered by signed x-mcp-authorized JWT and MCPVirtualServer; tools/call denial is an AuthPolicy CEL sample",
       "evidence": [
         {
-          "url": "https://github.com/Kuadrant/mcp-gateway/blob/98a4ccb0450fb93cc35782d40c5e8294d5c34125/internal/broker/filtered_tools_handler.go#L107-L137",
+          "url": "https://github.com/Kuadrant/mcp-gateway/blob/0c1a6774948a36daf8eb2b7800a72f658fc665eb/internal/broker/filtered_tools_handler.go#L107-L137",
           "kind": "code"
         },
         {
-          "url": "https://github.com/Kuadrant/mcp-gateway/blob/98a4ccb0450fb93cc35782d40c5e8294d5c34125/docs/design/security-architecture.md#L211",
+          "url": "https://github.com/Kuadrant/mcp-gateway/blob/0c1a6774948a36daf8eb2b7800a72f658fc665eb/docs/design/security-architecture.md#L211",
           "kind": "docs"
         },
         {
-          "url": "https://github.com/Kuadrant/mcp-gateway/blob/98a4ccb0450fb93cc35782d40c5e8294d5c34125/docs/guides/authorization.md#L74-L81",
+          "url": "https://github.com/Kuadrant/mcp-gateway/blob/0c1a6774948a36daf8eb2b7800a72f658fc665eb/docs/guides/authorization.md#L74-L81",
           "kind": "docs"
         }
       ]
@@ -1337,15 +1361,15 @@
       "note": "Per-user token via URL elicitation (2025-11-25); client token passthrough, shared discovery creds; RFC 8693 by Authorino",
       "evidence": [
         {
-          "url": "https://github.com/Kuadrant/mcp-gateway/blob/98a4ccb0450fb93cc35782d40c5e8294d5c34125/internal/routing/router_202511.go#L708-L720",
+          "url": "https://github.com/Kuadrant/mcp-gateway/blob/0c1a6774948a36daf8eb2b7800a72f658fc665eb/internal/routing/router_202511.go#L708-L720",
           "kind": "code"
         },
         {
-          "url": "https://github.com/Kuadrant/mcp-gateway/blob/98a4ccb0450fb93cc35782d40c5e8294d5c34125/api/v1/types.go#L86-L118",
+          "url": "https://github.com/Kuadrant/mcp-gateway/blob/0c1a6774948a36daf8eb2b7800a72f658fc665eb/api/v1/types.go#L86-L118",
           "kind": "code"
         },
         {
-          "url": "https://github.com/Kuadrant/mcp-gateway/blob/98a4ccb0450fb93cc35782d40c5e8294d5c34125/docs/design/security-architecture.md#L110",
+          "url": "https://github.com/Kuadrant/mcp-gateway/blob/0c1a6774948a36daf8eb2b7800a72f658fc665eb/docs/design/security-architecture.md#L110",
           "kind": "docs"
         }
       ]
@@ -1357,15 +1381,15 @@
       "note": "tools/call args and results checked by external NeMo Guardrails (rule or LLM rails); block or modify; fail-closed",
       "evidence": [
         {
-          "url": "https://github.com/Kuadrant/mcp-gateway/blob/98a4ccb0450fb93cc35782d40c5e8294d5c34125/internal/routing/router_202511.go#L192-L196",
+          "url": "https://github.com/Kuadrant/mcp-gateway/blob/0c1a6774948a36daf8eb2b7800a72f658fc665eb/internal/routing/router_202511.go#L192-L196",
           "kind": "code"
         },
         {
-          "url": "https://github.com/Kuadrant/mcp-gateway/blob/98a4ccb0450fb93cc35782d40c5e8294d5c34125/internal/guardrails/checker.go#L49-L66",
+          "url": "https://github.com/Kuadrant/mcp-gateway/blob/0c1a6774948a36daf8eb2b7800a72f658fc665eb/internal/guardrails/checker.go#L49-L66",
           "kind": "code"
         },
         {
-          "url": "https://github.com/Kuadrant/mcp-gateway/blob/98a4ccb0450fb93cc35782d40c5e8294d5c34125/docs/design/guardrails/guardrails-design.md#L9",
+          "url": "https://github.com/Kuadrant/mcp-gateway/blob/0c1a6774948a36daf8eb2b7800a72f658fc665eb/docs/design/guardrails/guardrails-design.md#L9",
           "kind": "docs"
         }
       ]
@@ -1377,11 +1401,11 @@
       "note": "Structured audit=true log line per tools/call (user, tool, server, status); not signed; AuthPolicy denials not logged",
       "evidence": [
         {
-          "url": "https://github.com/Kuadrant/mcp-gateway/blob/98a4ccb0450fb93cc35782d40c5e8294d5c34125/internal/mcp-router/ext_proc_adapter.go#L546-L557",
+          "url": "https://github.com/Kuadrant/mcp-gateway/blob/0c1a6774948a36daf8eb2b7800a72f658fc665eb/internal/mcp-router/ext_proc_adapter.go#L556-L567",
           "kind": "code"
         },
         {
-          "url": "https://github.com/Kuadrant/mcp-gateway/blob/98a4ccb0450fb93cc35782d40c5e8294d5c34125/docs/guides/auditing.md#L25-L28",
+          "url": "https://github.com/Kuadrant/mcp-gateway/blob/0c1a6774948a36daf8eb2b7800a72f658fc665eb/docs/guides/auditing.md#L25-L28",
           "kind": "docs"
         }
       ]
@@ -1393,15 +1417,15 @@
       "note": "Docker image, Helm chart, CRDs + controller, OLM via Kuadrant Operator, Redis for multi-replica; standalone binary WIP",
       "evidence": [
         {
-          "url": "https://github.com/Kuadrant/mcp-gateway/blob/98a4ccb0450fb93cc35782d40c5e8294d5c34125/charts/mcp-gateway/Chart.yaml#L1-L6",
+          "url": "https://github.com/Kuadrant/mcp-gateway/blob/0c1a6774948a36daf8eb2b7800a72f658fc665eb/charts/mcp-gateway/Chart.yaml#L1-L6",
           "kind": "code"
         },
         {
-          "url": "https://github.com/Kuadrant/mcp-gateway/blob/98a4ccb0450fb93cc35782d40c5e8294d5c34125/api/v1/mcpgatewayextension_types.go#L128-L133",
+          "url": "https://github.com/Kuadrant/mcp-gateway/blob/0c1a6774948a36daf8eb2b7800a72f658fc665eb/api/v1/mcpgatewayextension_types.go#L128-L133",
           "kind": "code"
         },
         {
-          "url": "https://github.com/Kuadrant/mcp-gateway/blob/98a4ccb0450fb93cc35782d40c5e8294d5c34125/docs/guides/binary-install.md#L1-L5",
+          "url": "https://github.com/Kuadrant/mcp-gateway/blob/0c1a6774948a36daf8eb2b7800a72f658fc665eb/docs/guides/binary-install.md#L1-L5",
           "kind": "docs"
         }
       ]
@@ -1413,7 +1437,7 @@
       "note": "No digest or approved pin of tool definitions; last tools/list kept in memory and replaced on refresh",
       "evidence": [
         {
-          "url": "https://github.com/Kuadrant/mcp-gateway/blob/98a4ccb0450fb93cc35782d40c5e8294d5c34125/internal/broker/upstream/manager.go#L1098-L1103",
+          "url": "https://github.com/Kuadrant/mcp-gateway/blob/0c1a6774948a36daf8eb2b7800a72f658fc665eb/internal/broker/upstream/manager.go#L1321-L1326",
           "kind": "code"
         }
       ]
@@ -1425,11 +1449,11 @@
       "note": "Re-fetch and list_changed diff description and schemas; change logged at INFO, new definition served, no refuse or hold",
       "evidence": [
         {
-          "url": "https://github.com/Kuadrant/mcp-gateway/blob/98a4ccb0450fb93cc35782d40c5e8294d5c34125/internal/broker/upstream/manager.go#L597-L632",
+          "url": "https://github.com/Kuadrant/mcp-gateway/blob/0c1a6774948a36daf8eb2b7800a72f658fc665eb/internal/broker/upstream/manager.go#L653-L703",
           "kind": "code"
         },
         {
-          "url": "https://github.com/Kuadrant/mcp-gateway/blob/98a4ccb0450fb93cc35782d40c5e8294d5c34125/internal/broker/upstream/manager.go#L1069-L1103",
+          "url": "https://github.com/Kuadrant/mcp-gateway/blob/0c1a6774948a36daf8eb2b7800a72f658fc665eb/internal/broker/upstream/manager.go#L1292-L1326",
           "kind": "code"
         }
       ]
@@ -1455,7 +1479,7 @@
       "note": "Routes to MCP servers it does not run; generated NetworkPolicies cover controller and broker pods, egress open",
       "evidence": [
         {
-          "url": "https://github.com/Kuadrant/mcp-gateway/blob/98a4ccb0450fb93cc35782d40c5e8294d5c34125/internal/controller/broker_router.go#L328-L376",
+          "url": "https://github.com/Kuadrant/mcp-gateway/blob/0c1a6774948a36daf8eb2b7800a72f658fc665eb/internal/controller/broker_router.go#L330-L378",
           "kind": "code"
         }
       ]
@@ -1467,7 +1491,7 @@
       "note": "VISION non-goal: not replacing Envoy AI Gateway or its AI gateway capabilities; rate limits apply to MCP traffic",
       "evidence": [
         {
-          "url": "https://github.com/Kuadrant/mcp-gateway/blob/98a4ccb0450fb93cc35782d40c5e8294d5c34125/VISION.md#L23-L25",
+          "url": "https://github.com/Kuadrant/mcp-gateway/blob/0c1a6774948a36daf8eb2b7800a72f658fc665eb/VISION.md#L23-L25",
           "kind": "docs"
         }
       ]
@@ -1487,23 +1511,274 @@
       "evidence": []
     },
     {
+      "product": "toolhive",
+      "row": "license",
+      "value": "enterprise",
+      "note": "Apache-2.0; IdP group-to-role mapping, central audit, policy packs, console and AI Gateway are Stacklok Enterprise",
+      "evidence": [
+        {
+          "url": "https://github.com/stacklok/toolhive/blob/e6a4236e64867ef72cf37c87cb3c4153541a2f04/LICENSE#L1-L3",
+          "kind": "code"
+        },
+        {
+          "url": "https://docs.stacklok.com/enterprise/compare-editions",
+          "kind": "docs"
+        }
+      ]
+    },
+    {
+      "product": "toolhive",
+      "row": "caller-auth",
+      "value": "yes",
+      "note": "OIDC/JWT and introspection; RFC 9728 metadata; embedded OAuth AS (DCR, PKCE S256, RFC 8707, CIMD); no API keys found",
+      "evidence": [
+        {
+          "url": "https://github.com/stacklok/toolhive/blob/e6a4236e64867ef72cf37c87cb3c4153541a2f04/pkg/auth/token.go#L1735-L1787",
+          "kind": "code"
+        },
+        {
+          "url": "https://github.com/stacklok/toolhive/blob/e6a4236e64867ef72cf37c87cb3c4153541a2f04/pkg/auth/token.go#L1599-L1618",
+          "kind": "code"
+        },
+        {
+          "url": "https://github.com/stacklok/toolhive/blob/e6a4236e64867ef72cf37c87cb3c4153541a2f04/pkg/authserver/server/handlers/handler.go#L447-L478",
+          "kind": "code"
+        }
+      ]
+    },
+    {
+      "product": "toolhive",
+      "row": "tool-scoping",
+      "value": "yes",
+      "note": "Cedar policies per caller filter tools/list and gate tools/call; per-server tool filter and overrides; both opt-in",
+      "evidence": [
+        {
+          "url": "https://github.com/stacklok/toolhive/blob/e6a4236e64867ef72cf37c87cb3c4153541a2f04/pkg/authz/middleware.go#L602-L657",
+          "kind": "code"
+        },
+        {
+          "url": "https://github.com/stacklok/toolhive/blob/e6a4236e64867ef72cf37c87cb3c4153541a2f04/pkg/authz/response_filter.go#L346-L390",
+          "kind": "code"
+        },
+        {
+          "url": "https://github.com/stacklok/toolhive/blob/e6a4236e64867ef72cf37c87cb3c4153541a2f04/pkg/mcp/tool_filter.go#L278-L345",
+          "kind": "code"
+        }
+      ]
+    },
+    {
+      "product": "toolhive",
+      "row": "upstream-creds",
+      "value": "yes",
+      "note": "Per-user upstream OAuth tokens, RFC 8693 token exchange, static headers and secrets, AWS STS, Entra on-behalf-of",
+      "evidence": [
+        {
+          "url": "https://github.com/stacklok/toolhive/blob/e6a4236e64867ef72cf37c87cb3c4153541a2f04/pkg/vmcp/auth/strategies/upstream_inject.go#L60-L84",
+          "kind": "code"
+        },
+        {
+          "url": "https://github.com/stacklok/toolhive/blob/e6a4236e64867ef72cf37c87cb3c4153541a2f04/pkg/vmcp/auth/strategies/tokenexchange.go#L108-L150",
+          "kind": "code"
+        },
+        {
+          "url": "https://docs.stacklok.com/enterprise/compare-editions",
+          "kind": "docs"
+        }
+      ]
+    },
+    {
+      "product": "toolhive",
+      "row": "inspection",
+      "value": "partial",
+      "note": "Args: validating/mutating webhooks see tools/call, Cedar can test args; no validator ships, no result checks found",
+      "evidence": [
+        {
+          "url": "https://github.com/stacklok/toolhive/blob/e6a4236e64867ef72cf37c87cb3c4153541a2f04/pkg/webhook/validating/middleware.go#L91-L177",
+          "kind": "code"
+        },
+        {
+          "url": "https://github.com/stacklok/toolhive/blob/e6a4236e64867ef72cf37c87cb3c4153541a2f04/docs/middleware.md#L27-L50",
+          "kind": "docs"
+        }
+      ]
+    },
+    {
+      "product": "toolhive",
+      "row": "audit",
+      "value": "partial",
+      "note": "Structured audit event per call: caller, outcome, denial reason; to stdout or file; no signing or hash chain found",
+      "evidence": [
+        {
+          "url": "https://github.com/stacklok/toolhive/blob/e6a4236e64867ef72cf37c87cb3c4153541a2f04/pkg/audit/auditor.go#L414-L492",
+          "kind": "code"
+        },
+        {
+          "url": "https://github.com/stacklok/toolhive/blob/e6a4236e64867ef72cf37c87cb3c4153541a2f04/pkg/audit/auditor.go#L505-L518",
+          "kind": "code"
+        },
+        {
+          "url": "https://github.com/stacklok/toolhive/blob/e6a4236e64867ef72cf37c87cb3c4153541a2f04/pkg/audit/config.go#L21-L67",
+          "kind": "code"
+        }
+      ]
+    },
+    {
+      "product": "toolhive",
+      "row": "deployment",
+      "value": "yes",
+      "note": "CLI binaries (Linux, macOS, Windows), desktop app, Kubernetes operator with 14 CRDs, Helm charts, replicas via Redis",
+      "evidence": [
+        {
+          "url": "https://github.com/stacklok/toolhive/blob/e6a4236e64867ef72cf37c87cb3c4153541a2f04/.goreleaser.yaml#L20-L28",
+          "kind": "code"
+        },
+        {
+          "url": "https://github.com/stacklok/toolhive/blob/e6a4236e64867ef72cf37c87cb3c4153541a2f04/deploy/charts/operator/Chart.yaml#L1-L6",
+          "kind": "code"
+        },
+        {
+          "url": "https://github.com/stacklok/toolhive/blob/e6a4236e64867ef72cf37c87cb3c4153541a2f04/cmd/thv-operator/api/v1beta1/mcpserver_types.go#L423-L431",
+          "kind": "code"
+        }
+      ]
+    },
+    {
+      "product": "toolhive",
+      "row": "contract-integrity",
+      "value": "not-found",
+      "note": "Image provenance can be verified (warns by default); no digest or approved pin of tool definitions found",
+      "evidence": [
+        {
+          "url": "https://github.com/stacklok/toolhive/blob/e6a4236e64867ef72cf37c87cb3c4153541a2f04/cmd/thv/app/run_flags.go#L259-L261",
+          "kind": "code"
+        }
+      ]
+    },
+    {
+      "product": "toolhive",
+      "row": "drift",
+      "value": "not-found",
+      "note": "list_changed re-fetches tools and serves the new definitions; no comparison to approved ones; UI flags image tag drift",
+      "evidence": [
+        {
+          "url": "https://github.com/stacklok/toolhive/blob/e6a4236e64867ef72cf37c87cb3c4153541a2f04/pkg/transport/bridge.go#L107-L120",
+          "kind": "code"
+        },
+        {
+          "url": "https://github.com/stacklok/toolhive/blob/e6a4236e64867ef72cf37c87cb3c4153541a2f04/docs/arch/10-virtual-mcp-architecture.md#L1313-L1332",
+          "kind": "docs"
+        }
+      ]
+    },
+    {
+      "product": "toolhive",
+      "row": "pin-identity",
+      "value": "not-found",
+      "note": "No tool-definition pin found",
+      "evidence": []
+    },
+    {
+      "product": "toolhive",
+      "row": "approval",
+      "value": "partial",
+      "note": "A vMCP composite tool can pause on an elicitation its caller must accept, with timeout; no hold of a plain tools/call",
+      "evidence": [
+        {
+          "url": "https://github.com/stacklok/toolhive/blob/e6a4236e64867ef72cf37c87cb3c4153541a2f04/pkg/vmcp/composer/workflow_engine.go#L635-L703",
+          "kind": "code"
+        },
+        {
+          "url": "https://github.com/stacklok/toolhive/blob/e6a4236e64867ef72cf37c87cb3c4153541a2f04/docs/operator/virtualmcpcompositetooldefinition-guide.md#L140-L184",
+          "kind": "docs"
+        }
+      ]
+    },
+    {
+      "product": "toolhive",
+      "row": "egress",
+      "value": "partial",
+      "note": "Docker/Podman: per-server host and port allowlist by proxy; the default profile allows any host; none on Kubernetes",
+      "evidence": [
+        {
+          "url": "https://github.com/stacklok/toolhive/blob/e6a4236e64867ef72cf37c87cb3c4153541a2f04/pkg/runner/config_builder.go#L1443-L1472",
+          "kind": "code"
+        },
+        {
+          "url": "https://github.com/stacklok/toolhive/blob/e6a4236e64867ef72cf37c87cb3c4153541a2f04/pkg/container/internal/netproxy/squid.go#L46-L89",
+          "kind": "code"
+        },
+        {
+          "url": "https://github.com/stacklok/toolhive/blob/e6a4236e64867ef72cf37c87cb3c4153541a2f04/docs/arch/05-runconfig-and-permissions.md#L1246-L1251",
+          "kind": "docs"
+        }
+      ]
+    },
+    {
+      "product": "toolhive",
+      "row": "llm-gateway",
+      "value": "enterprise",
+      "note": "AI Gateway with model budgets is Stacklok Enterprise; OSS thv llm only signs clients in to an existing LLM gateway",
+      "evidence": [
+        {
+          "url": "https://github.com/stacklok/toolhive/blob/e6a4236e64867ef72cf37c87cb3c4153541a2f04/cmd/thv/app/llm.go#L30-L52",
+          "kind": "code"
+        },
+        {
+          "url": "https://docs.stacklok.com/enterprise/compare-editions",
+          "kind": "docs"
+        }
+      ]
+    },
+    {
+      "product": "toolhive",
+      "row": "device-inventory",
+      "value": "not-found",
+      "note": "Detects installed AI clients on one machine; reads only server entries it manages itself; no endpoint agent found",
+      "evidence": [
+        {
+          "url": "https://github.com/stacklok/toolhive/blob/e6a4236e64867ef72cf37c87cb3c4153541a2f04/pkg/client/discovery.go#L107-L170",
+          "kind": "code"
+        }
+      ]
+    },
+    {
+      "product": "toolhive",
+      "row": "runtime-catalog",
+      "value": "yes",
+      "note": "Runtime: one container per server, capabilities dropped; catalog: registry with CLI search and desktop app to browse",
+      "evidence": [
+        {
+          "url": "https://github.com/stacklok/toolhive/blob/e6a4236e64867ef72cf37c87cb3c4153541a2f04/pkg/container/docker/client.go#L1022-L1030",
+          "kind": "code"
+        },
+        {
+          "url": "https://github.com/stacklok/toolhive/blob/e6a4236e64867ef72cf37c87cb3c4153541a2f04/cmd/thv/app/search.go#L19-L54",
+          "kind": "code"
+        },
+        {
+          "url": "https://github.com/stacklok/toolhive-studio/blob/41b79a78bf8c0cccb6d66ed9bb0075c73a391539/renderer/src/features/registry-servers/components/grid-cards-registry.tsx",
+          "kind": "code"
+        }
+      ]
+    },
+    {
       "product": "hangar",
       "row": "license",
       "value": "yes",
       "note": "MIT (core and operator); HANGAR_LICENSE_KEY is deprecated with no effect; no enterprise directories in either repo",
       "evidence": [
         {
-          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/0c70812bb5b47163f10caf32af65cf9d80f8ab40/LICENSE#L1",
+          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/05874a11c7ee094e6f29db8324d5d547500f68cc/LICENSE#L1",
           "kind": "code"
         },
         {
-          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/0c70812bb5b47163f10caf32af65cf9d80f8ab40/src/mcp_hangar/server/bootstrap/__init__.py#L625-L628",
+          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/05874a11c7ee094e6f29db8324d5d547500f68cc/src/mcp_hangar/server/bootstrap/__init__.py#L639-L642",
           "kind": "code"
         },
         {
-          "url": "https://github.com/mcp-hangar/mcp-hangar-operator/blob/71afc22b1dacef76b03d5ed47bb45be5ac8216dc/LICENSE#L1",
+          "url": "https://github.com/mcp-hangar/mcp-hangar-operator/blob/f564357445841de54102cccd41d9ff3becbcb387/LICENSE#L1",
           "kind": "code",
-          "sha": "71afc22b1dacef76b03d5ed47bb45be5ac8216dc"
+          "sha": "f564357445841de54102cccd41d9ff3becbcb387"
         }
       ]
     },
@@ -1514,15 +1789,15 @@
       "note": "API keys; JWT via JWKS/OIDC discovery, multi-issuer, aud (RFC 8707); RFC 9728 metadata; resource server, no AS/DCR",
       "evidence": [
         {
-          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/0c70812bb5b47163f10caf32af65cf9d80f8ab40/src/mcp_hangar/auth/bootstrap.py#L431-L512",
+          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/05874a11c7ee094e6f29db8324d5d547500f68cc/src/mcp_hangar/auth/bootstrap.py#L447-L528",
           "kind": "code"
         },
         {
-          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/0c70812bb5b47163f10caf32af65cf9d80f8ab40/src/mcp_hangar/server/lifecycle.py#L750-L768",
+          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/05874a11c7ee094e6f29db8324d5d547500f68cc/src/mcp_hangar/server/lifecycle.py#L758-L776",
           "kind": "code"
         },
         {
-          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/0c70812bb5b47163f10caf32af65cf9d80f8ab40/src/mcp_hangar/server/lifecycle.py#L809-L812",
+          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/05874a11c7ee094e6f29db8324d5d547500f68cc/src/mcp_hangar/server/lifecycle.py#L817-L820",
           "kind": "code"
         }
       ]
@@ -1534,15 +1809,15 @@
       "note": "allow/deny/approval lists per server, group, member and tenant; RBAC tool:invoke per role; front door lists per tenant",
       "evidence": [
         {
-          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/0c70812bb5b47163f10caf32af65cf9d80f8ab40/src/mcp_hangar/domain/value_objects/tool_access_policy.py#L1-L22",
+          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/05874a11c7ee094e6f29db8324d5d547500f68cc/src/mcp_hangar/domain/value_objects/tool_access_policy.py#L1-L22",
           "kind": "code"
         },
         {
-          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/0c70812bb5b47163f10caf32af65cf9d80f8ab40/src/mcp_hangar/server/tools/batch/__init__.py#L156-L176",
+          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/05874a11c7ee094e6f29db8324d5d547500f68cc/src/mcp_hangar/server/tools/batch/__init__.py#L165-L185",
           "kind": "code"
         },
         {
-          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/0c70812bb5b47163f10caf32af65cf9d80f8ab40/src/mcp_hangar/server/tools/batch/executor.py#L2076-L2104",
+          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/05874a11c7ee094e6f29db8324d5d547500f68cc/src/mcp_hangar/server/tools/batch/executor.py#L2287-L2315",
           "kind": "code"
         }
       ]
@@ -1554,11 +1829,11 @@
       "note": "Shared: static api_key, bearer or basic per remote server, env for local servers; no per-user OAuth or RFC 8693 found",
       "evidence": [
         {
-          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/0c70812bb5b47163f10caf32af65cf9d80f8ab40/src/mcp_hangar/infrastructure/launchers/http.py#L150-L170",
+          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/05874a11c7ee094e6f29db8324d5d547500f68cc/src/mcp_hangar/infrastructure/launchers/http.py#L150-L170",
           "kind": "code"
         },
         {
-          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/0c70812bb5b47163f10caf32af65cf9d80f8ab40/src/mcp_hangar/http_client.py#L640-L652",
+          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/05874a11c7ee094e6f29db8324d5d547500f68cc/src/mcp_hangar/http_client.py#L959-L971",
           "kind": "code"
         }
       ]
@@ -1570,15 +1845,15 @@
       "note": "Args, deterministic: L7 secret regexes, size limit, tool/header rules; payload_size validator; no result checks found",
       "evidence": [
         {
-          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/0c70812bb5b47163f10caf32af65cf9d80f8ab40/src/mcp_hangar/domain/model/mcp_server.py#L1868-L1897",
+          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/05874a11c7ee094e6f29db8324d5d547500f68cc/src/mcp_hangar/domain/model/mcp_server.py#L1982-L2016",
           "kind": "code"
         },
         {
-          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/0c70812bb5b47163f10caf32af65cf9d80f8ab40/src/mcp_hangar/server/tools/batch/executor.py#L1309-L1336",
+          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/05874a11c7ee094e6f29db8324d5d547500f68cc/src/mcp_hangar/server/tools/batch/executor.py#L1480-L1521",
           "kind": "code"
         },
         {
-          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/0c70812bb5b47163f10caf32af65cf9d80f8ab40/src/mcp_hangar/application/services/interceptor_registry.py#L33-L35",
+          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/05874a11c7ee094e6f29db8324d5d547500f68cc/src/mcp_hangar/application/services/interceptor_registry.py#L33-L35",
           "kind": "code"
         }
       ]
@@ -1587,18 +1862,18 @@
       "product": "hangar",
       "row": "audit",
       "value": "partial",
-      "note": "Structured event store, SIEM export (CEF, LEEF, syslog, JSONL, OTLP); not signed or hash-chained; why explains refusals",
+      "note": "Structured event store, SIEM export (CEF, LEEF, syslog, JSONL, OTLP); not signed or chained; why explains most refusals",
       "evidence": [
         {
-          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/0c70812bb5b47163f10caf32af65cf9d80f8ab40/src/mcp_hangar/server/bootstrap/event_handlers.py#L170-L203",
+          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/05874a11c7ee094e6f29db8324d5d547500f68cc/src/mcp_hangar/server/bootstrap/event_handlers.py#L170-L203",
           "kind": "code"
         },
         {
-          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/0c70812bb5b47163f10caf32af65cf9d80f8ab40/src/mcp_hangar/server/cli/services/refusal_log.py#L23-L30",
+          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/05874a11c7ee094e6f29db8324d5d547500f68cc/src/mcp_hangar/server/cli/services/refusal_log.py#L23-L30",
           "kind": "code"
         },
         {
-          "url": "https://github.com/mcp-hangar/docs/blob/f1a878d5105bd03328c3b467487cf621902d83ee/operations/COMPLIANCE_POSTURE.md#L69",
+          "url": "https://github.com/mcp-hangar/docs/blob/46e17c6bf60cfb25f516a3ccedce836ea23809c4/operations/COMPLIANCE_POSTURE.md#L69",
           "kind": "docs"
         }
       ]
@@ -1610,18 +1885,18 @@
       "note": "pip CLI, Docker image, Helm charts for core (HPA, PDB, PostgreSQL) and operator (4 CRDs); replicas share a lease",
       "evidence": [
         {
-          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/0c70812bb5b47163f10caf32af65cf9d80f8ab40/Dockerfile#L13",
+          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/05874a11c7ee094e6f29db8324d5d547500f68cc/Dockerfile#L13",
           "kind": "code"
         },
         {
-          "url": "https://github.com/mcp-hangar/helm-charts/blob/8a0ffe7792c886c12f53db869cc734b22bf060af/mcp-hangar/values.yaml#L193-L200",
+          "url": "https://github.com/mcp-hangar/helm-charts/blob/a064617ba212635faa9c06e33d602b4944c7bfe7/mcp-hangar/values.yaml#L193-L200",
           "kind": "code",
-          "sha": "8a0ffe7792c886c12f53db869cc734b22bf060af"
+          "sha": "a064617ba212635faa9c06e33d602b4944c7bfe7"
         },
         {
-          "url": "https://github.com/mcp-hangar/mcp-hangar-operator/blob/71afc22b1dacef76b03d5ed47bb45be5ac8216dc/config/crd/bases/mcp-hangar.io_mcpservers.yaml#L3-L10",
+          "url": "https://github.com/mcp-hangar/mcp-hangar-operator/blob/f564357445841de54102cccd41d9ff3becbcb387/config/crd/bases/mcp-hangar.io_mcpservers.yaml#L3-L10",
           "kind": "code",
-          "sha": "71afc22b1dacef76b03d5ed47bb45be5ac8216dc"
+          "sha": "f564357445841de54102cccd41d9ff3becbcb387"
         }
       ]
     },
@@ -1632,15 +1907,15 @@
       "note": "SHA-256 (JCS) of name, description, inputSchema, outputSchema; opt-in pins checked on every tools/call; block default",
       "evidence": [
         {
-          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/0c70812bb5b47163f10caf32af65cf9d80f8ab40/src/mcp_hangar/domain/services/digest_computation.py#L27-L59",
+          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/05874a11c7ee094e6f29db8324d5d547500f68cc/src/mcp_hangar/domain/services/digest_computation.py#L27-L59",
           "kind": "code"
         },
         {
-          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/0c70812bb5b47163f10caf32af65cf9d80f8ab40/src/mcp_hangar/server/tools/batch/executor.py#L2160-L2262",
+          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/05874a11c7ee094e6f29db8324d5d547500f68cc/src/mcp_hangar/server/tools/batch/executor.py#L2372-L2474",
           "kind": "code"
         },
         {
-          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/0c70812bb5b47163f10caf32af65cf9d80f8ab40/src/mcp_hangar/server/config.py#L1050-L1105",
+          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/05874a11c7ee094e6f29db8324d5d547500f68cc/src/mcp_hangar/server/config.py#L1240-L1295",
           "kind": "code"
         }
       ]
@@ -1652,15 +1927,15 @@
       "note": "list_changed and re-list compare to pins: block withholds and refuses; warn/audit emit event; opt-in new_tools: withhold",
       "evidence": [
         {
-          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/0c70812bb5b47163f10caf32af65cf9d80f8ab40/src/mcp_hangar/domain/model/mcp_server.py#L1593-L1602",
+          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/05874a11c7ee094e6f29db8324d5d547500f68cc/src/mcp_hangar/domain/model/mcp_server.py#L1707-L1716",
           "kind": "code"
         },
         {
-          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/0c70812bb5b47163f10caf32af65cf9d80f8ab40/src/mcp_hangar/application/read_models/tool_projection.py#L877-L908",
+          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/05874a11c7ee094e6f29db8324d5d547500f68cc/src/mcp_hangar/application/read_models/tool_projection.py#L964-L995",
           "kind": "code"
         },
         {
-          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/0c70812bb5b47163f10caf32af65cf9d80f8ab40/src/mcp_hangar/pin_recheck.py#L1-L27",
+          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/05874a11c7ee094e6f29db8324d5d547500f68cc/src/mcp_hangar/pin_recheck.py#L1-L27",
           "kind": "code"
         }
       ]
@@ -1672,15 +1947,15 @@
       "note": "Pin bound to upstream: remote origin or TLS key, image ref as written, or stdio command hash; pin --write records it",
       "evidence": [
         {
-          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/0c70812bb5b47163f10caf32af65cf9d80f8ab40/src/mcp_hangar/domain/model/mcp_server.py#L606-L634",
+          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/05874a11c7ee094e6f29db8324d5d547500f68cc/src/mcp_hangar/domain/model/mcp_server.py#L658-L686",
           "kind": "code"
         },
         {
-          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/0c70812bb5b47163f10caf32af65cf9d80f8ab40/src/mcp_hangar/domain/services/digest_validator.py#L77-L78",
+          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/05874a11c7ee094e6f29db8324d5d547500f68cc/src/mcp_hangar/domain/services/digest_validator.py#L77-L78",
           "kind": "code"
         },
         {
-          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/0c70812bb5b47163f10caf32af65cf9d80f8ab40/src/mcp_hangar/server/cli/services/pinning.py#L294-L299",
+          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/05874a11c7ee094e6f29db8324d5d547500f68cc/src/mcp_hangar/server/cli/services/pinning.py#L422-L429",
           "kind": "code"
         }
       ]
@@ -1692,15 +1967,15 @@
       "note": "approval_list or L7 requireApproval holds tools/call; refused on timeout; boot refused by default if gate absent",
       "evidence": [
         {
-          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/0c70812bb5b47163f10caf32af65cf9d80f8ab40/src/mcp_hangar/server/tools/batch/executor.py#L2394-L2413",
+          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/05874a11c7ee094e6f29db8324d5d547500f68cc/src/mcp_hangar/server/tools/batch/executor.py#L2633-L2654",
           "kind": "code"
         },
         {
-          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/0c70812bb5b47163f10caf32af65cf9d80f8ab40/src/mcp_hangar/approvals/service.py#L268-L281",
+          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/05874a11c7ee094e6f29db8324d5d547500f68cc/src/mcp_hangar/approvals/service.py#L306-L319",
           "kind": "code"
         },
         {
-          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/0c70812bb5b47163f10caf32af65cf9d80f8ab40/src/mcp_hangar/server/bootstrap/reachability.py#L65-L96",
+          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/05874a11c7ee094e6f29db8324d5d547500f68cc/src/mcp_hangar/server/bootstrap/reachability.py#L65-L96",
           "kind": "code"
         }
       ]
@@ -1708,23 +1983,27 @@
     {
       "product": "hangar",
       "row": "egress",
-      "value": "yes",
-      "note": "MCPEgressPolicy: NetworkPolicy or Cilium backstop, Vanilla denies hostnames; Audit default; namespace deny opt-in",
+      "value": "partial",
+      "note": "Kubernetes: MCPEgressPolicy as NetworkPolicy or Cilium, Audit by default; Docker: network on or off, no host list",
       "evidence": [
         {
-          "url": "https://github.com/mcp-hangar/mcp-hangar-operator/blob/71afc22b1dacef76b03d5ed47bb45be5ac8216dc/pkg/networkpolicy/builder.go#L148-L189",
+          "url": "https://github.com/mcp-hangar/mcp-hangar-operator/blob/f564357445841de54102cccd41d9ff3becbcb387/pkg/networkpolicy/builder.go#L148-L189",
           "kind": "code",
-          "sha": "71afc22b1dacef76b03d5ed47bb45be5ac8216dc"
+          "sha": "f564357445841de54102cccd41d9ff3becbcb387"
         },
         {
-          "url": "https://github.com/mcp-hangar/mcp-hangar-operator/blob/71afc22b1dacef76b03d5ed47bb45be5ac8216dc/internal/controller/mcpegresspolicy_controller.go#L756-L760",
+          "url": "https://github.com/mcp-hangar/mcp-hangar-operator/blob/f564357445841de54102cccd41d9ff3becbcb387/internal/controller/mcpegresspolicy_controller.go#L756-L760",
           "kind": "code",
-          "sha": "71afc22b1dacef76b03d5ed47bb45be5ac8216dc"
+          "sha": "f564357445841de54102cccd41d9ff3becbcb387"
         },
         {
-          "url": "https://github.com/mcp-hangar/mcp-hangar-operator/blob/71afc22b1dacef76b03d5ed47bb45be5ac8216dc/api/v1alpha2/mcpegresspolicy_types.go#L22-L32",
+          "url": "https://github.com/mcp-hangar/mcp-hangar-operator/blob/f564357445841de54102cccd41d9ff3becbcb387/api/v1alpha2/mcpegresspolicy_types.go#L22-L32",
           "kind": "code",
-          "sha": "71afc22b1dacef76b03d5ed47bb45be5ac8216dc"
+          "sha": "f564357445841de54102cccd41d9ff3becbcb387"
+        },
+        {
+          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/05874a11c7ee094e6f29db8324d5d547500f68cc/src/mcp_hangar/infrastructure/launchers/docker.py#L146-L151",
+          "kind": "code"
         }
       ]
     },
@@ -1732,12 +2011,12 @@
       "product": "hangar",
       "row": "llm-gateway",
       "value": "by-design-no",
-      "note": "README non-goal: no model routing, provider failover or token budgets; none found in code at 0c70812",
+      "note": "README non-goal: no model routing, provider failover or token budgets; none found in code at 05874a1",
       "evidence": [
         {
-          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/740397fc7c51e5dff733fae5d27a3ace1bca19fc/README.md#L202-L206",
+          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/05874a11c7ee094e6f29db8324d5d547500f68cc/README.md#L204-L208",
           "kind": "docs",
-          "sha": "740397fc7c51e5dff733fae5d27a3ace1bca19fc"
+          "sha": "05874a11c7ee094e6f29db8324d5d547500f68cc"
         }
       ]
     },
@@ -1748,11 +2027,11 @@
       "note": "mcp-hangar init reads Claude Desktop, Claude Code and Cursor configs on one machine and imports them; no fleet agent",
       "evidence": [
         {
-          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/0c70812bb5b47163f10caf32af65cf9d80f8ab40/src/mcp_hangar/server/cli/services/mcp_clients.py#L51-L68",
+          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/05874a11c7ee094e6f29db8324d5d547500f68cc/src/mcp_hangar/server/cli/services/mcp_clients.py#L51-L68",
           "kind": "code"
         },
         {
-          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/0c70812bb5b47163f10caf32af65cf9d80f8ab40/src/mcp_hangar/server/cli/commands/init.py#L321-L347",
+          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/05874a11c7ee094e6f29db8324d5d547500f68cc/src/mcp_hangar/server/cli/commands/init.py#L328-L353",
           "kind": "code"
         }
       ]
@@ -1764,15 +2043,15 @@
       "note": "Runtime: Docker/Podman (read-only, cap-drop) and operator Deployments; catalog: 4-entry CLI list, no UI",
       "evidence": [
         {
-          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/0c70812bb5b47163f10caf32af65cf9d80f8ab40/src/mcp_hangar/infrastructure/launchers/factory.py#L84-L101",
+          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/05874a11c7ee094e6f29db8324d5d547500f68cc/src/mcp_hangar/infrastructure/launchers/factory.py#L84-L101",
           "kind": "code"
         },
         {
-          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/0c70812bb5b47163f10caf32af65cf9d80f8ab40/src/mcp_hangar/infrastructure/launchers/container.py#L308-L340",
+          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/05874a11c7ee094e6f29db8324d5d547500f68cc/src/mcp_hangar/infrastructure/launchers/container.py#L318-L350",
           "kind": "code"
         },
         {
-          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/0c70812bb5b47163f10caf32af65cf9d80f8ab40/src/mcp_hangar/server/cli/services/mcp_server_registry.py#L124-L158",
+          "url": "https://github.com/mcp-hangar/mcp-hangar/blob/05874a11c7ee094e6f29db8324d5d547500f68cc/src/mcp_hangar/server/cli/services/mcp_server_registry.py#L124-L158",
           "kind": "code"
         }
       ]

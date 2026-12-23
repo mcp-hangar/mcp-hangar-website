@@ -17,10 +17,10 @@ import {
 
 /** The page title, also its retrieval hook: the names people search for. */
 export const COMPARE_TITLE =
-  "MCP gateways compared: Bifrost, ContextForge, Obot, Docker, Microsoft, Kuadrant, MCP Hangar";
+  "MCP gateways compared: Bifrost, ContextForge, Obot, Docker, Microsoft, Kuadrant, ToolHive, MCP Hangar";
 
 export const COMPARE_DESCRIPTION =
-  "Six open-source MCP gateways and MCP Hangar compared on fifteen rows, from caller authentication to tool contract integrity. Every cell links to code or docs at a pinned commit.";
+  "Seven open-source MCP gateways and MCP Hangar compared on fifteen rows, from caller authentication to tool contract integrity. Every cell links to code or docs at a pinned commit.";
 
 const esc = (s: string) => s.replace(/\|/g, "\\|");
 

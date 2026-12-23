@@ -73,7 +73,7 @@ const jsonLd = JSON.stringify({
             <div class="font-mono text-xs font-semibold text-ink-3 uppercase tracking-[0.16em] mb-3">Compare</div>
             <h1 class="text-h1 text-ink mb-5 text-balance">MCP gateways compared</h1>
             <p class="text-ink-2 text-lg">
-                Seven open-source MCP gateways, including MCP Hangar (which runs on a laptop, a VM or Kubernetes),
+                Eight open-source MCP gateways, including MCP Hangar (which runs on a laptop, a VM or Kubernetes),
                 compared on fifteen rows from caller authentication to tool contract integrity.
                 Every cell links to code or docs at a pinned commit, verified on
                 <time class="font-mono" datetime={VERIFIED_ON}>{VERIFIED_ON}</time>.
@@ -120,7 +120,7 @@ const jsonLd = JSON.stringify({
             <div class="compare-scroll overflow-x-auto border border-rule rounded-sm" tabindex="0" role="region" aria-labelledby="table-caption">
                 <table class="compare text-left border-collapse text-sm">
                     <caption id="table-caption" class="text-left text-sm text-ink-3 px-3 py-2 caption-top">
-                        Fifteen rows, seven projects. Open a value to read its note; the arrows link the evidence.
+                        Fifteen rows, eight projects. Open a value to read its note; the arrows link the evidence.
                     </caption>
                     <thead>
                         <tr class="border-b border-rule-strong">
@@ -204,10 +204,19 @@ const jsonLd = JSON.stringify({
             <ul class="list-disc pl-6 space-y-2 text-ink-2">
                 <li><span class="text-ink">LLM routing, provider failover and model budgets:</span> Bifrost, which is an LLM gateway with MCP built in.</li>
                 <li><span class="text-ink">An inventory of the MCP servers on every developer's machine:</span> Obot, whose Sentry agent reports them to the server.</li>
-                <li><span class="text-ink">Isolating MCP servers on a developer machine:</span> Docker MCP Gateway, which runs each server in its own container.</li>
+                <li>
+                    <span class="text-ink">Running MCP servers in isolation on a developer machine, picked from a catalog:</span> ToolHive or
+                    Docker MCP Gateway, which run each server in its own container and have a desktop app. Both can also
+                    limit which hosts a server reaches; on Docker, Hangar can only switch a server's network on or off.
+                </li>
+                <li>
+                    <span class="text-ink">Reaching each upstream as the user who called:</span> ToolHive, which sends that user's own
+                    OAuth token or exchanges the caller's token for one. Bifrost, ContextForge, Obot and Kuadrant have
+                    per-user credentials too. Hangar sends one shared credential per server.
+                </li>
                 <li><span class="text-ink">Federating REST and gRPC services as MCP tools:</span> ContextForge.</li>
                 <li><span class="text-ink">An Azure and Entra ID estate:</span> Microsoft MCP Gateway.</li>
-                <li><span class="text-ink">A cluster already run on Envoy, Gateway API or Istio:</span> Kuadrant MCP Gateway, which plugs into the policy you have.</li>
+                <li><span class="text-ink">A cluster already run on Envoy, Gateway API or Istio:</span> Kuadrant MCP Gateway, which plugs into the policy you have. Its README says the project is in maintenance mode.</li>
             </ul>
         </section>
 
@@ -263,7 +272,7 @@ const jsonLd = JSON.stringify({
 </Base>
 
 <style>
-    .compare { width: 100%; min-width: 64rem; }
+    .compare { width: 100%; min-width: 72rem; }
     .compare .rowhead { width: 11rem; min-width: 11rem; }
     .compare td { min-width: 8rem; }
     /* The sticky column needs a rule of its own: a border-collapse edge
