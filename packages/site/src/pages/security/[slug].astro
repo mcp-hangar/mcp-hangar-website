@@ -27,7 +27,7 @@ const siblings = (await getCollection('security'))
   description={entry.data.description}
   path={`/security/${entry.id}`}
 >
-  <main class="max-w-3xl mx-auto px-6 py-16">
+  <main id="main" class="max-w-3xl mx-auto px-6 py-16">
     <a href="/security" class="inline-flex items-center gap-1.5 text-sm text-ink-3 hover:text-ink-2 transition-colors mb-8 group">
       <span class="group-hover:-translate-x-0.5 transition-transform">&larr;</span>
       Security

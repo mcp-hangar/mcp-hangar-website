@@ -379,6 +379,27 @@ body {
 
 /* Headings take the strongest ink unless something says otherwise: body text
  * is --c-ink-2, and a heading that inherited it would read as a paragraph. */
+/* Off screen until the keyboard reaches it, then over the sticky nav. */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 1rem;
+  z-index: 60;
+  padding: 0.5rem 1rem;
+  background: var(--c-ink);
+  color: var(--c-ground);
+  font-weight: 600;
+  border-radius: 4px;
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+}
+/* The sticky nav is 4rem high; without this it covers what was skipped to. */
+#main {
+  scroll-margin-top: 4rem;
+}
+
 @layer base {
     h1, h2, h3, h4 {
         color: var(--c-ink);
