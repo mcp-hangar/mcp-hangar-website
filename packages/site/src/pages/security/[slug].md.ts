@@ -35,11 +35,9 @@ export const GET: APIRoute = async ({ props }) => {
     // Strip frontmatter
     const fmEnd = raw.indexOf("---", raw.indexOf("---") + 3);
     body = fmEnd > 0 ? raw.slice(fmEnd + 3).trim() : raw;
-    // Strip import/export statements (MDX-specific) and leading h1 (already in header)
-    body = body
-      .replace(/^(import|export)\s+.*$/gm, "")
-      .replace(/^#\s+.+\n*/m, "")
-      .trim();
+    // Strip import/export statements (MDX-specific). The body has no h1: the
+    // page and the header below both set it from the title.
+    body = body.replace(/^(import|export)\s+.*$/gm, "").trim();
   } catch {
     body = entry.body || "";
   }

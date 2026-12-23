@@ -22,7 +22,7 @@ const groups = KINDS.map(kind => ({
     path="/og-preview"
     noindex
 >
-    <div class="max-w-6xl mx-auto px-6 py-16">
+    <main id="main" class="max-w-6xl mx-auto px-6 py-16">
         <h1 class="text-h1 text-ink">OG card contact sheet</h1>
         <p class="mt-3 text-ink-3 max-w-2xl">
             {cards.length} cards, one per page, generated at build time from frontmatter.
@@ -53,5 +53,5 @@ const groups = KINDS.map(kind => ({
                 </div>
             </section>
         ))}
-    </div>
+    </main>
 </Base>
