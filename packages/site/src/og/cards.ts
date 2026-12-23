@@ -1,4 +1,5 @@
 import { getCollection } from "astro:content";
+import { docsPath, docsSlug } from "../lib/docs-path";
 import { publishedPosts } from "../lib/blog";
 
 /**
@@ -126,8 +127,8 @@ export async function ogCards(): Promise<Card[]> {
   for (const d of docs) {
     const parts = d.id.split("/");
     cards.push({
-      slug: `docs/${d.id}`,
-      page: `/docs/${d.id}`,
+      slug: `docs/${docsSlug(d.id)}`,
+      page: docsPath(d.id),
       props: {
         kind: "docs",
         title: d.data.title ?? parts[parts.length - 1],

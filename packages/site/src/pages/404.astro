@@ -1,0 +1,30 @@
+---
+/**
+ * Any URL the site does not have. The host serves dist/404.html with status
+ * 404; without this file it answered with its own plain text, and a reader who
+ * followed an old link had nowhere to go.
+ */
+import Base from '../layouts/Base.astro';
+
+const link = 'text-ink-2 underline underline-offset-2 decoration-rule-strong hover:text-ink';
+const places = [
+  { href: '/docs', label: 'Documentation' },
+  { href: '/learn', label: 'Learn' },
+  { href: '/security', label: 'Security' },
+  { href: '/blog', label: 'Blog' },
+];
+---
+
+<Base title="Page not found | MCP Hangar" description="This page does not exist on mcp-hangar.io." path="/404" noindex>
+  <main id="main" class="max-w-3xl mx-auto px-4 sm:px-6 py-16">
+    <p class="font-mono text-xs text-ink-3 mb-3">404</p>
+    <h1 class="text-h1 text-ink mb-4">This page does not exist</h1>
+    <p class="text-lead text-ink-2 mb-8">
+      The address may be mistyped, or the page may have moved.{' '}
+      <a class={link} href="/search">Search the site</a>, or start from one of these:
+    </p>
+    <ul class="list-disc pl-6 space-y-2">
+      {places.map((p) => <li><a class={link} href={p.href}>{p.label}</a></li>)}
+    </ul>
+  </main>
+</Base>

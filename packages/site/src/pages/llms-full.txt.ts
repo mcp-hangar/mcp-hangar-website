@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import { publishedPosts } from "../lib/blog";
 import { stripSvg } from "../lib/strip-svg";
 import { isPublished, offSiteTarget } from "../lib/docs-publication";
+import { docsPath } from "../lib/docs-path";
 import {
   AUDIT_EXPORT_FACT,
   DEPLOYMENT_FACT,
@@ -55,7 +56,7 @@ function absolutise(body: string, docId: string): string {
         const off = offSiteTarget(id, hash);
         return `](${off.startsWith("/") ? SITE + off : off})`;
       }
-      return `](${SITE}/docs/${id}.md${hash})`;
+      return `](${SITE}${docsPath(id)}.md${hash})`;
     }
   );
 }
@@ -95,7 +96,7 @@ function renderIndex(title: string, entries: DocEntry[], note: string): string {
   const lines = entries
     .map((d) => {
       const desc = d.data.description ? ` — ${d.data.description}` : "";
-      return `- [${d.data.title}](${SITE}/docs/${d.id}.md)${desc}`;
+      return `- [${d.data.title}](${SITE}${docsPath(d.id)}.md)${desc}`;
     })
     .join("\n");
   return `## ${title}\n\n_${note}_\n\n${lines}`;

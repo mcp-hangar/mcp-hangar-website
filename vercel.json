@@ -110,6 +110,11 @@
       "permanent": true
     },
     {
+      "source": "/docs/cookbook/index.md",
+      "destination": "/docs/cookbook.md",
+      "permanent": true
+    },
+    {
       "source": "/docs/development/BRANCH_PROTECTION",
       "destination": "https://github.com/mcp-hangar/docs/blob/main/development/BRANCH_PROTECTION.md",
       "permanent": true
