@@ -14,6 +14,8 @@
  */
 export const TOOL_ACCESS_SNIPPET = `mcp_servers:
   github:
+    mode: subprocess
+    command: ["python", "github_server.py"]
     tools:
       allow_list: ["get_*", "list_*"]
       approval_list: ["create_issue"]`;

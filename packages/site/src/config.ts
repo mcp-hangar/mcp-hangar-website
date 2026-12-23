@@ -72,6 +72,13 @@ export const RAISE_HAND_PATH = "/running";
 /** The install command shown in the landing page. */
 export const INSTALL_COMMAND = "pip install mcp-hangar";
 
+/**
+ * What that command needs (`requires-python` on PyPI). Said beside it because
+ * pip on Python 3.10 does not refuse: it installs 0.1.2, the last version that
+ * allowed 3.10, and that one does not start.
+ */
+export const PYTHON_REQUIREMENT = "Python 3.11+";
+
 /** Alternative install commands for the quick start section. */
 export const INSTALL_COMMANDS = {
   pip: "pip install mcp-hangar",
