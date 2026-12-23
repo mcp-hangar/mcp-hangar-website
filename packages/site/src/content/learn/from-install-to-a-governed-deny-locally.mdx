@@ -132,7 +132,7 @@ mcp_servers:
       flat:
       - echo
       pins:
-        echo: 2970199253016cbcebf2d4b43d194f2cdd4c28a8517381ae8a81aecc5edff245
+        echo: 9dfbdb2b090ed07a9b41c227a9bc9a62332687c7a1f67bda316e044000f9ae0e
       upstream: stdio:python:2e643cc450860ac8
 tool_access:
   mode: front_door
@@ -148,7 +148,7 @@ auth:
 The value under `pins` is the SHA-256 of the tool's name, description, input
 schema and output schema, canonicalized so two implementations agree. It is a
 fingerprint of the contract you just accepted. The values here come from
-mcp-hangar 2.42.0; another release can install an MCP SDK that writes the schemas
+mcp-hangar 2.43.0; another release can install an MCP SDK that writes the schemas
 differently, and then yours differ from these. Now make the call:
 
 ```bash
@@ -210,8 +210,8 @@ mcp-hangar pin --config demo.yaml --check --quiet
 
 ```text
 drift demo.echo
-  pinned:   2970199253016cbcebf2d4b43d194f2cdd4c28a8517381ae8a81aecc5edff245
-  serving:  cac088cafdfe089cce3a7bd29ad6882124dd566ccbf7a2168b11a05a2bb5383a
+  pinned:   9dfbdb2b090ed07a9b41c227a9bc9a62332687c7a1f67bda316e044000f9ae0e
+  serving:  279baf56fd196d4cf5548e76cb98f691474b8cd367debdd5a215e1738b5ee71d
 ```
 
 It exits with code 1, so it belongs in a pre-commit hook or in CI. Two digests,
