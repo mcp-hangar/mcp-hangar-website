@@ -14,8 +14,8 @@
     "check": "astro check",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:unit": "vitest run --exclude \"**/build-output.test.ts\" --exclude \"**/blog-jsonld.test.ts\" --exclude \"**/og-cards.test.ts\" --exclude \"**/mermaid-diagrams.test.ts\" --exclude \"**/learn-track.test.ts\"",
-    "test:build": "vitest run src/__tests__/build-output.test.ts src/__tests__/blog-jsonld.test.ts src/__tests__/og-cards.test.ts src/__tests__/mermaid-diagrams.test.ts src/__tests__/learn-track.test.ts",
+    "test:unit": "vitest run --exclude \"**/site-links.test.ts\" --exclude \"**/build-output.test.ts\" --exclude \"**/blog-jsonld.test.ts\" --exclude \"**/og-cards.test.ts\" --exclude \"**/mermaid-diagrams.test.ts\" --exclude \"**/learn-track.test.ts\"",
+    "test:build": "vitest run src/__tests__/build-output.test.ts src/__tests__/site-links.test.ts src/__tests__/blog-jsonld.test.ts src/__tests__/og-cards.test.ts src/__tests__/mermaid-diagrams.test.ts src/__tests__/learn-track.test.ts",
     "test:e2e": "playwright test"
   },
   "dependencies": {

@@ -1,4 +1,5 @@
 import path from "node:path";
+import { docsPath } from "./docs-path";
 import { offSiteTarget } from "./docs-publication";
 
 /**
@@ -83,9 +84,11 @@ function rewriteHref(
 
   if (!validIds) {
     // Plain rewrite, no checking: never emit a path that escapes the root.
-    return resolvedId.startsWith("..") ? null : `/docs/${resolvedId}${anchor}`;
+    return resolvedId.startsWith("..")
+      ? null
+      : `${docsPath(resolvedId)}${anchor}`;
   }
-  if (validIds.has(resolvedId)) return `/docs/${resolvedId}${anchor}`;
+  if (validIds.has(resolvedId)) return `${docsPath(resolvedId)}${anchor}`;
   if ((repoIds ?? validIds).has(resolvedId)) {
     return offSiteTarget(resolvedId, anchor);
   }

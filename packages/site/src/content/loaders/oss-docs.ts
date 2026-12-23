@@ -18,6 +18,7 @@ import { isPublished } from "../../lib/docs-publication";
 import rehypeTableWrap from "../../lib/rehype-table-wrap";
 import rehypeTaskListLabels from "../../lib/rehype-task-list-labels";
 import rehypeMermaidPre from "../../lib/rehype-mermaid-pre";
+import rehypeHeadingIds from "../../lib/rehype-heading-ids";
 import rehypeCollectHeadings from "../../lib/rehype-collect-headings";
 import rehypeFocusablePre from "../../lib/rehype-focusable-pre";
 import type { CollectedHeading } from "../../lib/rehype-collect-headings";
@@ -38,6 +39,8 @@ async function createMarkdownProcessor(
       // After rehype-raw too, so a task list written as raw HTML is named.
       .use(rehypeTaskListLabels)
       .use(rehypeDocLinks, { validIds, repoIds })
+      // Ids the docs state themselves (`{#id}`), before any are generated.
+      .use(rehypeHeadingIds)
       // Section anchors, with the same slugger Astro uses for every other
       // collection, then the headings a contents rail is built from.
       .use(rehypeSlug)

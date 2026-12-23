@@ -75,7 +75,7 @@ const jsonLd = JSON.stringify({
             <p class="text-ink-2 text-lg">
                 Seven open-source MCP gateways, including MCP Hangar (which runs on a laptop, a VM or Kubernetes),
                 compared on fifteen rows from caller authentication to tool contract integrity.
-                Every cell links to code or docs at a pinned commit, verified on
+                Every cell links to code or docs at a pinned commit, verified on{' '}
                 <time class="font-mono" datetime={VERIFIED_ON}>{VERIFIED_ON}</time>.
             </p>
         </header>
@@ -87,14 +87,14 @@ const jsonLd = JSON.stringify({
                 <li>Code first: a search, then the whole file, then the path from a request handler or config to the mechanism. Docs are secondary evidence, and required for any feature a vendor sells separately.</li>
                 <li>A mechanism without a path to it from a request is <span class="font-mono text-sm">partial</span>, and the note says what is missing. A row that names two things is <span class="font-mono text-sm">yes</span> only when both are there.</li>
                 <li>
-                    <span class="font-mono text-sm">no</span> means the project says so, and links where.
+                    <span class="font-mono text-sm">no</span> means the project says so, and links where.{' '}
                     <span class="font-mono text-sm">no evidence at &lt;sha&gt;</span> means the code at that commit was searched and nothing was found.
                     The two are not the same claim and are never shown as one.
                 </li>
                 <li>MCP Hangar was verified the same way, from its own code at a release tag, not from its README or this site.</li>
             </ul>
             <p class="mt-4 text-ink-2">
-                Rows 1 to 7 are adapted from the criteria in
+                Rows 1 to 7 are adapted from the criteria in{' '}
                 <a class={link} href={MAXIM} rel="noopener noreferrer">a vendor's comparison of open-source MCP gateways</a>;
                 no cell is taken from it. Closed-source and hosted products are not compared.
             </p>
@@ -255,7 +255,7 @@ const jsonLd = JSON.stringify({
             </div>
             <p class="mt-4 text-sm text-ink-3">
                 Found an error? <a class={link} href={ISSUES}>Open an issue</a> with the cell and a link, and it is
-                re-read at the project's current commit. The same table is in
+                re-read at the project's current commit. The same table is in{' '}
                 <a class={link} href="/compare.md">markdown</a>.
             </p>
         </section>

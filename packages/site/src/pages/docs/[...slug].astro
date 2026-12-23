@@ -2,18 +2,19 @@
 import DocsLayout from '../../layouts/DocsLayout.astro';
 import DocsNavPrevNext from '../../components/DocsNavPrevNext.astro';
 import { getCollection, render } from 'astro:content';
+import { docsPath, docsSlug } from '../../lib/docs-path';
 
 export async function getStaticPaths() {
   const docs = await getCollection('oss');
   return docs.map(doc => ({
-    params: { slug: doc.id },
+    params: { slug: docsSlug(doc.id) },
     props: { doc },
   }));
 }
 
 const { doc } = Astro.props;
 const { Content, headings } = await render(doc);
-const currentPath = `/docs/${doc.id}`;
+const currentPath = docsPath(doc.id);
 
 // Derive a description from the body when the frontmatter has none. Without
 // this, 100 of the 101 docs pages shipped the identical placeholder as their
