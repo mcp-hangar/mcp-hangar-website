@@ -77,17 +77,23 @@ that still carries a marker.
 
 ## Core data
 
-The home page draws core's gate path and quotes a record core's exporters
-wrote. Both live in `packages/site/src/data/core.json`, extracted from a clone
-of [`mcp-hangar`](https://github.com/mcp-hangar/mcp-hangar) at a release tag:
+The home page draws core's gate path, shows what one config decides, and quotes
+a record core's exporters wrote. All of it lives in
+`packages/site/src/data/core.json`. The gates are read from a clone of
+[`mcp-hangar`](https://github.com/mcp-hangar/mcp-hangar) at a release tag; the
+verdicts and the record come from running that release, installed from PyPI:
 
 ```bash
-python3 packages/site/scripts/core-data.py ../mcp-hangar v2.24.0 \
-  --python ../mcp-hangar/.venv/bin/python
+docker run --rm -v "$PWD/../mcp-hangar:/core:ro" -v "$PWD/packages/site:/site" \
+  python:3.12 sh -c 'pip install -q mcp-hangar==2.42.0 &&
+    git config --global --add safe.directory "*" &&
+    python /site/scripts/core-data.py /core v2.42.0 --python /usr/local/bin/python'
+pnpm prettier --write packages/site/src/data/core.json
 ```
 
 CI cannot run it (it has no clone of core), so re-run it by hand when a
-release changes the gates; `core-data.test.ts` fails if the page names a gate
+release changes the gates or the config in `home-snippets.ts` changes;
+`core-data.test.ts` fails if the page names a gate
 or a code that the file does not.
 
 ## Brand

@@ -11,7 +11,7 @@
  * a Learn page reads "Since X" or "Landing in X" (see lib/version-badge), and
  * a candidate for X is not X.
  */
-export const VERSION = "2.42.0";
+export const VERSION = "2.43.0";
 
 /** Version prefixed with a leading "v", e.g. "v1.4.0". */
 export const VERSION_TAG = `v${VERSION}`;
@@ -71,6 +71,13 @@ export const RAISE_HAND_PATH = "/running";
 
 /** The install command shown in the landing page. */
 export const INSTALL_COMMAND = "pip install mcp-hangar";
+
+/**
+ * What that command needs (`requires-python` on PyPI). Said beside it because
+ * pip on Python 3.10 does not refuse: it installs 0.1.2, the last version that
+ * allowed 3.10, and that one does not start.
+ */
+export const PYTHON_REQUIREMENT = "Python 3.11+";
 
 /** Alternative install commands for the quick start section. */
 export const INSTALL_COMMANDS = {

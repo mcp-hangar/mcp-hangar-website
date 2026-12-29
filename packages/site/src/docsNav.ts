@@ -21,6 +21,8 @@
  * arrays silently dropped pages that weren't listed.
  */
 
+import { docsPath } from "./lib/docs-path";
+
 export interface DocEntry {
   id: string;
   data: {
@@ -236,7 +238,7 @@ function labelFor(doc: DocEntry): string {
 }
 
 function toLink(doc: DocEntry): NavLink {
-  return { href: `/docs/${doc.id}`, label: labelFor(doc) };
+  return { href: docsPath(doc.id), label: labelFor(doc) };
 }
 
 /** Orders docs within a single section: pinned first (EXPLICIT_ORDER), then

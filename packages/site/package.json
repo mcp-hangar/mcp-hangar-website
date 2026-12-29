@@ -14,8 +14,8 @@
     "check": "astro check",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:unit": "vitest run --exclude \"**/build-output.test.ts\" --exclude \"**/blog-jsonld.test.ts\" --exclude \"**/og-cards.test.ts\" --exclude \"**/mermaid-diagrams.test.ts\" --exclude \"**/learn-track.test.ts\"",
-    "test:build": "vitest run src/__tests__/build-output.test.ts src/__tests__/blog-jsonld.test.ts src/__tests__/og-cards.test.ts src/__tests__/mermaid-diagrams.test.ts src/__tests__/learn-track.test.ts",
+    "test:unit": "vitest run --exclude \"**/site-links.test.ts\" --exclude \"**/build-output.test.ts\" --exclude \"**/blog-jsonld.test.ts\" --exclude \"**/og-cards.test.ts\" --exclude \"**/mermaid-diagrams.test.ts\" --exclude \"**/learn-track.test.ts\"",
+    "test:build": "vitest run src/__tests__/build-output.test.ts src/__tests__/site-links.test.ts src/__tests__/blog-jsonld.test.ts src/__tests__/og-cards.test.ts src/__tests__/mermaid-diagrams.test.ts src/__tests__/learn-track.test.ts",
     "test:e2e": "playwright test"
   },
   "dependencies": {
@@ -26,7 +26,7 @@
     "@fontsource/ibm-plex-mono": "^5.3.0",
     "@fontsource/ibm-plex-sans": "^5.3.0",
     "@fontsource/schibsted-grotesk": "^5.3.0",
-    "@mcp-hangar/docs": "github:mcp-hangar/docs#777e8208d5a82259d27a3e4a1811ef1770b00c2e",
+    "@mcp-hangar/docs": "github:mcp-hangar/docs#46e17c6bf60cfb25f516a3ccedce836ea23809c4",
     "@shikijs/rehype": "^4.6.0",
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.5",
