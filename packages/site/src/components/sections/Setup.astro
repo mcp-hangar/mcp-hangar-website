@@ -1,0 +1,100 @@
+---
+import PolicySnippet from "../PolicySnippet.astro";
+import { INIT_CONFIG, QUICKSTART_RUN_TAG } from "../../lib/home-snippets";
+
+const steps = [
+  {
+    title: "Starts each server once",
+    text: "It reads the servers your client lists and starts each one. A server that does not start stays in your client, and init says why.",
+  },
+  {
+    title: "Pins the tools they serve",
+    text: "It writes a SHA-256 of each tool's name, description and schemas to a config file on your machine. A tool whose description looks suspicious is withheld until you review it, and init says which.",
+  },
+  {
+    title: "Moves them behind one entry",
+    text: "The servers that started move behind Hangar. Restart the client and call your tools as before. If two servers use the same tool name, init tells you, and neither is listed.",
+  },
+];
+---
+
+<section class="border-t border-rule" aria-labelledby="setup-title">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-24">
+    <header class="max-w-2xl mb-10">
+      <p class="font-mono text-xs text-ink-3 mb-3">01 · setup</p>
+      <h2 id="setup-title" class="text-h2 text-ink mb-4">
+        One command puts your servers behind Hangar
+      </h2>
+      <p class="text-lead text-ink-2">
+        The quickstart runs{" "}
+        <code class="font-mono whitespace-nowrap">mcp-hangar init -y</code>. It
+        works with Claude Code, Cursor and Claude Desktop, and this is what it
+        does.
+      </p>
+    </header>
+
+    <div class="grid gap-10 lg:grid-cols-2 lg:gap-14 [&>*]:min-w-0">
+      <ol class="border-t border-rule">
+        {steps.map((s, i) => (
+          <li class="border-b border-rule py-5 grid grid-cols-[2rem_minmax(0,1fr)]">
+            <span class="font-mono text-xs text-ink-3 pt-1" aria-hidden="true">
+              {i + 1}
+            </span>
+            <div>
+              <h3 class="font-semibold text-ink mb-1">{s.title}</h3>
+              <p class="text-ink-2">{s.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div>
+        <PolicySnippet
+          filename="~/.config/mcp-hangar/config.yaml"
+          code={INIT_CONFIG}
+        />
+        <p class="mt-3 text-sm text-ink-3">
+          What init in core {QUICKSTART_RUN_TAG} writes for the quickstart's demo server,
+          shortened.
+        </p>
+        <ul class="mt-6 space-y-3 text-sm text-ink-2">
+          <li>
+            <strong class="font-semibold text-ink">To go back:</strong>{" "}
+            <code class="font-mono whitespace-nowrap">
+              mcp-hangar init --undo
+            </code>{" "}
+            restores your client's config.
+          </li>
+          <li>
+            <strong class="font-semibold text-ink">
+              To add a server later:
+            </strong>{" "}
+            add it to this file, name the tools to serve under{" "}
+            <code class="font-mono whitespace-nowrap">
+              tool_projection.flat
+            </code>
+            , then run{" "}
+            <code class="font-mono whitespace-nowrap">
+              mcp-hangar pin --write
+            </code>
+            . Without the list Hangar does not start; without the pin, a changed
+            tool is not refused. A second{" "}
+            <code class="font-mono whitespace-nowrap">init -y</code> replaces
+            the file, after a backup.
+          </li>
+          <li>
+            <strong class="font-semibold text-ink">
+              To set it up by hand:
+            </strong>{" "}
+            <a
+              href="/learn/one-local-mcp-gateway-for-claude-code-and-cursor"
+              class="text-ink-2 underline underline-offset-4 decoration-rule-strong hover:decoration-ink"
+            >
+              one config for Claude Code and Cursor
+            </a>
+            , step by step.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

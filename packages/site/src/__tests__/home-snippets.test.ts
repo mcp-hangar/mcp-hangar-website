@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import matter from "gray-matter";
-import { TOOL_ACCESS_SNIPPET } from "../lib/home-snippets";
+import { INIT_CONFIG, TOOL_ACCESS_SNIPPET } from "../lib/home-snippets";
 
 // gray-matter's front-matter engine is js-yaml; parsing the snippet as front
 // matter is the YAML parser the site already has, without a new dependency.
@@ -60,5 +60,23 @@ describe("homepage tool-access snippet", () => {
     expect(allowed("delete_repository") || held("delete_repository")).toBe(
       false
     );
+  });
+});
+
+describe("homepage init config", () => {
+  // `init` writes a front door, where a server without `flat` stops the boot,
+  // and serves exactly the tools it pinned.
+  it("is a front door whose pinned tools are the ones it serves", () => {
+    const parsed = parseYaml(INIT_CONFIG) as {
+      mcp_servers: Record<
+        string,
+        { tool_projection: { pins: Record<string, string>; flat: string[] } }
+      >;
+      tool_access: { mode: string };
+    };
+    expect(parsed.tool_access.mode).toBe("front_door");
+    const { pins, flat } = parsed.mcp_servers.demo.tool_projection;
+    expect(flat).toEqual(["echo"]);
+    expect(Object.keys(pins)).toEqual(flat);
   });
 });

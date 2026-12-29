@@ -1,5 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { pathToFileURL } from "node:url";
 import {
   LINKS,
   INSTALL_COMMAND,
@@ -7,14 +9,26 @@ import {
   BRAND,
   CATEGORY,
   DESCRIPTION,
+  HEADLINE,
   HERO_SUB,
   RAISE_HAND_PATH,
 } from "../config";
 
 describe("config", () => {
-  it("exports INSTALL_COMMAND containing pip", () => {
-    expect(INSTALL_COMMAND).toContain("pip");
-    expect(INSTALL_COMMAND).toContain("mcp-hangar");
+  // The hero's button opens the quickstart, so a reader who ran the hero's
+  // command has to arrive there with step 1 done.
+  it("installs with the pinned quickstart's own first command", () => {
+    const docs = createRequire(import.meta.url).resolve(
+      "@mcp-hangar/docs/package.json"
+    );
+    const quickstart = readFileSync(
+      new URL("getting-started/quickstart.md", pathToFileURL(docs)),
+      "utf8"
+    );
+    const first = quickstart.match(/^```bash\n([\s\S]*?)^```/m)?.[1].trim();
+    expect(first).toBe(INSTALL_COMMAND);
+    // Without the export, the next step's `mcp-hangar` is not found.
+    expect(INSTALL_COMMAND).toMatch(/install\.sh \| bash && export PATH=/);
   });
 
   it("exports LINKS with expected keys", () => {
@@ -55,13 +69,21 @@ describe("config", () => {
     }
   });
 
-  // The maintainer's tagline decision (core #1783, confirmed 2026-12-12), verbatim. A rewording
+  // The maintainer's tagline decision (core #1783, reworded in website #450
+  // on 2026-12-23 to what a pin and the network layer do), verbatim. A rewording
   // is a positioning change and should fail here first.
   it("states the one self-description the maintainer chose", () => {
-    expect(HERO_SUB).toBe(
-      "Hangar is the MCP gateway that pins every tool, holds risky calls for approval, and enforces egress policy. Runs on a laptop, a VM, or Kubernetes."
+    expect(DESCRIPTION).toBe(
+      "MCP Hangar is the MCP gateway that refuses pinned tools when they change, holds the calls you choose for approval, and controls server egress on Kubernetes. Runs on a laptop, a VM, or Kubernetes."
     );
-    expect(DESCRIPTION).toBe(HERO_SUB.replace(/^Hangar/, BRAND));
+    // A tool added by hand is not pinned until someone pins it, and the
+    // network layer exists only on Kubernetes.
+    for (const text of [DESCRIPTION, HERO_SUB, HEADLINE])
+      expect(text).not.toMatch(/pins every tool|enforces egress policy/i);
+    expect(HEADLINE).toBe("An MCP tool can change after you approve it.");
+    expect(HERO_SUB).toBe(
+      "MCP Hangar runs on your laptop, between Claude Code or Cursor and your MCP servers. Setup pins the tools you have today. If a pinned tool changes, Hangar refuses the call."
+    );
     expect(BRAND).toBe("MCP Hangar");
     expect(CATEGORY).toBe("MCP gateway with tool pinning and approvals");
     expect(CATEGORY).not.toMatch(/kubernetes|control plane/i);
@@ -73,7 +95,7 @@ describe("config", () => {
       readFileSync(new URL("../../../../package.json", import.meta.url), "utf8")
     );
     expect(pkg.description).toContain(
-      "the MCP gateway that pins every tool, holds risky calls for approval, and enforces egress policy"
+      "the MCP gateway that refuses pinned tools when they change, holds the calls you choose for approval, and controls server egress on Kubernetes"
     );
     expect(pkg.description).not.toMatch(/control plane/i);
   });

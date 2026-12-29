@@ -68,14 +68,14 @@ const jsonLd = JSON.stringify({
 
 <Base title={COMPARE_TITLE} description={COMPARE_DESCRIPTION} path="/compare">
     <script is:inline type="application/ld+json" set:html={jsonLd} />
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+    <main id="main" class="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
         <header class="max-w-3xl mb-14">
             <div class="font-mono text-xs font-semibold text-ink-3 uppercase tracking-[0.16em] mb-3">Compare</div>
             <h1 class="text-h1 text-ink mb-5 text-balance">MCP gateways compared</h1>
             <p class="text-ink-2 text-lg">
-                Seven open-source MCP gateways, including MCP Hangar (which runs on a laptop, a VM or Kubernetes),
+                Eight open-source MCP gateways, including MCP Hangar (which runs on a laptop, a VM or Kubernetes),
                 compared on fifteen rows from caller authentication to tool contract integrity.
-                Every cell links to code or docs at a pinned commit, verified on
+                Every cell links to code or docs at a pinned commit, verified on{' '}
                 <time class="font-mono" datetime={VERIFIED_ON}>{VERIFIED_ON}</time>.
             </p>
         </header>
@@ -87,14 +87,14 @@ const jsonLd = JSON.stringify({
                 <li>Code first: a search, then the whole file, then the path from a request handler or config to the mechanism. Docs are secondary evidence, and required for any feature a vendor sells separately.</li>
                 <li>A mechanism without a path to it from a request is <span class="font-mono text-sm">partial</span>, and the note says what is missing. A row that names two things is <span class="font-mono text-sm">yes</span> only when both are there.</li>
                 <li>
-                    <span class="font-mono text-sm">no</span> means the project says so, and links where.
+                    <span class="font-mono text-sm">no</span> means the project says so, and links where.{' '}
                     <span class="font-mono text-sm">no evidence at &lt;sha&gt;</span> means the code at that commit was searched and nothing was found.
                     The two are not the same claim and are never shown as one.
                 </li>
                 <li>MCP Hangar was verified the same way, from its own code at a release tag, not from its README or this site.</li>
             </ul>
             <p class="mt-4 text-ink-2">
-                Rows 1 to 7 are adapted from the criteria in
+                Rows 1 to 7 are adapted from the criteria in{' '}
                 <a class={link} href={MAXIM} rel="noopener noreferrer">a vendor's comparison of open-source MCP gateways</a>;
                 no cell is taken from it. Closed-source and hosted products are not compared.
             </p>
@@ -120,7 +120,7 @@ const jsonLd = JSON.stringify({
             <div class="compare-scroll overflow-x-auto border border-rule rounded-sm" tabindex="0" role="region" aria-labelledby="table-caption">
                 <table class="compare text-left border-collapse text-sm">
                     <caption id="table-caption" class="text-left text-sm text-ink-3 px-3 py-2 caption-top">
-                        Fifteen rows, seven projects. Open a value to read its note; the arrows link the evidence.
+                        Fifteen rows, eight projects. Open a value to read its note; the arrows link the evidence.
                     </caption>
                     <thead>
                         <tr class="border-b border-rule-strong">
@@ -204,10 +204,19 @@ const jsonLd = JSON.stringify({
             <ul class="list-disc pl-6 space-y-2 text-ink-2">
                 <li><span class="text-ink">LLM routing, provider failover and model budgets:</span> Bifrost, which is an LLM gateway with MCP built in.</li>
                 <li><span class="text-ink">An inventory of the MCP servers on every developer's machine:</span> Obot, whose Sentry agent reports them to the server.</li>
-                <li><span class="text-ink">Isolating MCP servers on a developer machine:</span> Docker MCP Gateway, which runs each server in its own container.</li>
+                <li>
+                    <span class="text-ink">Running MCP servers in isolation on a developer machine, picked from a catalog:</span> ToolHive or
+                    Docker MCP Gateway, which run each server in its own container and have a desktop app. Both can also
+                    limit which hosts a server reaches; on Docker, Hangar can only switch a server's network on or off.
+                </li>
+                <li>
+                    <span class="text-ink">Reaching each upstream as the user who called:</span> ToolHive, which sends that user's own
+                    OAuth token or exchanges the caller's token for one. Bifrost, ContextForge, Obot and Kuadrant have
+                    per-user credentials too. Hangar sends one shared credential per server.
+                </li>
                 <li><span class="text-ink">Federating REST and gRPC services as MCP tools:</span> ContextForge.</li>
                 <li><span class="text-ink">An Azure and Entra ID estate:</span> Microsoft MCP Gateway.</li>
-                <li><span class="text-ink">A cluster already run on Envoy, Gateway API or Istio:</span> Kuadrant MCP Gateway, which plugs into the policy you have.</li>
+                <li><span class="text-ink">A cluster already run on Envoy, Gateway API or Istio:</span> Kuadrant MCP Gateway, which plugs into the policy you have. Its README says the project is in maintenance mode.</li>
             </ul>
         </section>
 
@@ -241,7 +250,9 @@ const jsonLd = JSON.stringify({
                         {PRODUCTS.flatMap((p) =>
                             pinsOf(p).map((r, i) => (
                                 <tr class="border-b border-rule">
-                                    <th scope="row" class="py-2 pr-6 font-normal text-ink">{i === 0 ? p.name : ''}</th>
+                                    {i === 0
+                                        ? <th scope="row" class="py-2 pr-6 font-normal text-ink">{p.name}</th>
+                                        : <td class="py-2 pr-6"></td>}
                                     <td class="py-2 pr-6 font-mono text-xs"><a class={link} href={repoUrl(r.repo, r.sha)}>{r.repo}</a></td>
                                     <td class="py-2 pr-6 font-mono text-xs text-ink-2">
                                         verified at {short(r.sha)}{r.version && <span class="text-ink-3"> ({r.version})</span>}
@@ -255,7 +266,7 @@ const jsonLd = JSON.stringify({
             </div>
             <p class="mt-4 text-sm text-ink-3">
                 Found an error? <a class={link} href={ISSUES}>Open an issue</a> with the cell and a link, and it is
-                re-read at the project's current commit. The same table is in
+                re-read at the project's current commit. The same table is in{' '}
                 <a class={link} href="/compare.md">markdown</a>.
             </p>
         </section>
@@ -263,18 +274,20 @@ const jsonLd = JSON.stringify({
 </Base>
 
 <style>
-    .compare { width: 100%; min-width: 64rem; }
+    .compare { width: 100%; min-width: 72rem; }
     .compare .rowhead { width: 11rem; min-width: 11rem; }
     .compare td { min-width: 8rem; }
     /* The sticky column needs a rule of its own: a border-collapse edge
        scrolls away with the cell beside it. */
     .compare .rowhead { box-shadow: inset -1px 0 0 var(--c-rule); }
-    .cell > summary { list-style: none; display: inline-block; }
+    /* At least 24px high, like the marks beside it. */
+    .cell > summary { list-style: none; display: inline-block; padding-block: 4px; }
     .cell > summary::-webkit-details-marker { display: none; }
     .cell[open] > summary { outline: 1px solid var(--c-rule-strong); }
     /* A 24px target around a 12px mark (WCAG 2.5.8): three links in a cell
-       sit side by side, so each needs the room on its own. */
-    .ev { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin-top: -4px; }
+       sit side by side, so each needs the room on its own, and a mark that
+       wraps to a second line must not reach into the first. */
+    .ev { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; }
     @media (max-width: 640px) {
         .compare .rowhead { width: 9rem; min-width: 9rem; }
     }

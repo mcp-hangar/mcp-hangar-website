@@ -20,7 +20,7 @@ test("every install command copies the complete code", async ({
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/");
   const buttons = page.getByRole("button", {
-    name: "Copy pip install command to clipboard",
+    name: "Copy curl -sSL https://mcp-hangar.io/install.sh",
   });
   await expect(buttons).toHaveCount(1);
   for (const button of await buttons.all()) {
@@ -167,7 +167,7 @@ test.describe("the comparison page with JavaScript off", () => {
   test("still carries every value and note", async ({ page }) => {
     await page.goto("/compare");
     const cells = page.locator("table.compare td");
-    await expect(cells).toHaveCount(105);
+    await expect(cells).toHaveCount(120);
     await page
       .locator("table.compare details")
       .first()
@@ -178,3 +178,28 @@ test.describe("the comparison page with JavaScript off", () => {
     ).toBeVisible();
   });
 });
+
+// website#450: from the hero to a working example without scrolling, on a small
+// laptop and a small phone. The command has to be whole, not cut with an ellipsis.
+for (const [width, height] of [
+  [1366, 768],
+  [375, 667],
+]) {
+  test(`the hero's path to an example fits on the first screen at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    const path = page.locator("[data-hero-path]");
+    for (const target of [
+      path.getByRole("button"),
+      path.getByRole("link", { name: "Open the quickstart" }),
+      path.getByRole("link", { name: "Or try it without an MCP client" }),
+    ])
+      await expect(target).toBeInViewport({ ratio: 1 });
+    const cut = await path
+      .locator(".start-copy-text")
+      .evaluate((el) => el.scrollWidth > el.clientWidth + 1);
+    expect(cut).toBe(false);
+  });
+}

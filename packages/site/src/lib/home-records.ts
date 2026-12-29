@@ -1,41 +1,17 @@
 import type { RecordRow } from "../components/Record.astro";
+import core from "../data/core.json";
+
+/** When each call in the record happened. Examples: the run took a second. */
+const TIMES = ["15:15:02", "15:15:03", "15:15:04", "15:15:07"];
 
 /**
- * The record on the home page. Every field name and code here is one core
- * writes (core-data.test.ts checks them against src/data/core.json); only the
- * times, the caller and the tool names are examples.
+ * What the config in "How a call is decided" produces, call by call. Not typed
+ * here: scripts/core-data.py serves that config with the release named in
+ * core.json and stores each verdict it gave. Only the times are examples.
  */
-
-/** What the config in "How a call is decided" produces, call by call. */
-export const PATH_RECORD: RecordRow[] = [
-  {
-    time: "15:15:02",
-    verdict: "allow",
-    call: "github.get_issue",
-    reason: "tenant_id=acme",
-  },
-  {
-    time: "15:15:03",
-    verdict: "allow",
-    call: "github.list_issues",
-    reason: "tenant_id=acme",
-  },
-  {
-    time: "15:15:04",
-    verdict: "hold",
-    call: "github.create_issue",
-    reason: "gate=approval state=pending",
-  },
-  {
-    time: "15:15:07",
-    verdict: "deny",
-    call: "github.delete_repository",
-    reason: "gate=tool_access reason=tool_not_in_access_policy",
-  },
-  {
-    time: "15:15:11",
-    verdict: "deny",
-    call: "github.list_issues",
-    reason: "gate=tenant_budget reason=rate",
-  },
-];
+export const PATH_RECORD: RecordRow[] = core.path.map((row, i) => ({
+  time: TIMES[i],
+  verdict: row.verdict as RecordRow["verdict"],
+  call: row.call,
+  reason: row.reason,
+}));

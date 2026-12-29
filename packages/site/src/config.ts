@@ -11,7 +11,7 @@
  * a Learn page reads "Since X" or "Landing in X" (see lib/version-badge), and
  * a candidate for X is not X.
  */
-export const VERSION = "2.42.0";
+export const VERSION = "2.43.0";
 
 /** Version prefixed with a leading "v", e.g. "v1.4.0". */
 export const VERSION_TAG = `v${VERSION}`;
@@ -49,6 +49,8 @@ export const LINKS = {
   github: "https://github.com/mcp-hangar/mcp-hangar",
   pypi: "https://pypi.org/project/mcp-hangar/",
   ossQuickstart: `${DOCS_BASE}/getting-started/quickstart`,
+  /** The same refusal in a terminal: no MCP client, nothing of the reader's changed. */
+  terminalTutorial: "/learn/from-install-to-a-governed-deny-locally",
   ossDocs: `${DOCS_BASE}/`,
   blog: `${DOCS_BASE}/blog/`,
   /** The product's release notes. Not `/docs/changelog`: that page is the
@@ -69,8 +71,17 @@ export const LINKS = {
 /** The short URL core prints at the end of `mcp-hangar init`. */
 export const RAISE_HAND_PATH = "/running";
 
-/** The install command shown in the landing page. */
-export const INSTALL_COMMAND = "pip install mcp-hangar";
+/**
+ * The install command in the hero: step 1 of the quickstart, verbatim, because
+ * the button under it opens the quickstart (config.test.ts holds the two
+ * together). The `export` is for the shell the reader pastes into; the
+ * installer cannot change its parent's PATH.
+ */
+export const INSTALL_COMMAND =
+  'curl -sSL https://mcp-hangar.io/install.sh | bash && export PATH="$HOME/.mcp-hangar/bin:$PATH"';
+
+/** What the installer and pip both need (`requires-python` on PyPI). */
+export const PYTHON_REQUIREMENT = "Python 3.11+";
 
 /** Alternative install commands for the quick start section. */
 export const INSTALL_COMMANDS = {
@@ -81,7 +92,7 @@ export const INSTALL_COMMANDS = {
 
 /**
  * What MCP Hangar is, said once. Every surface that describes the product --
- * the hero, <title> and meta, the OG card, the JSON-LD block, llms.txt, the
+ * <title> and meta, the OG card, the JSON-LD block, llms.txt, the
  * footer and the root package.json -- takes its words from here, because five
  * hand-written self-descriptions had drifted into five different products
  * (one Kubernetes-only, one a "control plane").
@@ -90,20 +101,19 @@ export const INSTALL_COMMANDS = {
  * a Python package that runs over stdio on a laptop or over HTTP on a VM.
  *
  * Brand: "MCP Hangar" in prose and titles; `mcp-hangar` only for the package
- * and the command. The hero says "Hangar" because the h1 above it already
- * carries "MCP" and the nav carries the full name.
+ * and the command.
  */
 const ROLE =
-  "the MCP gateway that pins every tool, holds risky calls for approval, and enforces egress policy.";
+  "the MCP gateway that refuses pinned tools when they change, holds the calls you choose for approval, and controls server egress on Kubernetes.";
 const RUNS_ON = "Runs on a laptop, a VM, or Kubernetes.";
 
 export const BRAND = "MCP Hangar";
 
 /** The h1, also the home OG card's title. */
-export const HEADLINE = "Every MCP tool call ends in a verdict.";
+export const HEADLINE = "An MCP tool can change after you approve it.";
 
-/** The line under the h1. */
-export const HERO_SUB = `Hangar is ${ROLE} ${RUNS_ON}`;
+/** The line under the h1: who it is for and what it does about the headline. */
+export const HERO_SUB = `${BRAND} runs on your laptop, between Claude Code or Cursor and your MCP servers. Setup pins the tools you have today. If a pinned tool changes, Hangar refuses the call.`;
 
 /** Meta, OG and machine-readable description. */
 export const DESCRIPTION = `${BRAND} is ${ROLE} ${RUNS_ON}`;

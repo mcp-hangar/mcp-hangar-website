@@ -1,20 +1,30 @@
 ---
 const cases = [
   {
-    title: "Pin the tool contract",
-    text: "Refuse a call if a tool's description or schema changes after you approved it.",
+    title: "Refuse a tool that changed",
+    when: "on after init",
+    text: "If a pinned tool's description or schema changes, it leaves your client's list and a call to it is refused until you accept the change.",
     href: "/learn/detect-and-block-mcp-tool-rug-pulls",
     link: "See tool pinning",
   },
   {
-    title: "Require human approval",
-    text: "Hold selected calls until a person approves or denies them.",
+    title: "Serve only the tools you list",
+    when: "on after init",
+    text: "Of your servers' tools, your client gets only the ones named in the config. init names the tools it found; take one out and it cannot be called through Hangar. Hangar adds a few read-only tools of its own.",
+    href: "/learn/block-destructive-github-mcp-tools",
+    link: "See it with GitHub's tools",
+  },
+  {
+    title: "Ask a person first",
+    when: "you turn it on",
+    text: "A call to a tool on the approval list waits for a yes. A no, or no answer in time, refuses it. On a laptop you answer from a second terminal, within 50 seconds by default, and your config has to give you a role that may approve.",
     href: "/learn/require-human-approval-for-mcp-tool-calls",
     link: "See approvals",
   },
   {
-    title: "Control server egress",
-    text: "On Kubernetes, set where a server can connect and which tool calls can leave.",
+    title: "Limit where servers connect",
+    when: "Kubernetes",
+    text: "An egress policy sets which hosts a server's pod can reach and which tool calls may leave. It needs the Hangar operator and a network plugin that enforces NetworkPolicy.",
     href: "/learn/control-mcp-server-egress-on-kubernetes",
     link: "See egress policy",
   },
@@ -24,16 +34,24 @@ const cases = [
 <section class="border-t border-rule" aria-labelledby="use-cases-title">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-24">
     <header class="max-w-2xl mb-10">
-      <p class="font-mono text-xs text-ink-3 mb-3">What you can do</p>
-      <h2 id="use-cases-title" class="text-h2 text-ink">Put policy between an agent and its tools</h2>
+      <p class="font-mono text-xs text-ink-3 mb-3">02 · controls</p>
+      <h2 id="use-cases-title" class="text-h2 text-ink">
+        What you can control, and what is on by default
+      </h2>
     </header>
 
-    <ul class="grid gap-8 md:grid-cols-3">
+    <ul class="grid gap-x-14 gap-y-10 md:grid-cols-2">
       {cases.map((item) => (
         <li class="border-t border-rule-strong pt-5">
-          <h3 class="text-xl font-semibold text-ink mb-3">{item.title}</h3>
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-3">
+            <h3 class="text-xl font-semibold text-ink">{item.title}</h3>
+            <span class="font-mono text-xs text-ink-3">{item.when}</span>
+          </div>
           <p class="text-ink-2 mb-4">{item.text}</p>
-          <a href={item.href} class="font-semibold text-ink underline underline-offset-4 decoration-rule-strong hover:decoration-ink">
+          <a
+            href={item.href}
+            class="font-semibold text-ink underline underline-offset-4 decoration-rule-strong hover:decoration-ink"
+          >
             {item.link} <span aria-hidden="true">&rarr;</span>
           </a>
         </li>
