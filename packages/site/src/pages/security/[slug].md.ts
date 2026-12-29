@@ -2,6 +2,7 @@ import type { APIRoute, GetStaticPaths } from "astro";
 import { getCollection } from "astro:content";
 import fs from "node:fs/promises";
 import path from "node:path";
+import { outsideCode } from "../../lib/outside-code";
 import { stripSvg } from "../../lib/strip-svg";
 import advisoryData from "../../data/security-advisories.json";
 
@@ -37,7 +38,9 @@ export const GET: APIRoute = async ({ props }) => {
     body = fmEnd > 0 ? raw.slice(fmEnd + 3).trim() : raw;
     // Strip import/export statements (MDX-specific). The body has no h1: the
     // page and the header below both set it from the title.
-    body = body.replace(/^(import|export)\s+.*$/gm, "").trim();
+    body = outsideCode(body, (prose) =>
+      prose.replace(/^(import|export)\s+.*$/gm, "")
+    ).trim();
   } catch {
     body = entry.body || "";
   }
@@ -61,11 +64,12 @@ export const GET: APIRoute = async ({ props }) => {
   // Unwrap MDX components — same rule as the learn mirror: opening and closing
   // tags of capitalised components go, their children stay; self-closing
   // components carry no prose and are dropped.
-  body = body
-    .replace(/<([A-Z][A-Za-z0-9]*)\b[^>]*\/>\s*/g, "")
-    .replace(/<\/?([A-Z][A-Za-z0-9]*)\b[^>]*>/g, "")
-    .replace(/\n{3,}/g, "\n\n")
-    .trim();
+  body = outsideCode(body, (prose) =>
+    prose
+      .replace(/<([A-Z][A-Za-z0-9]*)\b[^>]*\/>\s*/g, "")
+      .replace(/<\/?([A-Z][A-Za-z0-9]*)\b[^>]*>/g, "")
+      .replace(/\n{3,}/g, "\n\n")
+  ).trim();
 
   const updated = entry.data.updated.toISOString().split("T")[0];
 
