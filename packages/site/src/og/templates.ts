@@ -174,17 +174,12 @@ function shell(children: unknown[], foot?: unknown, record?: unknown) {
 }
 
 export function homeCard() {
-  // The hero as a shared link: the headline, and one of the records the
-  // page shows beside it -- a real code core emits.
+  // The hero as a shared link: the headline, and the refusal the
+  // page shows beside it. `digest_pin` is the gate `mcp-hangar why` names.
   return shell(
     [eyebrow(CATEGORY), title(HEADLINE)],
     undefined,
-    recordRow(
-      "15:15:07",
-      "deny",
-      "github.delete_repository",
-      "tool_not_in_access_policy"
-    )
+    recordRow("15:15:07", "deny", "demo.echo", "digest_pin")
   );
 }
 

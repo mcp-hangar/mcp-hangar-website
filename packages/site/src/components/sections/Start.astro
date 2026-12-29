@@ -2,61 +2,93 @@
 import { getCollection } from "astro:content";
 import { LINKS, TIME_TO_VALUE } from "../../config";
 import { countCookbookRecipes } from "../../docsNav";
+import { PRODUCTS, VERIFIED_ON } from "../../data/compare";
 
 /**
- * Start: a quickstart and three paths to go deeper.
+ * Start: a quickstart, and four paths for other needs, /compare among them.
  */
 const recipeCount = countCookbookRecipes(await getCollection("oss"));
-const learnCount = (await getCollection("learn")).filter((e) => !e.data.draft).length;
+const learnCount = (await getCollection("learn")).filter(
+  (e) => !e.data.draft
+).length;
 
 const doors = [
   {
-    href: "/docs",
-    label: "Build with Hangar",
-    meta: `${recipeCount} recipes`,
-    text: "Find configuration, API and CLI references, plus recipes for running Hangar.",
+    href: LINKS.terminalTutorial,
+    label: "Try it in a terminal",
+    meta: TIME_TO_VALUE.short,
+    text: "One Python environment and three short files. No MCP client, and no change to yours.",
   },
   {
-    href: "/learn",
-    label: "Understand the architecture",
-    meta: `${learnCount} pages`,
-    text: "Follow a request through the enforcement plane and understand where it can stop.",
+    href: "/docs/guides/AUTHENTICATION",
+    label: "Share one gateway with a team",
+    meta: "HTTP",
+    text: "Run Hangar over HTTP, make callers sign in, and set tools and call budgets per tenant.",
   },
   {
-    href: "/security",
-    label: "Evaluate security",
-    meta: "advisories · OWASP",
-    text: "Review advisories, the CVE ledger and the OWASP MCP Top 10 coverage.",
+    href: "/docs/getting-started/kubernetes-quickstart",
+    label: "Run it on Kubernetes",
+    meta: "kind cluster",
+    text: "Install the operator, declare a server, and let the network enforce where it connects.",
+  },
+  {
+    href: "/compare",
+    label: "Compare MCP gateways",
+    meta: `checked ${VERIFIED_ON}`,
+    text: `Hangar next to ${PRODUCTS.length - 1} other open-source gateways, with links to the code, and where Hangar is the wrong choice.`,
   },
 ];
+const link =
+  "text-ink-2 underline underline-offset-4 decoration-rule-strong hover:decoration-ink";
 ---
 
 <section class="border-t border-rule">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-24">
     <div class="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-14 [&>*]:min-w-0">
       <div>
-        <p class="font-mono text-xs text-ink-3 mb-3">03 · start</p>
+        <p class="font-mono text-xs text-ink-3 mb-3">05 · start</p>
         <h2 class="text-h2 text-ink mb-4">Start with the path that fits</h2>
         <p class="text-lead text-ink-2 mb-6">
-          Install the Python core, put a policy in front of one MCP server, and watch a call get denied on
-          purpose.
+          Install Hangar, put a demo server behind it, change the server's tool,
+          and watch the call get refused.
         </p>
         <a
           href={LINKS.ossQuickstart}
           class="inline-flex items-center gap-2 font-semibold text-ink underline underline-offset-4 decoration-rule-strong hover:decoration-ink"
         >
-          Quickstart: {TIME_TO_VALUE.words}, start to refusal <span aria-hidden="true">&rarr;</span>
+          Quickstart: {TIME_TO_VALUE.words}, start to refusal{" "}
+          <span aria-hidden="true">&rarr;</span>
         </a>
+        <p class="mt-8 text-sm text-ink-3">
+          Also here:{" "}
+          <a href="/docs" class={link}>
+            docs with {recipeCount} recipes
+          </a>
+          ,{" "}
+          <a href="/learn" class={link}>
+            {learnCount} Learn pages
+          </a>{" "}
+          and{" "}
+          <a href="/security" class={link}>
+            advisories and OWASP coverage
+          </a>
+          .
+        </p>
       </div>
 
       <ul class="border-t border-rule">
         {doors.map((d) => (
           <li class="border-b border-rule">
-            <a href={d.href} class="door group grid grid-cols-[1fr_auto] gap-x-6 gap-y-1 py-5">
+            <a
+              href={d.href}
+              class="door group grid grid-cols-[1fr_auto] gap-x-6 gap-y-1 py-5"
+            >
               <span class="font-display font-extrabold text-xl text-ink group-hover:underline underline-offset-4">
                 {d.label}
               </span>
-              <span class="font-mono text-xs text-ink-3 self-center">{d.meta}</span>
+              <span class="font-mono text-xs text-ink-3 self-center">
+                {d.meta}
+              </span>
               <span class="col-span-2 text-ink-3">{d.text}</span>
             </a>
           </li>

@@ -79,8 +79,8 @@
         },
         {
           "repo": "mcp-hangar/helm-charts",
-          "sha": "a064617ba212635faa9c06e33d602b4944c7bfe7",
-          "version": "charts 0.15.74 / 0.12.58"
+          "sha": "2b648b24de5e2d0183611fe117ffc84e10c269c5",
+          "version": "charts 0.15.75 / 0.12.58"
         }
       ]
     }
@@ -1889,9 +1889,9 @@
           "kind": "code"
         },
         {
-          "url": "https://github.com/mcp-hangar/helm-charts/blob/a064617ba212635faa9c06e33d602b4944c7bfe7/mcp-hangar/values.yaml#L193-L200",
+          "url": "https://github.com/mcp-hangar/helm-charts/blob/2b648b24de5e2d0183611fe117ffc84e10c269c5/mcp-hangar/values.yaml#L193-L200",
           "kind": "code",
-          "sha": "a064617ba212635faa9c06e33d602b4944c7bfe7"
+          "sha": "2b648b24de5e2d0183611fe117ffc84e10c269c5"
         },
         {
           "url": "https://github.com/mcp-hangar/mcp-hangar-operator/blob/f564357445841de54102cccd41d9ff3becbcb387/config/crd/bases/mcp-hangar.io_mcpservers.yaml#L3-L10",

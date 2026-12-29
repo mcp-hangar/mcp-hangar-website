@@ -3,7 +3,7 @@ import { CORE } from "../../lib/gate-path";
 import core from "../../data/core.json";
 
 /**
- * What you can prove afterwards, ending in the record a SIEM actually gets.
+ * What you can check afterwards, ending in the record a SIEM actually gets.
  *
  * The two lines below are not typed here: scripts/core-data.py runs the
  * advertised core's own audit handler and exporters on one `ToolCallRefused`
@@ -17,37 +17,16 @@ const { leef, jsonl } = core.record;
 <section class="border-t border-rule">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-24">
     <header class="max-w-2xl mb-10">
-      <p class="font-mono text-xs text-ink-3 mb-3">02 · the record</p>
-      <h2 class="text-h2 text-ink mb-4">What you can prove afterwards</h2>
+      <p class="font-mono text-xs text-ink-3 mb-3">04 · the record</p>
+      <h2 class="text-h2 text-ink mb-4">What you can check afterwards</h2>
       <p class="text-lead text-ink-2">
-        Every call is written down with the caller attached — allowed and denied alike. A verdict nobody can
-        attribute proves nothing, so identity travels with the record rather than being reconstructed
-        afterwards.
+        Hangar records the calls it runs and the calls its gates refuse: the tool, the verdict, the reason
+        and the caller, when it knows who that is. On a laptop,{" "}<code class="font-mono whitespace-nowrap"
+          >mcp-hangar why</code
+        >{" "}lists the refusals. A shared gateway can export the same records as CEF, LEEF 2.0, JSON lines or
+        syslog, and send traces over OTLP.
       </p>
     </header>
-
-    <dl class="grid gap-x-10 gap-y-6 sm:grid-cols-3 mb-12 max-w-5xl">
-      <div class="border-t border-rule pt-4">
-        <dt class="font-semibold text-ink mb-1">Audit trail</dt>
-        <dd class="text-sm text-ink-3">
-          Each allow, deny and hold, with the caller, the tenant, the gate and the bounded reason. Codes only,
-          never the text a gate was handed.
-        </dd>
-      </div>
-      <div class="border-t border-rule pt-4">
-        <dt class="font-semibold text-ink mb-1">SIEM export</dt>
-        <dd class="text-sm text-ink-3">
-          CEF, LEEF 2.0, JSON lines and RFC 5424 syslog, the same refusal fields in all four.
-        </dd>
-      </div>
-      <div class="border-t border-rule pt-4">
-        <dt class="font-semibold text-ink mb-1">Traces</dt>
-        <dd class="text-sm text-ink-3">
-          OTLP spans per call, a <code class="font-mono">hangar.gate.decision</code> event per gate, and{" "}
-          <code class="font-mono">hangar.refusal.gate</code> on the call that stopped.
-        </dd>
-      </div>
-    </dl>
 
     <figure class="min-w-0 max-w-5xl">
       <p class="font-mono text-xs text-ink-3 mb-3">the refused delete_repository, as your SIEM receives it</p>

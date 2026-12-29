@@ -85,9 +85,9 @@ verdicts and the record come from running that release, installed from PyPI:
 
 ```bash
 docker run --rm -v "$PWD/../mcp-hangar:/core:ro" -v "$PWD/packages/site:/site" \
-  python:3.12 sh -c 'pip install -q mcp-hangar==2.42.0 &&
+  python:3.12 sh -c 'pip install -q mcp-hangar==2.43.0 &&
     git config --global --add safe.directory "*" &&
-    python /site/scripts/core-data.py /core v2.42.0 --python /usr/local/bin/python'
+    python /site/scripts/core-data.py /core v2.43.0 --python /usr/local/bin/python'
 pnpm prettier --write packages/site/src/data/core.json
 ```
 
