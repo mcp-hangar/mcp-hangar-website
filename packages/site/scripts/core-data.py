@@ -12,16 +12,24 @@ What it reads, all at <tag> and without checking anything out:
 - the batch executor's `_GATES`, in order: the gate path the home page draws.
   The order is core's precedence contract, so the page cannot reorder it.
 - each gate's first docstring line, as core's own summary of it.
-- the bounded reason codes a refusal carries (`_GATE_REASONS`, the tenant
-  budget's own reasons) and the refusals raised past the gates.
+- the bounded reason codes a refusal carries (`GATE_REASONS`, the codes a gate
+  names itself, the tenant budget's own reasons) and the refusals raised past
+  the gates.
 - the approval states and the L7 verdict vocabulary.
 
-With --python, it also runs <tag>'s own audit path on one refusal --
-`ToolCallRefused` through the audit event handler into the LEEF and JSON lines
-exporters -- and stores the two lines exactly as core writes them. The
-interpreter needs core's dependencies (core's own `.venv/bin/python` will do).
-The exporters' clock is fixed so the record matches the rows around it; every
-other byte is the formatter's.
+With --python, it also runs the release itself. The interpreter must have
+exactly that release installed (`pip install mcp-hangar==<version>`), and the
+script stops if it does not. A container is the easy way; see the README. Two
+things come out of it:
+
+- `path`: the config the home page shows (src/lib/home-snippets.ts), served as
+  written in front of a stand-in `github_server.py`, and what became of one call
+  to each of its four tools. A verdict is read from the release's own audit
+  export, a hold from its approvals API.
+- `record`: one refusal of an authenticated caller, sent through the release's
+  audit event handler into the LEEF and JSON lines exporters, and stored as they
+  write it. The exporters' clock is fixed so the record matches the rows around
+  it; every other byte is the formatter's.
 """
 
 import ast
@@ -30,16 +38,19 @@ import os
 import re
 import subprocess
 import sys
-import tarfile
 import tempfile
-from io import BytesIO
 from pathlib import Path
 
-OUT = Path(__file__).resolve().parent.parent / "src" / "data" / "core.json"
+SRC = Path(__file__).resolve().parent.parent / "src"
+OUT = SRC / "data" / "core.json"
+SNIPPET = SRC / "lib" / "home-snippets.ts"
 EXECUTOR = "src/mcp_hangar/server/tools/batch/executor.py"
 ADMISSION = "src/mcp_hangar/server/tools/batch/tenant_admission.py"
 APPROVALS = "src/mcp_hangar/approvals/models.py"
 CONVENTIONS = "src/mcp_hangar/observability/conventions.py"
+REFUSALS = "src/mcp_hangar/server/tools/batch/refusal_shape.py"
+HEADERS = "src/mcp_hangar/fastmcp_server/header_verdicts.py"
+EXPOSURE = "src/mcp_hangar/domain/policies/header_exposure.py"
 
 EMIT = r'''
 from datetime import UTC, datetime
@@ -51,7 +62,7 @@ from mcp_hangar.domain.events import ToolCallRefused
 class Frozen(datetime):
     @classmethod
     def now(cls, tz=None):
-        return datetime(2026, 10, 5, 15, 15, 7, 204000, tzinfo=UTC)
+        return datetime(2026, 12, 14, 15, 15, 7, 204000, tzinfo=UTC)
 
 leef.datetime = Frozen
 jl.datetime = Frozen
@@ -67,6 +78,73 @@ event = ToolCallRefused(
 for exporter in (leef.LEEFExporter(output_fn=lines.append), jl.JSONLinesExporter(output_fn=lines.append)):
     OTLPAuditEventHandler(audit_exporter=exporter).handle(event)
 print("\n".join(lines))
+'''
+
+#: The upstream the shown config starts. Only the tool names matter to a gate.
+STAND_IN = r'''
+from mcp.server.mcpserver import MCPServer
+
+mcp = MCPServer(name="github-stand-in", version="0.1.0")
+for tool in ("get_issue", "list_issues", "create_issue", "delete_repository"):
+    mcp.add_tool(lambda: "ok", name=tool, description=tool)
+mcp.run()
+'''
+
+#: Serve ./config.yaml and call each tool once. Runs in the release's interpreter.
+CALL = r'''
+import asyncio, json, os, subprocess, sys, time, urllib.request
+from mcp import Client
+
+BASE = "http://127.0.0.1:8000"
+
+def get(path):
+    with urllib.request.urlopen(BASE + path, timeout=5) as r:
+        return json.load(r)
+
+async def call(tool):
+    async with Client(BASE + "/mcp") as client:
+        return await client.call_tool("hangar_call", {"calls": [{"mcp_server": "github", "tool": tool, "arguments": {}}]})
+
+async def main():
+    rows = []
+    for tool in ("get_issue", "list_issues", "create_issue", "delete_repository"):
+        seen = len(open("audit.jsonl").readlines())
+        task = asyncio.create_task(call(tool))
+        for _ in range(200):
+            await asyncio.sleep(0.1)
+            new = [json.loads(line) for line in open("audit.jsonl").readlines()[seen:]]
+            done = [e for e in new if e.get("tool_name") == tool]
+            held = [a for a in await asyncio.to_thread(get, "/api/approvals") if a["tool_name"] == tool]
+            if done or held:
+                break
+        else:
+            raise SystemExit(f"no verdict for {tool}: {await task}")
+        if done:
+            e = done[0]
+            row = {"verdict": {"success": "allow", "denied": "deny"}[e["status"]]}
+            if e["status"] == "denied":
+                row["reason"] = f"gate={e['gate']} reason={e['gate_reason']}"
+            await task
+        else:
+            row = {"verdict": "hold", "reason": f"gate=approval state={held[0]['state']}"}
+            task.cancel()
+        rows.append({"call": f"github.{tool}", **row})
+    print(json.dumps(rows))
+
+open("audit.jsonl", "w").close()
+env = {**os.environ, "MCP_COMPLIANCE_FORMAT": "jsonlines", "MCP_COMPLIANCE_OUTPUT": "audit.jsonl"}
+hangar = os.path.join(os.path.dirname(sys.executable), "mcp-hangar")
+server = subprocess.Popen([hangar, "--config", "config.yaml", "serve", "--http", "--log-level", "ERROR"], env=env, stdout=sys.stderr)
+try:
+    for _ in range(100):
+        try:
+            get("/health/ready")
+            break
+        except OSError:
+            time.sleep(0.2)
+    asyncio.run(main())
+finally:
+    server.terminate()
 '''
 
 
@@ -92,9 +170,34 @@ def gates(source: str) -> list[dict[str, str]]:
 
 def literal(source: str, name: str):
     for node in ast.parse(source).body:
-        if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == name for t in node.targets):
-            return ast.literal_eval(node.value if not isinstance(node.value, ast.Call) else node.value.args[0])
+        targets = node.targets if isinstance(node, ast.Assign) else [getattr(node, "target", None)]
+        if any(isinstance(t, ast.Name) and t.id == name for t in targets):
+            return ast.literal_eval(node.value)
     raise SystemExit(f"{name} not found")
+
+
+def noted(source: str) -> set[str]:
+    """The reasons a gate names itself, with `p.note(Gate.DENY, "<code>")`."""
+    return set(re.findall(r'\.note\(Gate\.DENY, "(\w+)"', source))
+
+
+def run_release(python: str, tag: str) -> dict:
+    """What the installed release does with the shown config and one refusal."""
+
+    def run(code: str, cwd: str) -> list[str]:
+        out = subprocess.run([python, "-c", code], check=True, stdout=subprocess.PIPE, text=True, cwd=cwd)
+        return out.stdout.strip().splitlines()
+
+    with tempfile.TemporaryDirectory() as tmp:
+        installed = run("import mcp_hangar; print(mcp_hangar.__version__)", tmp)[-1]
+        if f"v{installed}" != tag:
+            raise SystemExit(f"{python} has mcp-hangar {installed}, not {tag}")
+        snippet = re.search(r"TOOL_ACCESS_SNIPPET = `([^`]+)`", SNIPPET.read_text()).group(1)
+        Path(tmp, "config.yaml").write_text(snippet + "\n")
+        Path(tmp, "github_server.py").write_text(STAND_IN)
+        path = json.loads(run(CALL, tmp)[-1])
+        leef, jsonl = run(EMIT, tmp)[-2:]
+    return {"path": path, "record": {"leef": leef, "jsonl": jsonl}}
 
 
 def main() -> None:
@@ -113,31 +216,28 @@ def main() -> None:
     admission = show(repo, tag, ADMISSION)
     approvals = show(repo, tag, APPROVALS)
     conventions = show(repo, tag, CONVENTIONS)
+    refusals = show(repo, tag, REFUSALS)
+    # `warn` keeps the tool, so it never becomes a refusal's reason.
+    actions = set(literal(show(repo, tag, EXPOSURE), "ON_VIOLATION_ACTIONS")) - {"warn"}
+    header_codes = {literal(show(repo, tag, HEADERS), "INVALID_X_MCP_HEADER")} | {f"header_exposure_{a}" for a in actions}
 
     data = {
         "core": {"tag": tag, "commit": commit},
         "gates": gates(executor),
-        "gateReasons": sorted(set(literal(executor, "_GATE_REASONS").values())),
+        "gateReasons": sorted(set(literal(conventions, "GATE_REASONS").values()) | noted(executor) | header_codes),
         "tenantBudgetReasons": [
             literal(admission, n) for n in ("NO_BUDGET", "CONCURRENCY", "RATE")
         ],
-        "refusedAtDispatch": sorted(literal(executor, "_REFUSED_AT_DISPATCH")),
+        "refusedAtDispatch": sorted(literal(refusals, "DISPATCH_REFUSALS")),
         "approvalStates": re.findall(r'^\s+[A-Z]+ = "(\w+)"', approvals.split("class ApprovalState")[1].split("\n\n\n")[0], re.M),
         "l7Verdicts": re.findall(r"`(\w+)`", conventions.split('VERDICT = "hangar.l7.verdict"')[0].rsplit("#:", 1)[1]),
     }
 
     if python:
-        with tempfile.TemporaryDirectory() as tmp:
-            archive = subprocess.run(["git", "-C", repo, "archive", tag, "src"], check=True, capture_output=True).stdout
-            tarfile.open(fileobj=BytesIO(archive)).extractall(tmp, filter="data")
-            out = subprocess.run(
-                [python, "-c", EMIT],
-                check=True, capture_output=True, text=True,
-                env={**os.environ, "PYTHONPATH": str(Path(tmp) / "src")},
-            ).stdout.strip().splitlines()
-        data["record"] = {"leef": out[0], "jsonl": out[1]}
+        data |= run_release(python, tag)
     elif OUT.exists():
-        data["record"] = json.loads(OUT.read_text()).get("record")
+        kept = json.loads(OUT.read_text())
+        data |= {key: kept[key] for key in ("path", "record")}
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(data, indent=2) + "\n")
