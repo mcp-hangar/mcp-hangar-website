@@ -36,8 +36,8 @@ const n = GATES.length;
         <div>
           <p class="font-mono text-xs text-ink-3 mb-3">produces this record</p>
           <Record rows={PATH_RECORD} label="What the config decides, call by call">
-            Reads pass, the write waits for a person, anything else is never exposed, and a tenant over its
-            rate is refused before anyone is asked.
+            Reads pass, the write waits for a person, and anything else is refused. Verdicts from core {CORE.tag}{" "}
+            running this config in front of a stand-in server; the times are examples.
           </Record>
         </div>
     </div>

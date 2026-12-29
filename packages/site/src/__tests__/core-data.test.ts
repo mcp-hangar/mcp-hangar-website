@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import core from "../data/core.json";
 import { GATES, STAGE_NAMES } from "../lib/gate-path";
 import { PATH_RECORD } from "../lib/home-records";
+import { TOOL_ACCESS_SNIPPET } from "../lib/home-snippets";
 import { VERSION_TAG } from "../config";
 
 /**
@@ -26,7 +27,12 @@ describe("core.json", () => {
   });
 
   it("carries a record core's exporters wrote", () => {
-    expect(core.record.leef).toMatch(/^LEEF:2\.0\|MCP Hangar\|/);
+    // The device version is the release that wrote the line, so a record left
+    // over from another release fails here.
+    const version = core.core.tag.replace(/^v/, "");
+    expect(core.record.leef).toContain(
+      `LEEF:2.0|MCP Hangar|MCP Hangar|${version}|`
+    );
     expect(JSON.parse(core.record.jsonl).event_type).toBe(
       "ToolInvocationDenied"
     );
@@ -69,6 +75,35 @@ describe("the records on the home page", () => {
       if (f.policy_id) expect(f.policy_id).toMatch(/^sha256:[0-9a-f]{1,64}$/);
     }
   );
+
+  it("shows every call the generator made, each with a time", () => {
+    expect(PATH_RECORD.map((r) => r.call)).toEqual(
+      core.path.map((r) => r.call)
+    );
+    for (const row of PATH_RECORD) expect(row.time).toMatch(/^\d\d:\d\d:\d\d$/);
+  });
+
+  // The generator ran the config as shown. If the snippet changes without a new
+  // run, the lists it holds no longer explain the verdicts stored.
+  it("shows verdicts the config's own lists explain", () => {
+    const list = (key: string) =>
+      JSON.parse(
+        TOOL_ACCESS_SNIPPET.match(`${key}: (\\[.*\\])`)![1]
+      ) as string[];
+    const matches = (patterns: string[], tool: string) =>
+      patterns.some((p) =>
+        p.endsWith("*") ? tool.startsWith(p.slice(0, -1)) : tool === p
+      );
+    for (const row of core.path) {
+      const tool = row.call.split(".")[1];
+      const expected = matches(list("approval_list"), tool)
+        ? "hold"
+        : matches(list("allow_list"), tool)
+          ? "allow"
+          : "deny";
+      expect(row.verdict, row.call).toBe(expected);
+    }
+  });
 
   it("shows all three verdicts in the path record", () => {
     expect(new Set(PATH_RECORD.map((r) => r.verdict))).toEqual(

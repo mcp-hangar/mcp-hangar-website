@@ -82,7 +82,8 @@ const isCurrent = (href: string) =>
     <button
       id="nav-mobile-toggle"
       class="md:hidden p-2 -mr-2 text-ink-3 hover:text-ink transition-colors"
-      aria-label="Open menu"
+      aria-label="Menu"
+      aria-controls="nav-mobile-menu"
       aria-expanded="false"
     >
       <svg class="w-5 h-5" id="nav-icon-open" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -168,11 +169,18 @@ const isCurrent = (href: string) =>
   const iconOpen = document.getElementById('nav-icon-open');
   const iconClose = document.getElementById('nav-icon-close');
 
-  toggle?.addEventListener('click', () => {
-    const isOpen = !menu?.classList.contains('hidden');
-    menu?.classList.toggle('hidden');
-    iconOpen?.classList.toggle('hidden');
-    iconClose?.classList.toggle('hidden');
-    toggle?.setAttribute('aria-expanded', String(!isOpen));
+  const isMenuOpen = () => !menu?.classList.contains('hidden');
+  const setMenu = (open: boolean) => {
+    menu?.classList.toggle('hidden', !open);
+    iconOpen?.classList.toggle('hidden', open);
+    iconClose?.classList.toggle('hidden', !open);
+    toggle?.setAttribute('aria-expanded', String(open));
+  };
+  toggle?.addEventListener('click', () => setMenu(!isMenuOpen()));
+  // Escape closes the menu and puts the keyboard back where it opened it.
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !isMenuOpen()) return;
+    setMenu(false);
+    toggle?.focus();
   });
 </script>
