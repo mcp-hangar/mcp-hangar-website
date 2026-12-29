@@ -46,7 +46,13 @@ function loadFonts(): SatoriOptions["fonts"] {
   return fonts;
 }
 
-/** Minimal element factory — satori takes React-shaped nodes, and this avoids a JSX runtime. */
+/**
+ * Minimal element factory — satori takes React-shaped nodes, and this avoids a JSX runtime.
+ *
+ * `border-box` on every node, as the site's CSS reset does. Satori used to
+ * default to it and now defaults to `content-box`, which adds the padding to
+ * the declared size: the 630px card laid out at 774px and lost its footer.
+ */
 export function h(
   type: string,
   style: Record<string, unknown>,
@@ -54,7 +60,10 @@ export function h(
 ): unknown {
   return {
     type,
-    props: { style, children: children.length === 1 ? children[0] : children },
+    props: {
+      style: { boxSizing: "border-box", ...style },
+      children: children.length === 1 ? children[0] : children,
+    },
   };
 }
 
@@ -63,19 +72,53 @@ export function img(src: string, style: Record<string, unknown>): unknown {
   return { type: "img", props: { src, style } };
 }
 
+/** Where satori placed one node, in the card's own 1200x630 pixels. */
+export type Box = {
+  left: number;
+  top: number;
+  right: number;
+  bottom: number;
+  text?: string;
+};
+
+/** Lay a tree out: the SVG, and the box of every node in it. */
+export async function layoutCard(tree: unknown) {
+  const boxes: Box[] = [];
+  const svg = await satori(tree as Parameters<typeof satori>[0], {
+    width: CARD.width,
+    height: CARD.height,
+    fonts: loadFonts(),
+    onNodeDetected: ({ left, top, width, height, textContent }) =>
+      boxes.push({
+        left,
+        top,
+        right: left + width,
+        bottom: top + height,
+        text: textContent,
+      }),
+  });
+  return { svg, boxes };
+}
+
 /**
  * Render a satori tree to PNG bytes.
  *
  * Errors are deliberately not caught: a card that fails to render must fail the
  * build. A silently-broken OG image is worse than a missing one, because
- * nothing downstream will ever notice it.
+ * nothing downstream will ever notice it. Satori clips what runs past the card
+ * without an error, so that is checked here, on every card the build emits.
  */
 export async function renderCard(tree: unknown): Promise<Buffer> {
-  const svg = await satori(tree as Parameters<typeof satori>[0], {
-    width: CARD.width,
-    height: CARD.height,
-    fonts: loadFonts(),
-  });
+  const { svg, boxes } = await layoutCard(tree);
+  const cut = boxes.find(
+    (b) =>
+      b.left < 0 || b.top < 0 || b.right > CARD.width || b.bottom > CARD.height
+  );
+  if (cut) {
+    throw new Error(
+      `OG card content runs past the ${CARD.width}x${CARD.height} edge: ${JSON.stringify(cut)}`
+    );
+  }
   return new Resvg(svg, {
     fitTo: { mode: "width", value: CARD.width * CARD.scale },
   })
