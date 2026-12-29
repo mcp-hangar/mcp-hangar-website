@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "astro/config";
 import { unified } from "@astrojs/markdown-remark";
 import mdx from "@astrojs/mdx";
@@ -7,9 +8,11 @@ import ogGate from "./integrations/og-gate.mjs";
 import rehypeMermaidPre from "./src/lib/rehype-mermaid-pre.ts";
 import rehypeTableWrap from "./src/lib/rehype-table-wrap.ts";
 import rehypeTaskListLabels from "./src/lib/rehype-task-list-labels.ts";
+import { lastmodByPath } from "./src/lib/lastmod.ts";
 import { codeTheme } from "./src/lib/code-theme.ts";
 
 const SITE_URL = "https://mcp-hangar.io";
+const LASTMOD = lastmodByPath(fileURLToPath(new URL(".", import.meta.url)));
 
 export default defineConfig({
   site: SITE_URL,
@@ -34,6 +37,8 @@ export default defineConfig({
         !page.startsWith(SITE_URL + "/search"),
       serialize(item) {
         if (item.url !== SITE_URL + "/") item.url = item.url.replace(/\/$/, "");
+        const lastmod = LASTMOD.get(item.url.slice(SITE_URL.length));
+        if (lastmod) item.lastmod = lastmod;
         return item;
       },
     }),

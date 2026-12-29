@@ -1,11 +1,12 @@
 import type { APIRoute, GetStaticPaths } from "astro";
 import { getCollection } from "astro:content";
+import { docsPath, docsSlug } from "../../lib/docs-path";
 import { stripSvg } from "../../lib/strip-svg";
 
 export const getStaticPaths: GetStaticPaths = async () => {
   const docs = await getCollection("oss");
   return docs.map((doc) => ({
-    params: { slug: doc.id },
+    params: { slug: docsSlug(doc.id) },
     props: { doc },
   }));
 };
@@ -26,7 +27,7 @@ export const GET: APIRoute = ({ props }) => {
   if (doc.data.description) {
     lines.push(`> ${doc.data.description}`, "");
   }
-  lines.push(`Source: https://mcp-hangar.io/docs/${doc.id}`, "", "---", "");
+  lines.push(`Source: https://mcp-hangar.io${docsPath(doc.id)}`, "", "---", "");
 
   return new Response(lines.join("\n") + rawBody + "\n", {
     headers: {
