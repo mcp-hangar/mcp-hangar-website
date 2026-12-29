@@ -1,7 +1,7 @@
 {
   "core": {
-    "tag": "v2.24.0",
-    "commit": "62132630f30f52fd9c859167370ae41e9df60327"
+    "tag": "v2.42.0",
+    "commit": "6191ca9f7cb7a9e54b5e2b3aefe9eda2553242e1"
   },
   "gates": [
     {
@@ -25,8 +25,16 @@
       "doc": "Tool withdrawal status, checked BEFORE backend invoke (#231)."
     },
     {
+      "name": "definition",
+      "doc": "Refuse a tool whose upstream definition cannot be served (#2398, #2399)."
+    },
+    {
       "name": "digest_pin",
       "doc": "Per-tenant digest pin enforcement (#233)."
+    },
+    {
+      "name": "header_exposure",
+      "doc": "Refuse a tool the flat projection withholds for its ``x-mcp-header`` annotations (#2253)."
     },
     {
       "name": "circuit_breaker",
@@ -49,8 +57,16 @@
       "doc": "Single-flight cold start of the resolved target."
     },
     {
+      "name": "deferred_definition",
+      "doc": "Run the definition check the cold start made current (#2398, #2399)."
+    },
+    {
       "name": "deferred_digest_pin",
       "doc": "Run the pin check the cold start made possible (#601)."
+    },
+    {
+      "name": "deferred_header_exposure",
+      "doc": "Run the header verdict the cold start made possible (#2253)."
     },
     {
       "name": "cancelled_after_cold_start",
@@ -66,23 +82,31 @@
     "batch_timeout",
     "cancelled",
     "circuit_open",
+    "definition_invalid",
     "digest_mismatch",
+    "digest_unverifiable",
+    "header_exposure_refuse_boot",
+    "header_exposure_withdraw",
+    "invalid_x_mcp_header",
     "no_available_member",
     "not_revived_by_calls",
+    "schema_unknown",
     "server_not_found",
     "start_failed",
     "tenant_quota_exceeded",
     "tool_not_in_access_policy",
     "tool_withdrawn",
+    "upstream_peer_key_mismatch",
     "validator_denied"
   ],
   "tenantBudgetReasons": ["no_budget", "concurrency", "rate"],
   "refusedAtDispatch": [
     "EgressPolicyApprovalRequiredError",
     "EgressPolicyDeniedError",
-    "RateLimitExceeded"
+    "RateLimitExceeded",
+    "UpstreamPeerKeyMismatchError"
   ],
-  "approvalStates": ["pending", "approved", "denied", "expired"],
+  "approvalStates": ["pending", "approved", "denied", "expired", "cancelled"],
   "l7Verdicts": [
     "allow",
     "audit_observed",
@@ -90,8 +114,28 @@
     "require_approval",
     "approval_honored"
   ],
+  "path": [
+    {
+      "call": "github.get_issue",
+      "verdict": "allow"
+    },
+    {
+      "call": "github.list_issues",
+      "verdict": "allow"
+    },
+    {
+      "call": "github.create_issue",
+      "verdict": "hold",
+      "reason": "gate=approval state=pending"
+    },
+    {
+      "call": "github.delete_repository",
+      "verdict": "deny",
+      "reason": "gate=tool_access reason=tool_not_in_access_policy"
+    }
+  ],
   "record": {
-    "leef": "LEEF:2.0|MCP Hangar|MCP Hangar|0.15.0|103|\tdevTime=Oct 05 2026 15:15:07\tproto=tool\tusrName=svc:ci\tsessID=sess-4f1a\ttenantID=acme\taction=delete_repository\tduration=0.41\tgate=tool_access\tgateReason=tool_not_in_access_policy\tsrc=github\trouteBackend=github",
-    "jsonl": "{\"timestamp\": \"2026-10-05T15:15:07.204000+00:00\", \"event_type\": \"ToolInvocationDenied\", \"provider_id\": \"github\", \"route_backend\": \"github\", \"tool_name\": \"delete_repository\", \"status\": \"denied\", \"duration_ms\": 0.41, \"user_id\": \"svc:ci\", \"session_id\": \"sess-4f1a\", \"tenant_id\": \"acme\", \"gate\": \"tool_access\", \"gate_reason\": \"tool_not_in_access_policy\"}"
+    "leef": "LEEF:2.0|MCP Hangar|MCP Hangar|2.42.0|103|\tdevTime=Dec 14 2026 15:15:07\tproto=tool\tusrName=svc:ci\tsessID=sess-4f1a\ttenantID=acme\taction=delete_repository\tduration=0.41\tgate=tool_access\tgateReason=tool_not_in_access_policy\tcallerType=service_account\tcallerId=svc:ci\tsrc=github\trouteBackend=github",
+    "jsonl": "{\"timestamp\": \"2026-12-14T15:15:07.204000+00:00\", \"event_type\": \"ToolInvocationDenied\", \"provider_id\": \"github\", \"route_backend\": \"github\", \"tool_name\": \"delete_repository\", \"status\": \"denied\", \"duration_ms\": 0.41, \"user_id\": \"svc:ci\", \"session_id\": \"sess-4f1a\", \"tenant_id\": \"acme\", \"gate\": \"tool_access\", \"gate_reason\": \"tool_not_in_access_policy\", \"caller_type\": \"service_account\", \"caller_id\": \"svc:ci\"}"
   }
 }

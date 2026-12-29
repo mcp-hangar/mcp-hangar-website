@@ -61,7 +61,7 @@ describe("buildDocsNav", () => {
     const ids = cookbook.links.map((l) => l.href.replace("/docs/", ""));
     // Overview + pinned 01,02 first (from EXPLICIT_ORDER), then 10, then 20.
     expect(ids).toEqual([
-      "cookbook/index",
+      "cookbook",
       "cookbook/01-http-gateway",
       "cookbook/02-health-checks",
       "cookbook/10-discovery-docker",

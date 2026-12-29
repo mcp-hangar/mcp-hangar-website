@@ -1,7 +1,7 @@
 ---
 import Button from "../Button.astro";
 import CopyCommand from "../CopyCommand.astro";
-import { HEADLINE, HERO_SUB, INSTALL_COMMAND, VERSION_TAG } from "../../config";
+import { HEADLINE, HERO_SUB, INSTALL_COMMAND, LINKS, PYTHON_REQUIREMENT, VERSION_TAG } from "../../config";
 ---
 
 <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 md:pt-20 pb-16 md:pb-24">
@@ -15,6 +15,13 @@ import { HEADLINE, HERO_SUB, INSTALL_COMMAND, VERSION_TAG } from "../../config";
         <CopyCommand command={INSTALL_COMMAND} label="Copy pip install command to clipboard" />
         <Button href="#how-a-call-is-decided" variant="secondary">Read a verdict</Button>
       </div>
+      <p class="text-sm text-ink-3 mt-4">
+        Needs {PYTHON_REQUIREMENT}. Then follow the{" "}
+        <a
+          href={LINKS.ossQuickstart}
+          class="text-ink-2 underline underline-offset-4 decoration-rule-strong hover:decoration-ink">quickstart</a
+        >.
+      </p>
     </div>
 
     <figure class="border border-rule bg-panel rounded-sm p-5 sm:p-8">
