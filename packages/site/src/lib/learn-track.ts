@@ -15,6 +15,7 @@
 export const READING_ORDER = [
   "from-install-to-a-governed-deny-locally", // start here: a laptop, no cluster
   "from-install-to-a-governed-deny", // the same thing with an operator
+  "one-local-mcp-gateway-for-claude-code-and-cursor", // the laptop need: several servers, two clients
   "what-is-a-policy-enforcement-plane",
   "the-request-path",
   "enforcement-plane-vs-api-gateway",
@@ -71,6 +72,10 @@ export const DEEPER_READING: Record<string, DocsLink[]> = {
       href: "/docs/cookbook/24-egress-policy-language",
       label: "Cookbook: the egress policy language",
     },
+  ],
+  "one-local-mcp-gateway-for-claude-code-and-cursor": [
+    { href: "/docs/getting-started/quickstart", label: "Quickstart" },
+    { href: "/docs/guides/FRONT_DOOR", label: "Front door guide" },
   ],
   "what-is-a-policy-enforcement-plane": [
     { href: "/docs/architecture/OVERVIEW", label: "Architecture overview" },
