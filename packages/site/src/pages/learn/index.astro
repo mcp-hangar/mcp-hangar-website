@@ -43,7 +43,7 @@ const versions = sortVersionsDescending([...new Set(entries.map(e => e.data.sinc
   description="Understand how Hangar governs every MCP call — concepts, walkthroughs, and the design reasoning behind the enforcement plane. Explore by the request path, or filter the library."
   path="/learn"
 >
-  <div class="learn-hub learn-map">
+  <main id="main" class="learn-hub learn-map">
     <div class="wrap">
       <header class="hero">
         <div class="eyebrow">Learn</div>
@@ -227,7 +227,7 @@ const versions = sortVersionsDescending([...new Set(entries.map(e => e.data.sinc
             {entry.id === START_HERE && <span class="starthere">Start here</span>}
             <div class="inner">
               <div class="ic">{ICON[entry.data.type]}</div>
-              <h4>{entry.data.title}</h4>
+              <h2>{entry.data.title}</h2>
               <p class="learn">{entry.data.description}</p>
               <div class="meta">
                 <span class="type">{TLABEL[entry.data.type]}</span>
@@ -250,7 +250,7 @@ const versions = sortVersionsDescending([...new Set(entries.map(e => e.data.sinc
         Choosing between MCP gateways? <a href="/compare">See how they compare</a>, cell by cell, with the code behind each one.
       </div>
     </div>
-  </div>
+  </main>
 </Base>
 
 <style>
@@ -465,7 +465,7 @@ const versions = sortVersionsDescending([...new Set(entries.map(e => e.data.sinc
     width: 34px; height: 34px; border-radius: 6px; display: grid; place-items: center; margin-bottom: 12px;
     background: color-mix(in srgb, var(--tc) 16%, transparent); color: var(--tc); font-size: 18px;
   }
-  .learn-hub .card h4 { font-size: 15.5px; font-weight: 700; letter-spacing: -.01em; margin: 0 0 6px; line-height: 1.28; color: var(--ink); }
+  .learn-hub .card h2 { font-family: inherit; text-wrap: wrap; font-size: 15.5px; font-weight: 700; letter-spacing: -.01em; margin: 0 0 6px; line-height: 1.28; color: var(--ink); }
   .learn-hub .card .learn {
     font-size: 13px; color: var(--ink-2); margin: 0 0 14px; flex: 1;
     display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
