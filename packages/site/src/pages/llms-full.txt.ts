@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
 import { publishedPosts } from "../lib/blog";
+import { outsideCode } from "../lib/outside-code";
 import { stripSvg } from "../lib/strip-svg";
 import { isPublished, offSiteTarget } from "../lib/docs-publication";
 import { docsPath } from "../lib/docs-path";
@@ -66,12 +67,13 @@ function absolutise(body: string, docId: string): string {
 // imports, drop self-closing components (they carry no prose), and unwrap the
 // rest so a `<Callout>`'s contents survive. Same rule as the `.md` mirrors.
 function mdxToProse(body: string): string {
-  return body
-    .replace(/^(import|export)\s+.*$/gm, "")
-    .replace(/<([A-Z][A-Za-z0-9]*)\b[^>]*\/>\s*/g, "")
-    .replace(/<\/?([A-Z][A-Za-z0-9]*)\b[^>]*>/g, "")
-    .replace(/\n{3,}/g, "\n\n")
-    .trim();
+  return outsideCode(body, (prose) =>
+    prose
+      .replace(/^(import|export)\s+.*$/gm, "")
+      .replace(/<([A-Z][A-Za-z0-9]*)\b[^>]*\/>\s*/g, "")
+      .replace(/<\/?([A-Z][A-Za-z0-9]*)\b[^>]*>/g, "")
+      .replace(/\n{3,}/g, "\n\n")
+  ).trim();
 }
 
 function cleanBody(doc: DocEntry): string {
