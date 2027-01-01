@@ -73,8 +73,8 @@ importers:
         specifier: ^5.3.0
         version: 5.3.0
       '@mcp-hangar/docs':
-        specifier: github:mcp-hangar/docs#429748c4fa8a8b9fa11afa6bf83e7a2061f2f54e
-        version: https://codeload.github.com/mcp-hangar/docs/tar.gz/429748c4fa8a8b9fa11afa6bf83e7a2061f2f54e
+        specifier: github:mcp-hangar/docs#82ba9ca96d2352ddbb4d321a76e3e3cec1790774
+        version: https://codeload.github.com/mcp-hangar/docs/tar.gz/82ba9ca96d2352ddbb4d321a76e3e3cec1790774
       '@shikijs/rehype':
         specifier: ^4.6.0
         version: 4.6.0
@@ -740,9 +740,9 @@ packages:
   '@keyv/serialize@1.1.1':
     resolution: {integrity: sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA==}
 
-  '@mcp-hangar/docs@https://codeload.github.com/mcp-hangar/docs/tar.gz/429748c4fa8a8b9fa11afa6bf83e7a2061f2f54e':
-    resolution: {gitHosted: true, integrity: sha512-ipIqE9V1dJn5aq8dAyPZO6wTQChlV5olbSPvdqYJevglfZZDQM1bkz23E1zE12f2RDRaWXSSEA15f4Iq4PLAhg==, tarball: https://codeload.github.com/mcp-hangar/docs/tar.gz/429748c4fa8a8b9fa11afa6bf83e7a2061f2f54e}
-    version: 1.2.89
+  '@mcp-hangar/docs@https://codeload.github.com/mcp-hangar/docs/tar.gz/82ba9ca96d2352ddbb4d321a76e3e3cec1790774':
+    resolution: {gitHosted: true, integrity: sha512-1SwpIAk6GrDHt0Rh7Ub3HqkmKkFIpatbqgW/Af9mTkdPkKE+dh8RBfu+JsR/1FLPLWOhBuLAVXdEEHZV0bdEaQ==, tarball: https://codeload.github.com/mcp-hangar/docs/tar.gz/82ba9ca96d2352ddbb4d321a76e3e3cec1790774}
+    version: 1.2.90
 
   '@mdx-js/mdx@3.1.1':
     resolution: {integrity: sha512-f6ZO2ifpwAQIpzGWaBQT2TXxPv6z3RBzQKpVftEWN78Vl/YweF1uwussDx8ECAXVtr3Rs89fKyG9YlzUs9DyGQ==}
@@ -4379,7 +4379,7 @@ snapshots:
 
   '@keyv/serialize@1.1.1': {}
 
-  '@mcp-hangar/docs@https://codeload.github.com/mcp-hangar/docs/tar.gz/429748c4fa8a8b9fa11afa6bf83e7a2061f2f54e': {}
+  '@mcp-hangar/docs@https://codeload.github.com/mcp-hangar/docs/tar.gz/82ba9ca96d2352ddbb4d321a76e3e3cec1790774': {}
 
   '@mdx-js/mdx@3.1.1':
     dependencies:
